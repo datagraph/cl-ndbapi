@@ -5,7 +5,7 @@
 (asdf:defsystem :ndbapi
   :description "A high level and a low-level C++ NDB API interface (for RonDB)."
   :author "Max-Gerd Retzlaff <mgr@matroid.org>"
-  :depends-on (:cffi :bordeaux-threads :sb-introspect)
+  :depends-on (:cffi :bordeaux-threads #+(or) :sb-introspect)
   :components ((:module "src"
                 :components ((:file "package")
                              (:file "load-ndbapi" :depends-on ("package"))

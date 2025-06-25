@@ -16,6 +16,7 @@
                              (table-name "quads"))
   "This function just uses the Column class of the ndbapi to gather information on the column,
 see: https://dev.mysql.com/doc/ndbapi/en/ndb-column.html"
+  (ndbapi:ensure-ndb-api-initialisation)
   (ndbapi:with-connection (ndbapi:*connection* (connection-string)
                            :name connection-name)
     (ndbapi:with-ndb (ndb (ndbapi:*connection* database-name))
@@ -28,20 +29,20 @@ see: https://dev.mysql.com/doc/ndbapi/en/ndb-column.html"
           (let* ((dict (ndbapi:ndb-get-dictionary ndb))
                  (table (ndbapi:dictionary-get-table dict table-name))
                  (table-default-record (ndbapi:table-get-default-record table))
-                 (columns (ndbapi.ffi::table-get-no-of-columns table)))
+                 (columns (ndbapi:table-get-no-of-columns table)))
             (declare (ignorable table-default-record))
 
             (loop for c from 0 below columns
-                  for column = (ndbapi.ffi::table-get-column/swig-1 table c)
+                  for column = (ndbapi:table-get-column-by-index table c)
                   collect (list c
-                                :name (ndbapi.ffi::column-get-name column)
-                                :array-type (ndbapi.ffi::column-get-array-type column)
-                                :size (ndbapi.ffi::column-get-size column)
-                                :length (ndbapi.ffi::column-get-length column)
-                                :size-in-bytes (ndbapi.ffi::column-get-size-in-bytes column)
-                                :column-type (ndbapi.ffi::column-get-type column)
-                                :nullable (ndbapi.ffi::column-get-nullable column)
-                                :attr-id (ndbapi.ffi::column-get-attr-id column)))))))))
+                                :name (ndbapi:column-get-name column)
+                                :array-type (ndbapi:column-get-array-type column)
+                                :size (ndbapi:column-get-size column)
+                                :length (ndbapi:column-get-length column)
+                                :size-in-bytes (ndbapi:column-get-size-in-bytes column)
+                                :column-type (ndbapi:column-get-type column)
+                                :nullable (ndbapi:column-get-nullable column)
+                                :attr-id (ndbapi:column-get-attr-id column)))))))))
 #|
 Note: See beginning of last comment in this file on how to create database ron019.
 
@@ -61,6 +62,7 @@ Note: See beginning of last comment in this file on how to create database ron01
   "This function just uses the NdbDictionary class of the ndbapi
 to gather information on the table's default-record,
 see: https://dev.mysql.com/doc/ndbapi/en/ndb-ndbdictionary.html"
+  (ndbapi:ensure-ndb-api-initialisation)
   (ndbapi:with-connection (ndbapi:*connection* (connection-string)
                            :name connection-name)
     (ndbapi:with-ndb (ndb (ndbapi:*connection* database-name))
@@ -73,20 +75,20 @@ see: https://dev.mysql.com/doc/ndbapi/en/ndb-ndbdictionary.html"
           (let* ((dict (ndbapi:ndb-get-dictionary ndb))
                  (table (ndbapi:dictionary-get-table dict table-name))
                  (table-default-record (ndbapi:table-get-default-record table))
-                 (columns (ndbapi.ffi::table-get-no-of-columns table)))
+                 (columns (ndbapi:table-get-no-of-columns table)))
             (declare (ignorable columns))
 
             (let* ((attr-ids
                      (cffi:with-foreign-object (id :uint32)
-                       (when (ndbapi.ffi::ndb-dictionary-get-first-attr-id table-default-record id)
+                       (when (ndbapi:ndb-dictionary-get-first-attr-id table-default-record id)
                          (cons (cffi:mem-ref id :uint32)
-                               (loop while (ndbapi.ffi::ndb-dictionary-get-next-attr-id table-default-record id)
+                               (loop while (ndbapi:ndb-dictionary-get-next-attr-id table-default-record id)
                                      collect (cffi:mem-ref id :uint32))))))
                    (null-bit-offsets
                      (cffi:with-foreign-objects ((bytes :uint32)
                                                  (bit :uint32))
                        (loop for id in attr-ids
-                             when (ndbapi.ffi::ndb-dictionary-get-null-bit-offset table-default-record id bytes bit)
+                             when (ndbapi:ndb-dictionary-get-null-bit-offset table-default-record id bytes bit)
                                collect (list id :present t
                                                 :nullbit-byte-offset (cffi:mem-ref bytes :uint32)
                                                 :nullbit-bit-in-byte (cffi:mem-ref bit :uint32))
@@ -96,10 +98,12 @@ see: https://dev.mysql.com/doc/ndbapi/en/ndb-ndbdictionary.html"
                    (offsets
                      (cffi:with-foreign-objects ((offset :uint32))
                        (loop for id in attr-ids
-                             when (ndbapi.ffi::ndb-dictionary-get-offset table-default-record id offset)
-                               collect (list id :offset (cffi:mem-ref offset :uint32)))
+                             when (ndbapi:ndb-dictionary-get-offset table-default-record id offset)
+                               collect (list id :offset (cffi:mem-ref offset :uint32))
+                             else
+                               collect (list id :offset nil))
                        )))
-              (list :row-length (ndbapi.ffi::ndb-dictionary-get-record-row-length table-default-record)
+              (list :row-length (ndbapi:ndb-dictionary-get-record-row-length table-default-record)
                     :attr-ids attr-ids
                     :null-bit-offsets null-bit-offsets
                     :offsets offsets))))))))
@@ -138,6 +142,7 @@ also in more complicated cases, that, is with NULL(able) columns.
 All ndbapi examples of rondb / ndb cluster uses NOT NULL columns,
 (either directly with NOT NULL or via PRIMARY KEY),
 see https://dev.mysql.com/doc/ndbapi/en/ndb-examples.html"
+  (ndbapi:ensure-ndb-api-initialisation)
   (ndbapi:with-connection (ndbapi:*connection* (connection-string)
                            :name connection-name)
     (ndbapi:with-ndb (ndb (ndbapi:*connection* database-name))
@@ -150,30 +155,30 @@ see https://dev.mysql.com/doc/ndbapi/en/ndb-examples.html"
           (let* ((dict (ndbapi:ndb-get-dictionary ndb))
                  (table (ndbapi:dictionary-get-table dict table-name))
                  (table-default-record (ndbapi:table-get-default-record table))
-                 (columns (ndbapi.ffi::table-get-no-of-columns table)))
+                 (columns (ndbapi:table-get-no-of-columns table)))
 
             (list :row-length
-                  (ndbapi.ffi::ndb-dictionary-get-record-row-length table-default-record)
+                  (ndbapi:ndb-dictionary-get-record-row-length table-default-record)
                   :columns
                   (loop for c from 0 below columns
-                        for column = (ndbapi.ffi::table-get-column/swig-1 table c)
-                        collect (let ((attr-id (ndbapi.ffi::column-get-attr-id column)))
+                        for column = (ndbapi:table-get-column-by-index table c)
+                        collect (let ((attr-id (ndbapi:column-get-attr-id column)))
                                   (list c
-                                        :name (ndbapi.ffi::column-get-name column)
-                                        :column-type (ndbapi.ffi::column-get-type column)
-                                        :array-type (ndbapi.ffi::column-get-array-type column)
-                                        :length (ndbapi.ffi::column-get-length column)
-                                        :size (ndbapi.ffi::column-get-size column)
-                                        :size-in-bytes (ndbapi.ffi::column-get-size-in-bytes column)
+                                        :name (ndbapi:column-get-name column)
+                                        :column-type (ndbapi:column-get-type column)
+                                        :array-type (ndbapi:column-get-array-type column)
+                                        :length (ndbapi:column-get-length column)
+                                        :size (ndbapi:column-get-size column)
+                                        :size-in-bytes (ndbapi:column-get-size-in-bytes column)
                                         :offset (cffi:with-foreign-objects ((offset :uint32))
-                                                  (if (ndbapi.ffi::ndb-dictionary-get-offset table-default-record attr-id offset)
+                                                  (if (ndbapi:ndb-dictionary-get-offset table-default-record attr-id offset)
                                                       (cffi:mem-ref offset :uint32)
                                                       :error-attribute-not-found))
                                         :attr-id attr-id
-                                        :nullable (when (ndbapi.ffi::column-get-nullable column)
+                                        :nullable (when (ndbapi:column-get-nullable column)
                                                     (cffi:with-foreign-objects ((bytes :uint32)
                                                                                 (bit :uint32))
-                                                      (if (ndbapi.ffi::ndb-dictionary-get-null-bit-offset table-default-record attr-id bytes bit)
+                                                      (if (ndbapi:ndb-dictionary-get-null-bit-offset table-default-record attr-id bytes bit)
                                                           (list :nullbit-byte-offset (cffi:mem-ref bytes :uint32)
                                                                 :nullbit-bit-in-byte (cffi:mem-ref bit :uint32))
                                                           :error-attribute-not-present)))))))))))))

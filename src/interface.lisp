@@ -18,7 +18,8 @@
                 :ndb-cluster-connection-connect
                 :ndb-cluster-connection-wait-until-ready
                 :new-ndb
-                :ndb-init ;; other ndb-init renamed to :ndb-begin to avoid conflict
+                :ndb-init ;; this is ndb::init(), the other ndb_init was
+                          ;; renamed to :ndb-api-begin to avoid conflict
                 :ndb-get-ndb-error
                 :explicitly-check-for-error
                 :explicitly-check-for-transaction-error
@@ -27,12 +28,14 @@
                 :dictionary-get-table
                 :dictionary-invalidate-table
                 :dictionary-remove-cached-table
+                :dictionary-list-indexes
                 :dictionary-get-index
                 :dictionary-invalidate-index
                 :dictionary-remove-cached-index
                 :ndb-transaction-scan-index
                 :ndb-index-scan-operation-set-bound
                 :ndb-index-scan-operation-set-bound/recattr
+                :ndb-index-scan-operation-set-bound/partition-pruned
                 :ndb-transaction-get-ndb-index-scan-operation
                 :ndb-transaction-scan-table
                 :ndb-index-scan-operation-read-tuples
@@ -44,17 +47,21 @@
                 :ndb-scan-operation-update-current-tuple
                 :ndb-scan-operation-set-interpreted-code
                 :ndb-operation-get-value
-                :ndb-begin ;; this ndb-init renamed to :ndb-begin to avoid conflict
-                :initialized-ndb-init-p
-                :ensure-ndb-init
-                :*ndb-init*
-                :ndb-end
+                :ndb-api-begin ;; ndb_init initializes the ndb api, and is not to be confused with ndb::init(),
+                               ;; which is called ndb-init in lisp. ndb_init initializes the whole ndb api,
+                               ;; while ndb-init only initializes and individual ndb object.
+                               ;; rename ndb_init to ndb-api-begin to fix this confusion,
+                :ndb-api-initialisation-is-initialized-p
+                :ensure-ndb-api-initialisation
+                :*ndb-api-initialisation*
+                :ndb-api-end
                 :ndb-get-dictionary
                 :index-get-default-record
                 :table-get-default-record
                 :table-get-column
+                :table-get-column-by-index
                 :ndb-free-object
-                :with-ndb-init
+                :with-ndb-api-initialisation
                 :with-ndb-cluster-connection
                 :with-ndb
                 :*ndb*
@@ -68,6 +75,8 @@
                 :ndb-transaction-write-tuple
                 :ndb-transaction-delete-tuple
                 :ndb-transaction-read-tuple
+                ;; static methods of NDbDictionary
+                :ndb-dictionary-set-null
                 ;; pseudo columns
                 :column-fragment :column-fragment-fixed-memory :column-fragment-varsized-memory
                 :column-row-count :column-commit-count :column-row-size
@@ -88,7 +97,16 @@
   (:import-from :ndbapi.ffi
                 :dictionary-get-ndb-error
                 :table-get-name
+                :table-get-no-of-columns
                 :column-get-attr-id
+                :column-get-name
+                :column-get-name
+                :column-get-array-type
+                :column-get-size
+                :column-get-size-in-bytes
+                :column-get-length
+                :column-get-type
+                :column-get-nullable
                 :ndb-transaction-get-ndb-error
                 :index-bound
                 :index-get-name
@@ -96,7 +114,25 @@
                 :ndb-operation-get-ndb-transaction
                 :ndb-close-transaction
                 :scan-options
-                :get-value-spec)
+                :get-value-spec
+                :table-equal
+                :ndb-interpreted-code
+                :ndb-get-event-buffer-memory-usage
+                ;; static methods of NDbDictionary
+                :ndb-dictionary-get-record-type
+                :ndb-dictionary-get-record-table-name
+                :ndb-dictionary-get-record-index-name
+                :ndb-dictionary-get-first-attr-id
+                :ndb-dictionary-get-next-attr-id
+                :ndb-dictionary-get-offset
+                :ndb-dictionary-get-null-bit-offset
+                :ndb-dictionary-get-value-ptr/swig-0
+                :ndb-dictionary-get-value-ptr/swig-1
+                :ndb-dictionary-is-null
+                :ndb-dictionary-get-record-row-length
+                :ndb-dictionary-get-empty-bitmask
+                :ndb-dictionary-print-formatted-value
+                :ndb-dictionary-print-column-type-description)
   (:import-from :ndbapi.types
                 :*ndbapi-verbose*
                 :initialized
@@ -112,12 +148,13 @@
            :ndb-cluster-connection-connect
            :ndb-cluster-connection-wait-until-ready
            :new-ndb
-           :ndb-init ;; renamed to avoid conflict
-           :ndb-begin
-           :initialized-ndb-init-p
-           :ensure-ndb-init
-           :*ndb-init*
-           :ndb-end
+           :ndb-init ;; this is ndb::init(), the other ndb_init was
+                     ;; renamed to :ndb-api-begin to avoid conflict
+           :ndb-api-begin
+           :ndb-api-initialisation-is-initialized-p
+           :ensure-ndb-api-initialisation
+           :*ndb-api-initialisation*
+           :ndb-api-end
            :ndb-get-ndb-error
            :explicitly-check-for-error
            :explicitly-check-for-transaction-error
@@ -126,12 +163,19 @@
            :dictionary-get-table
            :dictionary-invalidate-table
            :dictionary-remove-cached-table
+           :dictionary-list-indexes
            :dictionary-get-index
            :dictionary-invalidate-index
            :dictionary-remove-cached-index
+           :index-get-default-record
+           :table-get-default-record
+           :table-get-column
+           :table-get-column-by-index
+           :table-get-no-of-columns
            :ndb-transaction-scan-index
            :ndb-index-scan-operation-set-bound
            :ndb-index-scan-operation-set-bound/recattr
+           :ndb-index-scan-operation-set-bound/partition-pruned
            :ndb-transaction-get-ndb-index-scan-operation
            :ndb-transaction-scan-table
            :ndb-index-scan-operation-read-tuples
@@ -141,37 +185,10 @@
            :ndb-scan-operation-close
            :ndb-scan-operation-delete-current-tuple
            :ndb-scan-operation-update-current-tuple
-           :new-ndb-interpreted-code
-           :ndb-interpreted-code-interpret-exit-last-row
-           :ndb-interpreted-code-interpret-exit-ok
-           :ndb-interpreted-code-interpret-exit-nok
-           :ndb-interpreted-code-read-attr
-           :ndb-interpreted-code-write-attr
-           :ndb-interpreted-code-load-const-u32
-           :ndb-interpreted-code-def-label
-           :ndb-interpreted-code-branch-label
-           :ndb-interpreted-code-branch-ge
-           :ndb-interpreted-code-branch-gt
-           :ndb-interpreted-code-branch-le
-           :ndb-interpreted-code-branch-lt
-           :ndb-interpreted-code-branch-eq
-           :ndb-interpreted-code-branch-eq-null
-           :ndb-interpreted-code-branch-ne
-           :ndb-interpreted-code-branch-ne-null
-           :ndb-interpreted-code-call-sub
-           :ndb-interpreted-code-def-sub
-           :ndb-interpreted-code-ret-sub
-           :ndb-interpreted-code-sub-val-u32
-           :ndb-interpreted-code-sub-val-u64
-           :ndb-interpreted-code-add-val-u32
-           :ndb-interpreted-code-add-val-u64
-           :ndb-interpreted-code-sub-reg
-           :ndb-interpreted-code-add-reg
-           :ndb-interpreted-code-finalise
            :ndb-scan-operation-set-interpreted-code
            :ndb-operation-get-value
            :ndb-free-object
-           :with-ndb-init
+           :with-ndb-api-initialisation
            :with-ndb-cluster-connection
            :with-ndb
            :*ndb*
@@ -180,12 +197,13 @@
            :with-ndb-transaction-scan-index
            :with-ndb-transaction-get-ndb-index-scan-operation
            :with-ndb-transaction-scan-table
-           :with-ndb-interpreted-code
            :ndb-transaction-update-tuple
            :ndb-transaction-insert-tuple
            :ndb-transaction-write-tuple
            :ndb-transaction-delete-tuple
            :ndb-transaction-read-tuple
+           ;; static methods of NDbDictionary
+           :ndb-dictionary-set-null
            ;; pseudo columns
            :column-fragment :column-fragment-fixed-memory :column-fragment-varsized-memory
            :column-row-count :column-commit-count :column-row-size
@@ -208,9 +226,13 @@
            :dictionary-get-ndb-error
            :table-get-name
            :column-get-attr-id
-           :index-get-default-record
-           :table-get-default-record
-           :table-get-column
+           :column-get-name
+           :column-get-array-type
+           :column-get-size
+           :column-get-size-in-bytes
+           :column-get-length
+           :column-get-type
+           :column-get-nullable
            :ndb-transaction-get-ndb-error
            :index-bound
            :index-get-name
@@ -218,6 +240,24 @@
            :ndb-close-transaction
            :scan-options
            :get-value-spec
+           :table-equal
+           :ndb-interpreted-code
+           :ndb-get-event-buffer-memory-usage
+           ;; static methods of NDbDictionary
+           :ndb-dictionary-get-record-type
+           :ndb-dictionary-get-record-table-name
+           :ndb-dictionary-get-record-index-name
+           :ndb-dictionary-get-first-attr-id
+           :ndb-dictionary-get-next-attr-id
+           :ndb-dictionary-get-offset
+           :ndb-dictionary-get-null-bit-offset
+           :ndb-dictionary-get-value-ptr/swig-0
+           :ndb-dictionary-get-value-ptr/swig-1
+           :ndb-dictionary-is-null
+           :ndb-dictionary-get-record-row-length
+           :ndb-dictionary-get-empty-bitmask
+           :ndb-dictionary-print-formatted-value
+           :ndb-dictionary-print-column-type-description
            ;; from :ndbapi.types
            :*ndbapi-verbose*
            :initialized

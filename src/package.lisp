@@ -1,4 +1,4 @@
-;;; Copyright (c) 2022 Max-Gerd Retzlaff <mgr@matroid.org>, Datagraph GmbH.
+;;; Copyright (c) 2022-2024 Max-Gerd Retzlaff <mgr@matroid.org>, Datagraph GmbH.
 ;;; Distributed under the terms of the GNU General Public License, Version 2.0,
 ;;; see file LICENSE in the top level directory of this repository.
 
@@ -31,7 +31,15 @@
            :column-rowid :column-row-gci :column-row-gci-64
            :column-row-author :column-any-value :column-copy-rowid
            :column-lock-ref :column-op-id :column-optimize
-           :column-fragment-extent-space :column-fragment-free-extent-space)
+           :column-fragment-extent-space :column-fragment-free-extent-space
+           ;; structs
+           :list
+           :element
+           :event-buffer-memory-usage
+           :key-part-ptr
+           :partition-spec
+           :ps-key-part-ptr
+           :ps-union)
   (:documentation "The low-level C++ NDB API interface (for RonDB)."))
 
 (defpackage :ndbapi.ffi.overloading
@@ -50,14 +58,20 @@
 ;; while those files need the other package definitions already...
 
 (defpackage :ndbapi.ic
-  (:nicknames :ndbapi.interpreted-code)
+  (:nicknames :ndbapi.interpreted-code
+              ;; alternative names to fit with ndb ic compiler
+              :ic.ndbapi :ndb-interpreted-code.ndbapi)
   (:export :new
            :interpret-exit-last-row
            :interpret-exit-ok
            :interpret-exit-nok
            :read-attr
+           :read-attr/attr-id
            :write-attr
+           :load-const-u16
            :load-const-u32
+           :load-const-u64
+           :load-const-null
            :def-label
            :branch-label
            :branch-ge
@@ -78,4 +92,52 @@
            :sub-reg
            :add-reg
            :finalise
-           :with-code))
+           :with-code
+           ;; new additions of RONDB-671
+           :lshift-reg
+           :rshift-reg
+           :mul-reg
+           :div-reg
+           :and-reg
+           :or-reg
+           :xor-reg
+           :mod-reg
+           :not-reg
+           :move-reg
+           :add-const-reg
+           :sub-const-reg
+           :lshift-const-reg
+           :rshift-const-reg
+           :mul-const-reg
+           :div-const-reg
+           :and-const-reg
+           :or-const-reg
+           :xor-const-reg
+           :mod-const-reg
+           :read-u8-to-reg/const
+           :read-u16-to-reg/const
+           :read-u32-to-reg/const
+           :read-i64-to-reg/const
+           :read-u8-to-reg/reg
+           :read-u16-to-reg/reg
+           :read-u32-to-reg/reg
+           :read-i64-to-reg/reg
+           :write-u8-reg-to-mem/const
+           :write-u16-reg-to-mem/const
+           :write-u32-reg-to-mem/const
+           :write-i64-reg-to-mem/const
+           :write-u8-reg-to-mem/reg
+           :write-u16-reg-to-mem/reg
+           :write-u32-reg-to-mem/reg
+           :write-i64-reg-to-mem/reg
+           :read-partial
+           :read-full
+           :write-from-mem
+           :append-from-mem
+           :load-const-mem
+           :branch-eq-const
+           :branch-ne-const
+           :branch-gt-const
+           :branch-lt-const
+           :branch-ge-const
+           :branch-le-const))

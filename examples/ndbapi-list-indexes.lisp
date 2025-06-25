@@ -37,18 +37,18 @@ mysql> show indexes from test where Key_name = "s";
 |#
 
 (defun list-indexes (&key connection-string database-name table-name)
-  (ndbapi:ensure-ndb-init)
+  (ndbapi:ensure-ndb-api-initialisation)
   (ndbapi:with-ndb-cluster-connection (ndbapi:*connection* (connection-string)
                                        :name "ndbapi-list-indexes")
     (ndbapi:with-ndb (ndb (ndbapi:*connection* database-name))
 
-      (ndbapi.types::with-foreign-struct (list (list :count 0) '(:struct ndbapi.ffi::list))
+      (ndbapi:with-foreign-struct (list (list :count 0) '(:struct ndbapi.ffi:list))
 
-        (ndbapi.ffi::dictionary-list-indexes/swig-1 (ndbapi::ndb-get-dictionary ndb) list table-name)
+        (ndbapi:dictionary-list-indexes (ndbapi:ndb-get-dictionary ndb) list table-name)
 
-        (loop with count = (cffi:foreign-slot-value list '(:struct ndbapi.ffi::list) :count)
-              with elements = (cffi:foreign-slot-value list '(:struct ndbapi.ffi::list) :elements)
+        (loop with count = (cffi:foreign-slot-value list '(:struct ndbapi.ffi:list) :count)
+              with elements = (cffi:foreign-slot-value list '(:struct ndbapi.ffi:list) :elements)
               for i below count
-              for element = (cffi:mem-aptr elements '(:struct ndbapi.ffi::element) i)
+              for element = (cffi:mem-aptr elements '(:struct ndbapi.ffi:element) i)
               collect (loop for field in '(:id :name :schema :database :type)
-                            nconc (list field (cffi:foreign-slot-value element '(:struct ndbapi.ffi::element) field))))))))
+                            nconc (list field (cffi:foreign-slot-value element '(:struct ndbapi.ffi:element) field))))))))

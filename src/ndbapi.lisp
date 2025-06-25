@@ -10,10 +10,14 @@
 
 (cl:in-package :ndbapi.ffi)
 
-;; ndb_init is not really part of the other ndb_init methods but fits
-(cffi:defcfun ("_wrap_ndb_init" #.(swig-lispify "ndb_init%" 'function)) (ndb-init-type :garbage-collect t))
+;; ndb_init initializes the ndb api, and is not to be confused with ndb::init(),
+;; which is called ndb-init in lisp. ndb_init initializes the whole ndb api,
+;; while ndb-init only initializes and individual ndb object.
+;; rename ndb_init to ndb-api-begin to fix this confusion,
+;; and also ndb_end to ndb_api_end.
+(cffi:defcfun ("_wrap_ndb_init" #.(swig-lispify "ndb_api_begin%" 'function)) (ndb-api-initialisation-type :garbage-collect t))
 
-(cffi:defcfun ("_wrap_ndb_end" #.(swig-lispify "ndb_end%" 'function)) :void
+(cffi:defcfun ("_wrap_ndb_end" #.(swig-lispify "ndb_api_end%" 'function)) :void
   (arg0 :int))
 
 (cl:defconstant #.(swig-lispify "NDB_SIZEOF_CHARP" 'constant) 8)
@@ -31,6 +35,8 @@
 (cl:defconstant #.(swig-lispify "INT_MIN64" 'constant) (cl:lognot #x7FFFFFFFFFFFFFFF))
 
 (cl:defconstant #.(swig-lispify "INT_MAX64" 'constant) #x7FFFFFFFFFFFFFFF)
+
+(cl:defconstant #.(swig-lispify "NDB_OFF_T_MAX" 'constant) #.(swig-lispify "INT_MAX64" 'constant))
 
 (cl:defconstant #.(swig-lispify "NDB_TYPE_UNDEFINED" 'constant) 0)
 
@@ -198,8 +204,40 @@
 
 (cffi:defcfun ("_wrap_new_Ndb_cluster_connection_node_iter" #.(swig-lispify "new_Ndb_cluster_connection_node_iter" 'function)) (ndb-cluster-connection-node-iter-type :garbage-collect t))
 
+(cffi:defcfun ("_wrap_Ndb_cluster_connection_node_iter_set_current_pos" #.(swig-lispify "Ndb_cluster_connection_node_iter_set_current_pos" 'function)) :void
+  (self :pointer)
+  (pos :unsigned-int))
+
+(cffi:defcfun ("_wrap_Ndb_cluster_connection_node_iter_init_get_next_node" #.(swig-lispify "Ndb_cluster_connection_node_iter_init_get_next_node" 'function)) :void
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_Ndb_cluster_connection_node_iter_reset_state" #.(swig-lispify "Ndb_cluster_connection_node_iter_reset_state" 'function)) :void
+  (self :pointer))
+
 (cffi:defcfun ("_wrap_delete_Ndb_cluster_connection_node_iter" #.(swig-lispify "delete_Ndb_cluster_connection_node_iter" 'function)) :void
   (self ndb-cluster-connection-node-iter-type))
+
+(cffi:defcfun ("_wrap_delete_NdbApiLogConsumer" #.(swig-lispify "delete_NdbApiLogConsumer" 'function)) :void
+  (self :pointer))
+
+(cffi:defcenum #.(swig-lispify "LogLevel" 'enumname)
+	#.(swig-lispify "LL_ON" 'enumvalue :keyword)
+	#.(swig-lispify "LL_DEBUG" 'enumvalue :keyword)
+	#.(swig-lispify "LL_INFO" 'enumvalue :keyword)
+	#.(swig-lispify "LL_WARNING" 'enumvalue :keyword)
+	#.(swig-lispify "LL_ERROR" 'enumvalue :keyword)
+	#.(swig-lispify "LL_CRITICAL" 'enumvalue :keyword)
+	#.(swig-lispify "LL_ALERT" 'enumvalue :keyword)
+	#.(swig-lispify "LL_ALL" 'enumvalue :keyword))
+
+(cffi:defcfun ("_wrap_NdbApiLogConsumer_getLogLevelName" #.(swig-lispify "NdbApiLogConsumer_getLogLevelName" 'function)) :string
+  (ll :pointer))
+
+(cffi:defcfun ("_wrap_NdbApiLogConsumer_log" #.(swig-lispify "NdbApiLogConsumer_log" 'function)) :void
+  (self :pointer)
+  (level :pointer)
+  (category :string)
+  (message :string))
 
 (cffi:defcfun ("_wrap_new_Ndb_cluster_connection__SWIG_0" #.(swig-lispify "new_Ndb_cluster_connection/SWIG-0%" 'function)) (ndb-cluster-connection-type :garbage-collect t)
   (connectstring :string))
@@ -226,9 +264,17 @@
   (self ndb-cluster-connection-type)
   (neighbour_node :unsigned-int))
 
-(cffi:defcfun ("_wrap_Ndb_cluster_connection_set_name" #.(swig-lispify "Ndb_cluster_connection_set_name%" 'function)) :void
+(cffi:defcfun ("_wrap_Ndb_cluster_connection_set_name" #.(swig-lispify "Ndb_cluster_connection_set_name" 'function)) :void
   (self ndb-cluster-connection-type)
   (name :string))
+
+(cffi:defcfun ("_wrap_Ndb_cluster_connection_configure_tls" #.(swig-lispify "Ndb_cluster_connection_configure_tls" 'function)) :void
+  (self :pointer)
+  (tls_search_path :string)
+  (mgm_tls_level :int))
+
+(cffi:defcfun ("_wrap_Ndb_cluster_connection_get_tls_certificate_path" #.(swig-lispify "Ndb_cluster_connection_get_tls_certificate_path" 'function)) :string
+  (self :pointer))
 
 (cffi:defcfun ("_wrap_Ndb_cluster_connection_set_service_uri" #.(swig-lispify "Ndb_cluster_connection_set_service_uri" 'function)) :int
   (self ndb-cluster-connection-type)
@@ -240,6 +286,9 @@
 (cffi:defcfun ("_wrap_Ndb_cluster_connection_set_timeout" #.(swig-lispify "Ndb_cluster_connection_set_timeout" 'function)) :int
   (self ndb-cluster-connection-type)
   (timeout_ms :int))
+
+(cffi:defcfun ("_wrap_Ndb_cluster_connection_set_log_consumer" #.(swig-lispify "Ndb_cluster_connection_set_log_consumer" 'function)) :void
+  (log_consumer :pointer))
 
 (cffi:defcfun ("_wrap_Ndb_cluster_connection_connect__SWIG_0" #.(swig-lispify "Ndb_cluster_connection_connect/SWIG-0" 'function)) :int
   (self ndb-cluster-connection-type)
@@ -388,11 +437,12 @@
 (cffi:defcfun ("_wrap_Ndb_cluster_connection_get_min_api_version" #.(swig-lispify "Ndb_cluster_connection_get_min_api_version" 'function)) :unsigned-int
   (self ndb-cluster-connection-type))
 
-(cffi:defcfun ("_wrap_Ndb_cluster_connection_init_get_next_node" #.(swig-lispify "Ndb_cluster_connection_init_get_next_node" 'function)) :void
-  (self ndb-cluster-connection-type)
-  (iter :pointer))
-
 (cffi:defcfun ("_wrap_Ndb_cluster_connection_get_next_node" #.(swig-lispify "Ndb_cluster_connection_get_next_node" 'function)) :unsigned-int
+  (self ndb-cluster-connection-type)
+  (iter :pointer)
+  (arg2 :pointer))
+
+(cffi:defcfun ("_wrap_Ndb_cluster_connection_get_next_node_any" #.(swig-lispify "Ndb_cluster_connection_get_next_node_any" 'function)) :unsigned-int
   (self ndb-cluster-connection-type)
   (iter :pointer))
 
@@ -420,6 +470,9 @@
   (nodes :pointer)
   (cnt :int)
   (timeout :int))
+
+(cffi:defcfun ("_wrap_Ndb_cluster_connection_db_nodes_all_alive" #.(swig-lispify "Ndb_cluster_connection_db_nodes_all_alive" 'function)) :int
+  (self :pointer))
 
 (cl:defconstant #.(swig-lispify "NDB_MAX_NO_OF_ATTRIBUTES_IN_KEY" 'constant) 32)
 
@@ -518,61 +571,61 @@
 	#.(swig-lispify "IndexAccess" 'enumvalue :keyword))
 
 (cffi:defcfun ("_wrap_NdbDictionary_getRecordType" #.(swig-lispify "NdbDictionary_getRecordType" 'function)) :pointer
-  (record ndb-dictionary-type))
+  (record :pointer))
 
 (cffi:defcfun ("_wrap_NdbDictionary_getRecordTableName" #.(swig-lispify "NdbDictionary_getRecordTableName" 'function)) :string
-  (record ndb-dictionary-type))
+  (record :pointer))
 
 (cffi:defcfun ("_wrap_NdbDictionary_getRecordIndexName" #.(swig-lispify "NdbDictionary_getRecordIndexName" 'function)) :string
-  (record ndb-dictionary-type))
+  (record :pointer))
 
 (cffi:defcfun ("_wrap_NdbDictionary_getFirstAttrId" #.(swig-lispify "NdbDictionary_getFirstAttrId" 'function)) :bool
-  (record ndb-dictionary-type)
+  (record :pointer)
   (firstAttrId :pointer))
 
 (cffi:defcfun ("_wrap_NdbDictionary_getNextAttrId" #.(swig-lispify "NdbDictionary_getNextAttrId" 'function)) :bool
-  (record ndb-dictionary-type)
+  (record :pointer)
   (attrId :pointer))
 
-(cffi:defcfun ("_wrap_NdbDictionary_getOffset" #.(swig-lispify "NdbDictionary_getOffset" 'function)) :pointer
-  (record ndb-dictionary-type)
+(cffi:defcfun ("_wrap_NdbDictionary_getOffset" #.(swig-lispify "NdbDictionary_getOffset" 'function)) :bool
+  (record :pointer)
   (attrId :unsigned-int)
   (offset :pointer))
 
-(cffi:defcfun ("_wrap_NdbDictionary_getNullBitOffset" #.(swig-lispify "NdbDictionary_getNullBitOffset" 'function)) :pointer
-  (record ndb-dictionary-type)
+(cffi:defcfun ("_wrap_NdbDictionary_getNullBitOffset" #.(swig-lispify "NdbDictionary_getNullBitOffset" 'function)) :bool
+  (record :pointer)
   (attrId :unsigned-int)
   (nullbit_byte_offset :pointer)
   (nullbit_bit_in_byte :pointer))
 
 (cffi:defcfun ("_wrap_NdbDictionary_getValuePtr__SWIG_0" #.(swig-lispify "NdbDictionary_getValuePtr/SWIG-0" 'function)) :string
-  (record ndb-dictionary-type)
+  (record :pointer)
   (row :string)
   (attrId :unsigned-int))
 
 (cffi:defcfun ("_wrap_NdbDictionary_getValuePtr__SWIG_1" #.(swig-lispify "NdbDictionary_getValuePtr/SWIG-1" 'function)) :string
-  (record ndb-dictionary-type)
+  (record :pointer)
   (row :string)
   (attrId :unsigned-int))
 
-(cffi:defcfun ("_wrap_NdbDictionary_isNull" #.(swig-lispify "NdbDictionary_isNull" 'function)) :pointer
-  (record ndb-dictionary-type)
+(cffi:defcfun ("_wrap_NdbDictionary_isNull" #.(swig-lispify "NdbDictionary_isNull" 'function)) :bool
+  (record :pointer)
   (row :string)
   (attrId :unsigned-int))
 
 (cffi:defcfun ("_wrap_NdbDictionary_setNull" #.(swig-lispify "NdbDictionary_setNull" 'function)) :int
-  (record ndb-dictionary-type)
+  (record :pointer)
   (row :string)
   (attrId :unsigned-int)
   (value :pointer))
 
 (cffi:defcfun ("_wrap_NdbDictionary_getRecordRowLength" #.(swig-lispify "NdbDictionary_getRecordRowLength" 'function)) :unsigned-int
-  (record ndb-dictionary-type))
+  (record :pointer))
 
-(cffi:defcfun ndb-dictionary-type :pointer)
+(cffi:defcfun ("_wrap_NdbDictionary_getEmptyBitmask" #.(swig-lispify "NdbDictionary_getEmptyBitmask" 'function)) :pointer)
 
 (cffi:defcfun ("_wrap_NdbDictionary_printFormattedValue" #.(swig-lispify "NdbDictionary_printFormattedValue" 'function)) :pointer
-  (out ndb-dictionary-type)
+  (out :pointer)
   (format :pointer)
   (c :pointer)
   (val :pointer))
@@ -964,6 +1017,102 @@
 (cffi:defcfun ("Column_FRAGMENT_FREE_EXTENT_SPACE" #.(swig-lispify "Column_FRAGMENT_FREE_EXTENT_SPACE" 'function))
  :pointer)
 
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_0" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_0" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_1" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_1" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_2" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_2" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_3" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_3" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_4" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_4" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_5" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_5" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_6" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_6" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_7" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_7" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_8" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_8" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_9" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_9" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_10" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_10" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_11" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_11" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_12" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_12" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_13" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_13" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_14" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_14" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_15" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_15" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_0" #.(swig-lispify "Column_INTERPRETER_INPUT_0" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_1" #.(swig-lispify "Column_INTERPRETER_INPUT_1" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_2" #.(swig-lispify "Column_INTERPRETER_INPUT_2" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_3" #.(swig-lispify "Column_INTERPRETER_INPUT_3" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_4" #.(swig-lispify "Column_INTERPRETER_INPUT_4" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_5" #.(swig-lispify "Column_INTERPRETER_INPUT_5" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_6" #.(swig-lispify "Column_INTERPRETER_INPUT_6" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_7" #.(swig-lispify "Column_INTERPRETER_INPUT_7" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_8" #.(swig-lispify "Column_INTERPRETER_INPUT_8" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_9" #.(swig-lispify "Column_INTERPRETER_INPUT_9" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_10" #.(swig-lispify "Column_INTERPRETER_INPUT_10" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_11" #.(swig-lispify "Column_INTERPRETER_INPUT_11" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_12" #.(swig-lispify "Column_INTERPRETER_INPUT_12" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_13" #.(swig-lispify "Column_INTERPRETER_INPUT_13" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_14" #.(swig-lispify "Column_INTERPRETER_INPUT_14" 'variable))
+ :pointer)
+
+(cffi:defcvar ("Column_INTERPRETER_INPUT_15" #.(swig-lispify "Column_INTERPRETER_INPUT_15" 'variable))
+ :pointer)
+
 (cffi:defcfun ("_wrap_Column_getSizeInBytes" #.(swig-lispify "Column_getSizeInBytes" 'function)) :int
   (self column-type))
 
@@ -991,17 +1140,21 @@
 
 (cffi:defcfun ("_wrap_Table_getColumn__SWIG_0" #.(swig-lispify "Table_getColumn/SWIG-0" 'function)) :pointer
   (self table-type)
-  (name :string))
+  (name :pointer))
 
 (cffi:defcfun ("_wrap_Table_getColumn__SWIG_1" #.(swig-lispify "Table_getColumn/SWIG-1" 'function)) :pointer
   (self table-type)
-  (attributeId :int))
+  (name :string))
 
 (cffi:defcfun ("_wrap_Table_getColumn__SWIG_2" #.(swig-lispify "Table_getColumn/SWIG-2" 'function)) :pointer
   (self table-type)
-  (name :string))
+  (attributeId :int))
 
 (cffi:defcfun ("_wrap_Table_getColumn__SWIG_3" #.(swig-lispify "Table_getColumn/SWIG-3" 'function)) :pointer
+  (self table-type)
+  (name :string))
+
+(cffi:defcfun ("_wrap_Table_getColumn__SWIG_4" #.(swig-lispify "Table_getColumn/SWIG-4" 'function)) :pointer
   (self table-type)
   (attributeId :int))
 
@@ -1033,9 +1186,9 @@
   (self table-type)
   (no :int))
 
-(cffi:defcfun ("_wrap_Table_equal" #.(swig-lispify "Table_equal" 'function)) :pointer
+(cffi:defcfun ("_wrap_Table_equal" #.(swig-lispify "Table_equal" 'function)) :bool
   (self table-type)
-  (arg1 :pointer))
+  (table-1 table-type))
 
 (cffi:defcfun ("_wrap_Table_use_new_hash_function" #.(swig-lispify "Table_use_new_hash_function" 'function)) :pointer
   (self table-type))
@@ -1046,7 +1199,7 @@
 (cffi:defcfun ("_wrap_Table_getFrmLength" #.(swig-lispify "Table_getFrmLength" 'function)) :unsigned-int
   (self table-type))
 
-(cffi:defcfun ("_wrap_Table_getDefaultRecord" #.(swig-lispify "Table_getDefaultRecord%" 'function)) :pointer
+(cffi:defcfun ("_wrap_Table_getDefaultRecord" #.(swig-lispify "Table_getDefaultRecord" 'function)) :pointer
   (self table-type))
 
 (cffi:defcfun ("_wrap_new_Table__SWIG_0" #.(swig-lispify "new_Table/SWIG-0" 'function)) (table-type :garbage-collect t)
@@ -1368,6 +1521,23 @@
 (cffi:defcfun ("_wrap_Table_hasDefaultValues" #.(swig-lispify "Table_hasDefaultValues" 'function)) :pointer
   (self table-type))
 
+(cffi:defcfun ("_wrap_Table_setTTLSec" #.(swig-lispify "Table_setTTLSec" 'function)) :void
+  (self :pointer)
+  (sec :unsigned-int))
+
+(cffi:defcfun ("_wrap_Table_getTTLSec" #.(swig-lispify "Table_getTTLSec" 'function)) :unsigned-int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_Table_setTTLColumnNo" #.(swig-lispify "Table_setTTLColumnNo" 'function)) :void
+  (self :pointer)
+  (no :unsigned-int))
+
+(cffi:defcfun ("_wrap_Table_getTTLColumnNo" #.(swig-lispify "Table_getTTLColumnNo" 'function)) :unsigned-int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_Table_isTTLEnabled" #.(swig-lispify "Table_isTTLEnabled" 'function)) :pointer
+  (self :pointer))
+
 (cffi:defcfun ("_wrap_Index_getName" #.(swig-lispify "Index_getName" 'function)) :string
   (self index-type))
 
@@ -1408,7 +1578,7 @@
 (cffi:defcfun ("_wrap_Index_getObjectId" #.(swig-lispify "Index_getObjectId" 'function)) :int
   (self index-type))
 
-(cffi:defcfun ("_wrap_Index_getDefaultRecord" #.(swig-lispify "Index_getDefaultRecord%" 'function)) :pointer
+(cffi:defcfun ("_wrap_Index_getDefaultRecord" #.(swig-lispify "Index_getDefaultRecord" 'function)) :pointer
   (self index-type))
 
 (cffi:defcfun ("_wrap_new_Index__SWIG_0" #.(swig-lispify "new_Index/SWIG-0" 'function)) (index-type :garbage-collect t)
@@ -2010,15 +2180,6 @@
 (cffi:defcfun ("_wrap_Dictionary_listObjects__SWIG_2" #.(swig-lispify "Dictionary_listObjects/SWIG-2" 'function)) :int
   (self :pointer)
   (list :pointer)
-  (type :pointer))
-
-(cffi:defcfun ("_wrap_Dictionary_listObjects__SWIG_3" #.(swig-lispify "Dictionary_listObjects/SWIG-3" 'function)) :int
-  (self :pointer)
-  (list :pointer))
-
-(cffi:defcfun ("_wrap_Dictionary_listObjects__SWIG_4" #.(swig-lispify "Dictionary_listObjects/SWIG-4" 'function)) :int
-  (self :pointer)
-  (list :pointer)
   (type :pointer)
   (fullyQualified :pointer))
 
@@ -2064,15 +2225,10 @@
 (cffi:defcfun ("_wrap_Dictionary_listIndexes__SWIG_1" #.(swig-lispify "Dictionary_listIndexes/SWIG-1" 'function)) :int
   (self :pointer)
   (list :pointer)
-  (tableName :string))
-
-(cffi:defcfun ("_wrap_Dictionary_listIndexes__SWIG_2" #.(swig-lispify "Dictionary_listIndexes/SWIG-2" 'function)) :int
-  (self :pointer)
-  (list :pointer)
   (tableName :string)
   (fullyQualified :pointer))
 
-(cffi:defcfun ("_wrap_Dictionary_listIndexes__SWIG_3" #.(swig-lispify "Dictionary_listIndexes/SWIG-3" 'function)) :int
+(cffi:defcfun ("_wrap_Dictionary_listIndexes__SWIG_2" #.(swig-lispify "Dictionary_listIndexes/SWIG-2" 'function)) :int
   (self :pointer)
   (list :pointer)
   (table :pointer))
@@ -2102,11 +2258,7 @@
 (cffi:defcfun ("_wrap_Dictionary_releaseEvent" #.(swig-lispify "Dictionary_releaseEvent" 'function)) :void
   (event :pointer))
 
-(cffi:defcfun ("_wrap_Dictionary_listEvents__SWIG_0" #.(swig-lispify "Dictionary_listEvents/SWIG-0" 'function)) :int
-  (self :pointer)
-  (list :pointer))
-
-(cffi:defcfun ("_wrap_Dictionary_listEvents__SWIG_1" #.(swig-lispify "Dictionary_listEvents/SWIG-1" 'function)) :int
+(cffi:defcfun ("_wrap_Dictionary_listEvents" #.(swig-lispify "Dictionary_listEvents" 'function)) :int
   (self :pointer)
   (list :pointer))
 
@@ -2487,6 +2639,12 @@
   (self :pointer)
   (dbname :string))
 
+(cffi:defcfun ("_wrap_Dictionary_invalidateTableGlobal" #.(swig-lispify "Dictionary_invalidateTableGlobal" 'function)) :void
+  (self :pointer)
+  (dbName :string)
+  (schemaName :string)
+  (tableName :string))
+
 (cffi:defcfun ("_wrap_Dictionary_createRecord__SWIG_0" #.(swig-lispify "Dictionary_createRecord/SWIG-0" 'function)) :pointer
   (self :pointer)
   (table :pointer)
@@ -2781,7 +2939,7 @@
 (cffi:defcfun ("_wrap_Ndb_waitUntilReady__SWIG_1" #.(swig-lispify "Ndb_waitUntilReady/SWIG-1" 'function)) :int
   (self ndb-type))
 
-(cffi:defcfun ("_wrap_Ndb_getDictionary" #.(swig-lispify "Ndb_getDictionary%" 'function)) :pointer
+(cffi:defcfun ("_wrap_Ndb_getDictionary" #.(swig-lispify "Ndb_getDictionary" 'function)) :pointer
   (self ndb-type))
 
 (cffi:defcfun ("_wrap_Ndb_createEventOperation" #.(swig-lispify "Ndb_createEventOperation" 'function)) :pointer
@@ -2842,6 +3000,13 @@
   (iter :pointer)
   (event_types :pointer)
   (cumulative_any_value :pointer))
+
+(cffi:defcfun ("_wrap_Ndb_getNextEventOpInEpoch4" #.(swig-lispify "Ndb_getNextEventOpInEpoch4" 'function)) :pointer
+  (self :pointer)
+  (iter :pointer)
+  (event_types :pointer)
+  (cumulative_any_value :pointer)
+  (filtered_any_value :pointer))
 
 (cffi:defcfun ("_wrap_Ndb_getHighestQueuedEpoch" #.(swig-lispify "Ndb_getHighestQueuedEpoch" 'function)) :unsigned-long-long
   (self ndb-type))
@@ -3191,6 +3356,10 @@
   (self ndb-type)
   (id :unsigned-int))
 
+(cffi:defcfun ("_wrap_Ndb_set_optimized_node_selection" #.(swig-lispify "Ndb_set_optimized_node_selection" 'function)) :void
+  (self :pointer)
+  (val :int))
+
 (cffi:defcstruct #.(swig-lispify "EventBufferMemoryUsage" 'classname)
 	(#.(swig-lispify "allocated_bytes" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "used_bytes" 'slotname :keyword) :unsigned-int)
@@ -3474,6 +3643,72 @@
   (self :pointer)
   (aColumn :pointer))
 
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_0" #.(swig-lispify "NdbOperation_getValueExt/SWIG-0" 'function)) :pointer
+  (self :pointer)
+  (anAttrName :string)
+  (aValue :string)
+  (aStartPos :unsigned-int)
+  (aSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_1" #.(swig-lispify "NdbOperation_getValueExt/SWIG-1" 'function)) :pointer
+  (self :pointer)
+  (anAttrName :string)
+  (aValue :string)
+  (aStartPos :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_2" #.(swig-lispify "NdbOperation_getValueExt/SWIG-2" 'function)) :pointer
+  (self :pointer)
+  (anAttrName :string)
+  (aValue :string))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_3" #.(swig-lispify "NdbOperation_getValueExt/SWIG-3" 'function)) :pointer
+  (self :pointer)
+  (anAttrName :string))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_4" #.(swig-lispify "NdbOperation_getValueExt/SWIG-4" 'function)) :pointer
+  (self :pointer)
+  (anAttrId :unsigned-int)
+  (aValue :string)
+  (aStartPos :unsigned-int)
+  (aSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_5" #.(swig-lispify "NdbOperation_getValueExt/SWIG-5" 'function)) :pointer
+  (self :pointer)
+  (anAttrId :unsigned-int)
+  (aValue :string)
+  (aStartPos :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_6" #.(swig-lispify "NdbOperation_getValueExt/SWIG-6" 'function)) :pointer
+  (self :pointer)
+  (anAttrId :unsigned-int)
+  (aValue :string))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_7" #.(swig-lispify "NdbOperation_getValueExt/SWIG-7" 'function)) :pointer
+  (self :pointer)
+  (anAttrId :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_8" #.(swig-lispify "NdbOperation_getValueExt/SWIG-8" 'function)) :pointer
+  (self :pointer)
+  (arg1 :pointer)
+  (val :string)
+  (aStartPos :unsigned-int)
+  (aSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_9" #.(swig-lispify "NdbOperation_getValueExt/SWIG-9" 'function)) :pointer
+  (self :pointer)
+  (arg1 :pointer)
+  (val :string)
+  (aStartPos :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_10" #.(swig-lispify "NdbOperation_getValueExt/SWIG-10" 'function)) :pointer
+  (self :pointer)
+  (arg1 :pointer)
+  (val :string))
+
+(cffi:defcfun ("_wrap_NdbOperation_getValueExt__SWIG_11" #.(swig-lispify "NdbOperation_getValueExt/SWIG-11" 'function)) :pointer
+  (self :pointer)
+  (arg1 :pointer))
+
 (cffi:defcfun ("_wrap_NdbOperation_setValue__SWIG_0" #.(swig-lispify "NdbOperation_setValue/SWIG-0" 'function)) :int
   (self :pointer)
   (anAttrName :string)
@@ -3484,6 +3719,28 @@
   (self :pointer)
   (anAttrName :string)
   (aValue :string))
+
+(cffi:defcfun ("_wrap_NdbOperation_appendValue__SWIG_0" #.(swig-lispify "NdbOperation_appendValue/SWIG-0" 'function)) :int
+  (self :pointer)
+  (anAttrName :string)
+  (aValue :string))
+
+(cffi:defcfun ("_wrap_NdbOperation_appendValue__SWIG_1" #.(swig-lispify "NdbOperation_appendValue/SWIG-1" 'function)) :int
+  (self :pointer)
+  (anAttrId :unsigned-int)
+  (aValue :string))
+
+(cffi:defcfun ("_wrap_NdbOperation_setPartialValue__SWIG_0" #.(swig-lispify "NdbOperation_setPartialValue/SWIG-0" 'function)) :int
+  (self :pointer)
+  (anAttrName :string)
+  (aValue :string)
+  (startPos :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbOperation_setPartialValue__SWIG_1" #.(swig-lispify "NdbOperation_setPartialValue/SWIG-1" 'function)) :int
+  (self :pointer)
+  (anAttrId :unsigned-int)
+  (aValue :string)
+  (startPos :unsigned-int))
 
 (cffi:defcfun ("_wrap_NdbOperation_setValue__SWIG_2" #.(swig-lispify "NdbOperation_setValue/SWIG-2" 'function)) :int
   (self :pointer)
@@ -3853,10 +4110,7 @@
 (cffi:defcfun ("_wrap_NdbOperation_getNdbError" #.(swig-lispify "NdbOperation_getNdbError" 'function)) :pointer
   (self :pointer))
 
-(cffi:defcfun ("_wrap_NdbOperation_getNdbErrorLine__SWIG_0" #.(swig-lispify "NdbOperation_getNdbErrorLine/SWIG-0" 'function)) :int
-  (self :pointer))
-
-(cffi:defcfun ("_wrap_NdbOperation_getNdbErrorLine__SWIG_1" #.(swig-lispify "NdbOperation_getNdbErrorLine/SWIG-1" 'function)) :int
+(cffi:defcfun ("_wrap_NdbOperation_getNdbErrorLine" #.(swig-lispify "NdbOperation_getNdbErrorLine" 'function)) :int
   (self :pointer))
 
 (cffi:defcfun ("_wrap_NdbOperation_getTableName" #.(swig-lispify "NdbOperation_getTableName" 'function)) :string
@@ -3902,6 +4156,13 @@
 (cffi:defcfun ("_wrap_NdbOperation_getPartitionId" #.(swig-lispify "NdbOperation_getPartitionId" 'function)) :unsigned-int
   (self :pointer))
 
+(cffi:defcfun ("_wrap_NdbOperation_setTTLPurgeWindowSize" #.(swig-lispify "NdbOperation_setTTLPurgeWindowSize" 'function)) :void
+  (self :pointer)
+  (size :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbOperation_getTTLPurgeWindowSize" #.(swig-lispify "NdbOperation_getTTLPurgeWindowSize" 'function)) :unsigned-int
+  (self :pointer))
+
 (cffi:defcfun ("_wrap_NdbOperation_getLockHandle__SWIG_0" #.(swig-lispify "NdbOperation_getLockHandle/SWIG-0" 'function)) :pointer
   (self :pointer))
 
@@ -3930,24 +4191,395 @@
 (cffi:defcstruct #.(swig-lispify "GetValueSpec" 'classname)
 	(#.(swig-lispify "column" 'slotname :keyword) :pointer)
 	(#.(swig-lispify "appStorage" 'slotname :keyword) :pointer)
-	(#.(swig-lispify "recAttr" 'slotname :keyword) :pointer))
+	(#.(swig-lispify "recAttr" 'slotname :keyword) :pointer)
+        (#.(swig-lispify "m_startPos" 'slotname :keyword) :unsigned-int)
+        (#.(swig-lispify "m_size" 'slotname :keyword) :unsigned-int))
 
 (cffi:defcstruct #.(swig-lispify "SetValueSpec" 'classname)
 	(#.(swig-lispify "column" 'slotname :keyword) :pointer)
-	(#.(swig-lispify "value" 'slotname :keyword) :pointer))
+	(#.(swig-lispify "value" 'slotname :keyword) :pointer)
+        (#.(swig-lispify "m_append_flag" 'slotname :keyword) :pointer))
+
+(cffi:defbitfield (#.(swig-lispify "OperationOptionsFlags" 'enumname) :unsigned-long-long)
+        (#.(swig-lispify "OO_ABORTOPTION" 'enumvalue :keyword) #.#x01)
+        (#.(swig-lispify "OO_GETVALUE" 'enumvalue :keyword) #.#x02)
+        (#.(swig-lispify "OO_SETVALUE" 'enumvalue :keyword) #.#x04)
+        (#.(swig-lispify "OO_PARTITION_ID" 'enumvalue :keyword) #.#x08)
+        (#.(swig-lispify "OO_INTERPRETED" 'enumvalue :keyword) #.#x10)
+        (#.(swig-lispify "OO_ANYVALUE" 'enumvalue :keyword) #.#x20)
+        (#.(swig-lispify "OO_CUSTOMDATA" 'enumvalue :keyword) #.#x40)
+        (#.(swig-lispify "OO_LOCKHANDLE" 'enumvalue :keyword) #.#x80)
+        (#.(swig-lispify "OO_QUEUABLE" 'enumvalue :keyword) #.#x100)
+        (#.(swig-lispify "OO_NOT_QUEUABLE" 'enumvalue :keyword) #.#x200)
+        (#.(swig-lispify "OO_DEFERRED_CONSTAINTS" 'enumvalue :keyword) #.#x400)
+        (#.(swig-lispify "OO_DISABLE_FK" 'enumvalue :keyword) #.#x800)
+        (#.(swig-lispify "OO_NOWAIT" 'enumvalue :keyword) #.#x1000)
+        (#.(swig-lispify "OO_GET_FINAL_VALUE" 'enumvalue :keyword) #.#x2000)
+        (#.(swig-lispify "OO_REPLICA_APPLIER" 'enumvalue :keyword) #.#x4000)
+        ;; TTL related
+        (#.(swig-lispify "OO_TTL_IGNORE" 'enumvalue :keyword) #.#x8000)
+        (#.(swig-lispify "OO_INTERPRETED_INSERT" 'enumvalue :keyword) #.#x10000)
+        (#.(swig-lispify "OO_DIRTY_FLAG" 'enumvalue :keyword) #.#x20000)
+        (#.(swig-lispify "OO_TTL_ONLY_EXPIRED" 'enumvalue :keyword) #.#x40000)
+        (#.(swig-lispify "OO_BATCH_SAFE_FLAG" 'enumvalue :keyword) #.#x80000)
+        (#.(swig-lispify "OO_BATCH_UNSAFE_FLAG" 'enumvalue :keyword) #.#x100000))
 
 (cffi:defcstruct #.(swig-lispify "OperationOptions" 'classname)
-	(#.(swig-lispify "size" 'slotname :keyword) :pointer)
+        ;; the size() function is static and actually not part of the struct
+	;; (#.(swig-lispify "size" 'slotname :keyword) :pointer)
 	(#.(swig-lispify "optionsPresent" 'slotname :keyword) :unsigned-long-long)
 	(#.(swig-lispify "abortOption" 'slotname :keyword) :pointer)
 	(#.(swig-lispify "extraGetValues" 'slotname :keyword) :pointer)
 	(#.(swig-lispify "numExtraGetValues" 'slotname :keyword) :unsigned-int)
+	(#.(swig-lispify "extraGetFinalValues" 'slotname :keyword) :pointer)
+	(#.(swig-lispify "numExtraGetFinalValues" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "extraSetValues" 'slotname :keyword) :pointer)
 	(#.(swig-lispify "numExtraSetValues" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "partitionId" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "interpretedCode" 'slotname :keyword) :pointer)
 	(#.(swig-lispify "anyValue" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "customData" 'slotname :keyword) :pointer))
+
+
+(cl:defconstant #.(swig-lispify "PA_CHECK" 'constant) 1)
+
+(cl:defconstant #.(swig-lispify "MAX_AGG_RESULT_BATCH_BYTES" 'constant) 8192)
+
+(cl:defconstant #.(swig-lispify "DEF_AGG_RESULT_BATCH_BYTES" 'constant) 4096)
+
+(cl:defconstant #.(swig-lispify "MAX_AGG_N_GROUPBY_COLS" 'constant) 128)
+
+(cl:defconstant #.(swig-lispify "MAX_AGG_N_RESULTS" 'constant) 256)
+
+(cl:defconstant #.(swig-lispify "MAX_AGG_PROGRAM_WORD_SIZE" 'constant) 1024)
+
+(cl:defconstant #.(swig-lispify "PUSHDOWN_AGGREGATION_VERSION" 'constant) 1)
+
+(cffi:defcenum #.(swig-lispify "InterpreterOp" 'enumname)
+	(#.(swig-lispify "kOpUnknown" 'enumvalue :keyword) #.0)
+	#.(swig-lispify "kOpPlus" 'enumvalue :keyword)
+	#.(swig-lispify "kOpMinus" 'enumvalue :keyword)
+	#.(swig-lispify "kOpMul" 'enumvalue :keyword)
+	#.(swig-lispify "kOpDiv" 'enumvalue :keyword)
+	#.(swig-lispify "kOpDivInt" 'enumvalue :keyword)
+	#.(swig-lispify "kOpMod" 'enumvalue :keyword)
+	#.(swig-lispify "kOpLoadCol" 'enumvalue :keyword)
+	#.(swig-lispify "kOpLoadConst" 'enumvalue :keyword)
+	#.(swig-lispify "kOpMov" 'enumvalue :keyword)
+	#.(swig-lispify "kOpSum" 'enumvalue :keyword)
+	#.(swig-lispify "kOpMax" 'enumvalue :keyword)
+	#.(swig-lispify "kOpMin" 'enumvalue :keyword)
+	#.(swig-lispify "kOpCount" 'enumvalue :keyword)
+	#.(swig-lispify "kOpTotal" 'enumvalue :keyword))
+
+(cffi:defcenum #.(swig-lispify "InterpreterRegisters" 'enumname)
+	(#.(swig-lispify "kReg1" 'enumvalue :keyword) #.0)
+	#.(swig-lispify "kReg2" 'enumvalue :keyword)
+	#.(swig-lispify "kReg3" 'enumvalue :keyword)
+	#.(swig-lispify "kReg4" 'enumvalue :keyword)
+	#.(swig-lispify "kReg5" 'enumvalue :keyword)
+	#.(swig-lispify "kReg6" 'enumvalue :keyword)
+	#.(swig-lispify "kReg7" 'enumvalue :keyword)
+	#.(swig-lispify "kReg8" 'enumvalue :keyword)
+	#.(swig-lispify "kRegTotal" 'enumvalue :keyword))
+
+(cffi:defcunion #.(swig-lispify "DataValue" 'classname)
+	(#.(swig-lispify "val_int64" 'slotname) :long-long)
+	(#.(swig-lispify "val_uint64" 'slotname) :unsigned-long-long)
+	(#.(swig-lispify "val_double" 'slotname) :double)
+	(#.(swig-lispify "val_ptr" 'slotname) :pointer))
+
+(cffi:defcstruct #.(swig-lispify "Register" 'classname)
+	(#.(swig-lispify "type" 'slotname) :unsigned-int)
+        (#.(swig-lispify "value" 'slotname) (:union #.(swig-lispify "DataValue" 'classname)))
+	(#.(swig-lispify "is_unsigned" 'slotname) :pointer)
+	(#.(swig-lispify "is_null" 'slotname) :pointer))
+
+(cffi:defcstruct #.(swig-lispify "GBColInfo" 'classname)
+	(#.(swig-lispify "type" 'slotname) :unsigned-int)
+	(#.(swig-lispify "is_unsigned" 'slotname) :pointer))
+
+(cffi:defcstruct #.(swig-lispify "GBHashEntry" 'classname)
+	(#.(swig-lispify "ptr" 'slotname) :string)
+	(#.(swig-lispify "len" 'slotname) :unsigned-int))
+
+(cffi:defcstruct #.(swig-lispify "GBHashEntryCmp" 'classname)
+	(#.(swig-lispify "__funcall__" 'slotname) :pointer))
+
+(cl:defconstant #.(swig-lispify "_GLIBCXX_MAP" 'constant) 1)
+
+(cl:defconstant #.(swig-lispify "MAX_PROGRAM_SIZE" 'constant) 4096)
+
+(cl:defconstant #.(swig-lispify "MAX_AGGREGATION_OP_SIZE" 'constant) 256)
+
+(cffi:defcstruct #.(swig-lispify "AggregationError" 'classname)
+	(#.(swig-lispify "errno_" 'slotname) :unsigned-int)
+	(#.(swig-lispify "err_msg_" 'slotname) :string))
+
+(cffi:defcenum #.(swig-lispify "NdbAggregatorError" 'enumname)
+	(#.(swig-lispify "kErrUnSupportedColumn" 'enumvalue :keyword) #.0)
+	#.(swig-lispify "kErrInvalidColumnName" 'enumvalue :keyword)
+	#.(swig-lispify "kErrInvalidColumnId" 'enumvalue :keyword)
+	#.(swig-lispify "kErrInvalidRegNo" 'enumvalue :keyword)
+	#.(swig-lispify "kErrInvalidAggNo" 'enumvalue :keyword)
+	#.(swig-lispify "kErrAggNoUsed" 'enumvalue :keyword)
+	#.(swig-lispify "kErrEmptyProgram" 'enumvalue :keyword)
+	#.(swig-lispify "kErrAlreadyFinalized" 'enumvalue :keyword)
+	#.(swig-lispify "kErrTooBigResult" 'enumvalue :keyword)
+	#.(swig-lispify "kErrTooBigProgram" 'enumvalue :keyword)
+	#.(swig-lispify "kErrTooManyGroupbyCols" 'enumvalue :keyword)
+	#.(swig-lispify "kErrEmptyAggResult" 'enumvalue :keyword)
+	#.(swig-lispify "kErrTooManyAggResult" 'enumvalue :keyword)
+	#.(swig-lispify "kErrMaxErrno" 'enumvalue :keyword))
+
+(cffi:defcvar ("g_errors_" #.(swig-lispify "g_errors_" 'variable))
+ :pointer)
+
+(cffi:defcfun ("_wrap_new_NdbAggregator" #.(swig-lispify "new_NdbAggregator" 'function)) (ndb-aggregator-type :garbage-collect t)
+  (table :pointer))
+
+(cffi:defcfun ("_wrap_delete_NdbAggregator" #.(swig-lispify "delete_NdbAggregator" 'function)) :void
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_buffer" #.(swig-lispify "NdbAggregator_buffer" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_instructions_length" #.(swig-lispify "NdbAggregator_instructions_length" 'function)) :unsigned-int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_n_gb_cols" #.(swig-lispify "NdbAggregator_n_gb_cols" 'function)) :unsigned-int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_finalized" #.(swig-lispify "NdbAggregator_finalized" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_finished" #.(swig-lispify "NdbAggregator_finished" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_GetError" #.(swig-lispify "NdbAggregator_GetError" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_table_impl" #.(swig-lispify "NdbAggregator_table_impl" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_disk_columns" #.(swig-lispify "NdbAggregator_disk_columns" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_ProcessRes" #.(swig-lispify "NdbAggregator_ProcessRes" 'function)) :int
+  (self :pointer)
+  (buf :string))
+
+(cffi:defcfun ("_wrap_NdbAggregator_LoadColumn__SWIG_0" #.(swig-lispify "NdbAggregator_LoadColumn/SWIG-0" 'function)) :pointer
+  (self :pointer)
+  (name :string)
+  (reg_id :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_LoadColumn__SWIG_1" #.(swig-lispify "NdbAggregator_LoadColumn/SWIG-1" 'function)) :pointer
+  (self :pointer)
+  (col_id :int)
+  (reg_id :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_LoadUint64" #.(swig-lispify "NdbAggregator_LoadUint64" 'function)) :pointer
+  (self :pointer)
+  (value :unsigned-long-long)
+  (reg_id :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_LoadInt64" #.(swig-lispify "NdbAggregator_LoadInt64" 'function)) :pointer
+  (self :pointer)
+  (value :long-long)
+  (reg_id :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_LoadDouble" #.(swig-lispify "NdbAggregator_LoadDouble" 'function)) :pointer
+  (self :pointer)
+  (value :double)
+  (reg_id :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Mov" #.(swig-lispify "NdbAggregator_Mov" 'function)) :pointer
+  (self :pointer)
+  (reg_1 :unsigned-int)
+  (reg_2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Add" #.(swig-lispify "NdbAggregator_Add" 'function)) :pointer
+  (self :pointer)
+  (reg_1 :unsigned-int)
+  (reg_2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Minus" #.(swig-lispify "NdbAggregator_Minus" 'function)) :pointer
+  (self :pointer)
+  (reg_1 :unsigned-int)
+  (reg_2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Mul" #.(swig-lispify "NdbAggregator_Mul" 'function)) :pointer
+  (self :pointer)
+  (reg_1 :unsigned-int)
+  (reg_2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Div" #.(swig-lispify "NdbAggregator_Div" 'function)) :pointer
+  (self :pointer)
+  (reg_1 :unsigned-int)
+  (reg_2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_DivInt" #.(swig-lispify "NdbAggregator_DivInt" 'function)) :pointer
+  (self :pointer)
+  (reg_1 :unsigned-int)
+  (reg_2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Mod" #.(swig-lispify "NdbAggregator_Mod" 'function)) :pointer
+  (self :pointer)
+  (reg_1 :unsigned-int)
+  (reg_2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Sum" #.(swig-lispify "NdbAggregator_Sum" 'function)) :pointer
+  (self :pointer)
+  (agg_id :unsigned-int)
+  (reg_id :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Max" #.(swig-lispify "NdbAggregator_Max" 'function)) :pointer
+  (self :pointer)
+  (agg_id :unsigned-int)
+  (reg_id :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Min" #.(swig-lispify "NdbAggregator_Min" 'function)) :pointer
+  (self :pointer)
+  (agg_id :unsigned-int)
+  (reg_id :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Count" #.(swig-lispify "NdbAggregator_Count" 'function)) :pointer
+  (self :pointer)
+  (agg_id :unsigned-int)
+  (reg_id :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_GroupBy__SWIG_0" #.(swig-lispify "NdbAggregator_GroupBy/SWIG-0" 'function)) :pointer
+  (self :pointer)
+  (name :string))
+
+(cffi:defcfun ("_wrap_NdbAggregator_GroupBy__SWIG_1" #.(swig-lispify "NdbAggregator_GroupBy/SWIG-1" 'function)) :pointer
+  (self :pointer)
+  (col_id :int))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Finalize" #.(swig-lispify "NdbAggregator_Finalize" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_PrepareResults" #.(swig-lispify "NdbAggregator_PrepareResults" 'function)) :void
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_FetchResultRecord" #.(swig-lispify "NdbAggregator_FetchResultRecord" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_gb_map" #.(swig-lispify "NdbAggregator_gb_map" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_new_NdbAggregator_Column" #.(swig-lispify "new_NdbAggregator_Column" 'function)) (ndb-aggregator-column-type :garbage-collect t)
+  (id :unsigned-int)
+  (type :pointer)
+  (byte_size :unsigned-int)
+  (is_null :pointer)
+  (ptr :string)
+  (end :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_id" #.(swig-lispify "NdbAggregator_Column_id" 'function)) :unsigned-int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_type" #.(swig-lispify "NdbAggregator_Column_type" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_byte_size" #.(swig-lispify "NdbAggregator_Column_byte_size" 'function)) :unsigned-int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_is_null" #.(swig-lispify "NdbAggregator_Column_is_null" 'function)) :unsigned-int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_ptr" #.(swig-lispify "NdbAggregator_Column_ptr" 'function)) :string
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_end" #.(swig-lispify "NdbAggregator_Column_end" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_int8" #.(swig-lispify "NdbAggregator_Column_data_int8" 'function)) :char
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_uint8" #.(swig-lispify "NdbAggregator_Column_data_uint8" 'function)) :unsigned-char
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_int16" #.(swig-lispify "NdbAggregator_Column_data_int16" 'function)) :short
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_uint16" #.(swig-lispify "NdbAggregator_Column_data_uint16" 'function)) :unsigned-short
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_medium" #.(swig-lispify "NdbAggregator_Column_data_medium" 'function)) :int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_umedium" #.(swig-lispify "NdbAggregator_Column_data_umedium" 'function)) :unsigned-int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_int32" #.(swig-lispify "NdbAggregator_Column_data_int32" 'function)) :int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_uint32" #.(swig-lispify "NdbAggregator_Column_data_uint32" 'function)) :unsigned-int
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_int64" #.(swig-lispify "NdbAggregator_Column_data_int64" 'function)) :long-long
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_uint64" #.(swig-lispify "NdbAggregator_Column_data_uint64" 'function)) :unsigned-long-long
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_float" #.(swig-lispify "NdbAggregator_Column_data_float" 'function)) :float
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data_double" #.(swig-lispify "NdbAggregator_Column_data_double" 'function)) :float
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbAggregator_Column_data" #.(swig-lispify "NdbAggregator_Column_data" 'function)) :string
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_delete_NdbAggregator_Column" #.(swig-lispify "delete_NdbAggregator_Column" 'function)) :void
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_new_Result" #.(swig-lispify "new_Result" 'function)) (result-type :garbage-collect t)
+  (item :pointer)
+  (end :pointer))
+
+(cffi:defcfun ("_wrap_Result_type" #.(swig-lispify "Result_type" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_Result_is_null" #.(swig-lispify "Result_is_null" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_Result_end" #.(swig-lispify "Result_end" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_Result_data_int64" #.(swig-lispify "Result_data_int64" 'function)) :long-long
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_Result_data_uint64" #.(swig-lispify "Result_data_uint64" 'function)) :unsigned-long-long
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_Result_data_double" #.(swig-lispify "Result_data_double" 'function)) :double
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_delete_Result" #.(swig-lispify "delete_Result" 'function)) :void
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_new_ResultRecord" #.(swig-lispify "new_ResultRecord" 'function)) (result-record-type :garbage-collect t)
+  (aggregator :pointer)
+  (group #.(swig-lispify "GBHashEntry" 'classname))
+  (result #.(swig-lispify "GBHashEntry" 'classname))
+  (end :pointer))
+
+(cffi:defcfun ("_wrap_ResultRecord_end" #.(swig-lispify "ResultRecord_end" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_ResultRecord_FetchGroupbyColumn" #.(swig-lispify "ResultRecord_FetchGroupbyColumn" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_ResultRecord_FetchAggregationResult" #.(swig-lispify "ResultRecord_FetchAggregationResult" 'function)) :pointer
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_delete_ResultRecord" #.(swig-lispify "delete_ResultRecord" 'function)) :void
+  (self :pointer))
+
 
 (cffi:defbitfield #.(swig-lispify "ScanFlag" 'enumname)
 	(#.(swig-lispify "SF_TupScan" 'enumvalue :keyword) #.(cl:ash 1 16))
@@ -3957,7 +4589,8 @@
 	(#.(swig-lispify "SF_Descending" 'enumvalue :keyword) #.(cl:ash 2 24))
 	(#.(swig-lispify "SF_ReadRangeNo" 'enumvalue :keyword) #.(cl:ash 4 24))
 	(#.(swig-lispify "SF_MultiRange" 'enumvalue :keyword) #.(cl:ash 8 24))
-	(#.(swig-lispify "SF_KeyInfo" 'enumvalue :keyword) #.1))
+	(#.(swig-lispify "SF_KeyInfo" 'enumvalue :keyword) #.1)
+	(#.(swig-lispify "SF_OnlyExpiredScan" 'enumvalue :keyword) #.(cl:ash 4 16)))
 
 (cffi:defcfun ("_wrap_NdbScanOperation_readTuples__SWIG_0" #.(swig-lispify "NdbScanOperation_readTuples/SWIG-0" 'function)) :int
   (self :pointer)
@@ -4007,6 +4640,13 @@
   (self :pointer)
   (code ndb-interpreted-code-type))
 
+(cffi:defcfun ("_wrap_NdbScanOperation_setAggregationCode" #.(swig-lispify "NdbScanOperation_setAggregationCode" 'function)) :int
+  (self :pointer)
+  (code :pointer))
+
+(cffi:defcfun ("_wrap_NdbScanOperation_DoAggregation" #.(swig-lispify "NdbScanOperation_DoAggregation" 'function)) :int
+  (self :pointer))
+
 (cffi:defcfun ("_wrap_NdbScanOperation_nextResult__SWIG_0" #.(swig-lispify "NdbScanOperation_nextResult/SWIG-0" 'function)) :int
   (self :pointer)
   (fetchAllowed :bool)
@@ -4019,11 +4659,13 @@
 (cffi:defcfun ("_wrap_NdbScanOperation_nextResult__SWIG_2" #.(swig-lispify "NdbScanOperation_nextResult/SWIG-2" 'function)) :int
   (self :pointer))
 
+(cl:declaim (cl:inline NDB-SCAN-OPERATION-NEXT-RESULT/SWIG-3))
 (cffi:defcfun ("_wrap_NdbScanOperation_nextResult__SWIG_3" #.(swig-lispify "NdbScanOperation_nextResult/SWIG-3" 'function)) :int
   (self :pointer)
   (out_row_ptr :pointer)
   (fetchAllowed :bool)
   (forceSend :bool))
+(cl:declaim (cl:notinline NDB-SCAN-OPERATION-NEXT-RESULT/SWIG-3))
 
 (cffi:defcfun ("_wrap_NdbScanOperation_nextResultCopyOut" #.(swig-lispify "NdbScanOperation_nextResultCopyOut" 'function)) :int
   (self :pointer)
@@ -4179,7 +4821,9 @@
         (#.(swig-lispify "SO_PARTITION_ID" 'enumvalue :keyword) #.#x10)
         (#.(swig-lispify "SO_INTERPRETED" 'enumvalue :keyword) #.#x20)
         (#.(swig-lispify "SO_CUSTOMDATA" 'enumvalue :keyword) #.#x40)
-        (#.(swig-lispify "SO_PART_INFO" 'enumvalue :keyword) #.#x80))
+        (#.(swig-lispify "SO_PART_INFO" 'enumvalue :keyword) #.#x80)
+        (#.(swig-lispify "SO_TTL_IGNORE" 'enumvalue :keyword) #.#x100)
+        (#.(swig-lispify "SO_TTL_ONLY_EXPIRED" 'enumvalue :keyword) #.#x200))
 
 (cffi:defcstruct #.(swig-lispify "ScanOptions" 'classname)
         ;; the size() function is static and actually not part of the struct
@@ -4474,7 +5118,7 @@
   (execType :pointer)
   (callback :pointer)
   (anyObject :pointer)
-  (nopad :pointer))
+  (abortOption :pointer))
 
 (cffi:defcfun ("_wrap_NdbTransaction_executeAsynchPrepare__SWIG_1" #.(swig-lispify "NdbTransaction_executeAsynchPrepare/SWIG-1" 'function)) :void
   (self :pointer)
@@ -4487,7 +5131,7 @@
   (execType #.(swig-lispify "ExecType" 'enumname))
   (callback :pointer)
   (anyObject :pointer)
-  (ao #.(swig-lispify "AbortOption" 'enumname)))
+  (abortOption #.(swig-lispify "AbortOption" 'enumname)))
 
 (cffi:defcfun ("_wrap_NdbTransaction_executeAsynchPrepare__SWIG_3" #.(swig-lispify "NdbTransaction_executeAsynchPrepare/SWIG-3" 'function)) :void
   (self :pointer)
@@ -4500,7 +5144,7 @@
   (aTypeOfExec :pointer)
   (aCallback :pointer)
   (anyObject :pointer)
-  (nopad :pointer)
+  (abortOption :pointer)
   (forceSend :int))
 
 (cffi:defcfun ("_wrap_NdbTransaction_executeAsynch__SWIG_1" #.(swig-lispify "NdbTransaction_executeAsynch/SWIG-1" 'function)) :void
@@ -4508,7 +5152,7 @@
   (aTypeOfExec :pointer)
   (aCallback :pointer)
   (anyObject :pointer)
-  (nopad :pointer))
+  (abortOption :pointer))
 
 (cffi:defcfun ("_wrap_NdbTransaction_executeAsynch__SWIG_2" #.(swig-lispify "NdbTransaction_executeAsynch/SWIG-2" 'function)) :void
   (self :pointer)
@@ -4922,7 +5566,7 @@
 (cffi:defcfun ("_wrap_NdbTransaction_unlock__SWIG_0" #.(swig-lispify "NdbTransaction_unlock0/SWIG-0" 'function)) :pointer
   (self :pointer)
   (lockHandle :pointer)
-  (ao :pointer))
+  (abortOption :pointer))
 
 (cffi:defcfun ("_wrap_NdbTransaction_unlock__SWIG_1" #.(swig-lispify "NdbTransaction_unlock1/SWIG-1" 'function)) :pointer
   (self :pointer)
@@ -5302,6 +5946,22 @@
   (RegDest :unsigned-int)
   (Constant :unsigned-long-long))
 
+(cffi:defcfun ("_wrap_NdbInterpretedCode_load_op_type" #.(swig-lispify "NdbInterpretedCode_load_op_type" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_load_const_mem" #.(swig-lispify "NdbInterpretedCode_load_const_mem" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegMemoryOffset :unsigned-int)
+  (RegDestSize :unsigned-int)
+  (SizeConstant :unsigned-short)
+  (const_memory :string))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_bzero" #.(swig-lispify "NdbInterpretedCode_bzero" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegMemoryOffset :unsigned-int)
+  (RegSize :unsigned-int))
+
 (cffi:defcfun ("_wrap_NdbInterpretedCode_read_attr__SWIG_0" #.(swig-lispify "NdbInterpretedCode_read_attr/SWIG-0" 'function)) :int
   (self ndb-interpreted-code-type)
   (RegDest :unsigned-int)
@@ -5322,6 +5982,72 @@
   (column :pointer)
   (RegSource :unsigned-int))
 
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_from_mem__SWIG_0" #.(swig-lispify "NdbInterpretedCode_write_from_mem/SWIG_0" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (attrId :unsigned-int)
+  (RegMemoryOffset :unsigned-int)
+  (RegSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_from_mem__SWIG_1" #.(swig-lispify "NdbInterpretedCode_write_from_mem/SWIG_1" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (column :pointer)
+  (RegMemoryOffset :unsigned-int)
+  (RegSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_append_from_mem__SWIG_0" #.(swig-lispify "NdbInterpretedCode_append_from_mem/SWIG_0" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (attrId :unsigned-int)
+  (RegMemoryOffset :unsigned-int)
+  (RegSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_append_from_mem__SWIG_1" #.(swig-lispify "NdbInterpretedCode_append_from_mem/SWIG_1" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (column :pointer)
+  (RegMemoryOffset :unsigned-int)
+  (RegSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_partial_from_mem__SWIG_0" #.(swig-lispify "NdbInterpretedCode_write_partial_from_mem/SWIG-0" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (column :pointer)
+  (RegMemoryOffset :unsigned-int)
+  (RegSize :unsigned-int)
+  (RegStartPos :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_partial_from_mem__SWIG_1" #.(swig-lispify "NdbInterpretedCode_write_partial_from_mem/SWIG-1" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (attrId :unsigned-int)
+  (RegMemoryOffset :unsigned-int)
+  (RegSize :unsigned-int)
+  (RegStartPos :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_partial__SWIG_0" #.(swig-lispify "NdbInterpretedCode_read_partial/SWIG_0" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (attrId :unsigned-int)
+  (RegMemoryOffset :unsigned-int)
+  (RegPos :unsigned-int)
+  (RegSize :unsigned-int)
+  (RegDestSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_partial__SWIG_1" #.(swig-lispify "NdbInterpretedCode_read_partial/SWIG_1" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (column :pointer)
+  (RegMemoryOffset :unsigned-int)
+  (RegPos :unsigned-int)
+  (RegSize :unsigned-int)
+  (RegDestSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_full__SWIG_0" #.(swig-lispify "NdbInterpretedCode_read_full/SWIG_0" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (attrId :unsigned-int)
+  (RegMemoryOffset :unsigned-int)
+  (RegDestSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_full__SWIG_1" #.(swig-lispify "NdbInterpretedCode_read_full/SWIG_1" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (column :pointer)
+  (RegMemoryOffset :unsigned-int)
+  (RegDestSize :unsigned-int))
+
 (cffi:defcfun ("_wrap_NdbInterpretedCode_add_reg" #.(swig-lispify "NdbInterpretedCode_add_reg" 'function)) :int
   (self ndb-interpreted-code-type)
   (RegDest :unsigned-int)
@@ -5333,6 +6059,323 @@
   (RegDest :unsigned-int)
   (RegSource1 :unsigned-int)
   (RegSource2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_lshift_reg" #.(swig-lispify "NdbInterpretedCode_lshift_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (RegSource2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_rshift_reg" #.(swig-lispify "NdbInterpretedCode_rshift_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (RegSource2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_mul_reg" #.(swig-lispify "NdbInterpretedCode_mul_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (RegSource2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_div_reg" #.(swig-lispify "NdbInterpretedCode_div_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (RegSource2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_and_reg" #.(swig-lispify "NdbInterpretedCode_and_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (RegSource2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_or_reg" #.(swig-lispify "NdbInterpretedCode_or_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (RegSource2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_xor_reg" #.(swig-lispify "NdbInterpretedCode_xor_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (RegSource2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_mod_reg" #.(swig-lispify "NdbInterpretedCode_mod_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (RegSource2 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_not_reg" #.(swig-lispify "NdbInterpretedCode_not_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_move_reg" #.(swig-lispify "NdbInterpretedCode_move_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_add_const_reg" #.(swig-lispify "NdbInterpretedCode_add_const_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (Constant :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_sub_const_reg" #.(swig-lispify "NdbInterpretedCode_sub_const_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (Constant :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_lshift_const_reg" #.(swig-lispify "NdbInterpretedCode_lshift_const_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (Constant :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_rshift_const_reg" #.(swig-lispify "NdbInterpretedCode_rshift_const_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (Constant :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_mul_const_reg" #.(swig-lispify "NdbInterpretedCode_mul_const_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (Constant :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_div_const_reg" #.(swig-lispify "NdbInterpretedCode_div_const_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (Constant :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_and_const_reg" #.(swig-lispify "NdbInterpretedCode_and_const_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (Constant :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_or_const_reg" #.(swig-lispify "NdbInterpretedCode_or_const_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (Constant :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_xor_const_reg" #.(swig-lispify "NdbInterpretedCode_xor_const_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (Constant :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_mod_const_reg" #.(swig-lispify "NdbInterpretedCode_mod_const_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegSource1 :unsigned-int)
+  (Constant :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_interpreter_output" #.(swig-lispify "NdbInterpretedCode_write_interpreter_output" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegValue :unsigned-int)
+  (outputIndex :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_interpreter_input" #.(swig-lispify "NdbInterpretedCode_read_interpreter_input" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegValue :unsigned-int)
+  (inputIndex :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_convert_size" #.(swig-lispify "NdbInterpretedCode_convert_size" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegSizeDest :unsigned-int)
+  (RegOffset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_size_mem" #.(swig-lispify "NdbInterpretedCode_write_size_mem" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegSize :unsigned-int)
+  (RegOffset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_uint8_to_reg_const" #.(swig-lispify "NdbInterpretedCode_read_uint8_to_reg_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (memory_offset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_uint16_to_reg_const" #.(swig-lispify "NdbInterpretedCode_read_uint16_to_reg_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (memory_offset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_uint32_to_reg_const" #.(swig-lispify "NdbInterpretedCode_read_uint32_to_reg_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (memory_offset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_int64_to_reg_const" #.(swig-lispify "NdbInterpretedCode_read_int64_to_reg_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (memory_offset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_uint8_to_reg_reg" #.(swig-lispify "NdbInterpretedCode_read_uint8_to_reg_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegOffset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_uint16_to_reg_reg" #.(swig-lispify "NdbInterpretedCode_read_uint16_to_reg_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegOffset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_uint32_to_reg_reg" #.(swig-lispify "NdbInterpretedCode_read_uint32_to_reg_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegOffset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_read_int64_to_reg_reg" #.(swig-lispify "NdbInterpretedCode_read_int64_to_reg_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDest :unsigned-int)
+  (RegOffset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_uint8_reg_to_mem_const" #.(swig-lispify "NdbInterpretedCode_write_uint8_reg_to_mem_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegSource :unsigned-int)
+  (memory_offset :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_uint16_reg_to_mem_const" #.(swig-lispify "NdbInterpretedCode_write_uint16_reg_to_mem_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegSource :unsigned-int)
+  (memory_offset :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_uint32_reg_to_mem_const" #.(swig-lispify "NdbInterpretedCode_write_uint32_reg_to_mem_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegSource :unsigned-int)
+  (memory_offset :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_int64_reg_to_mem_const" #.(swig-lispify "NdbInterpretedCode_write_int64_reg_to_mem_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegSource :unsigned-int)
+  (memory_offset :unsigned-short))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_uint8_reg_to_mem_reg" #.(swig-lispify "NdbInterpretedCode_write_uint8_reg_to_mem_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegSource :unsigned-int)
+  (RegOffset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_uint16_reg_to_mem_reg" #.(swig-lispify "NdbInterpretedCode_write_uint16_reg_to_mem_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegSource :unsigned-int)
+  (RegOffset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_uint32_reg_to_mem_reg" #.(swig-lispify "NdbInterpretedCode_write_uint32_reg_to_mem_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegSource :unsigned-int)
+  (RegOffset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_write_int64_reg_to_mem_reg" #.(swig-lispify "NdbInterpretedCode_write_int64_reg_to_mem_reg" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegSource :unsigned-int)
+  (RegOffset :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_str_to_int64" #.(swig-lispify "NdbInterpretedCode_str_to_int64" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDestValue :unsigned-int)
+  (RegOffset :unsigned-int)
+  (RegSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_int64_to_str" #.(swig-lispify "NdbInterpretedCode_int64_to_str" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegDestSize :unsigned-int)
+  (RegOffset :unsigned-int)
+  (RegValue :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_binary_search_64" #.(swig-lispify "NdbInterpretedCode_binary_search_64" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOrdinal :unsigned-int)
+  (RegOffset :unsigned-int)
+  (RegNumElems :unsigned-int)
+  (RegResult :unsigned-int)
+  (SearchType :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_binary_search_32" #.(swig-lispify "NdbInterpretedCode_binary_search_32" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOrdinal :unsigned-int)
+  (RegOffset :unsigned-int)
+  (RegNumElems :unsigned-int)
+  (RegResult :unsigned-int)
+  (SearchType :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_binary_search_16" #.(swig-lispify "NdbInterpretedCode_binary_search_16" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOrdinal :unsigned-int)
+  (RegOffset :unsigned-int)
+  (RegNumElems :unsigned-int)
+  (RegResult :unsigned-int)
+  (SearchType :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_binary_search_odd" #.(swig-lispify "NdbInterpretedCode_binary_search_odd" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOrdinal :unsigned-int)
+  (RegOffset :unsigned-int)
+  (RegNumElems :unsigned-int)
+  (RegResult :unsigned-int)
+  (SearchType :unsigned-int)
+  (NumberSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_search_interval_64" #.(swig-lispify "NdbInterpretedCode_search_interval_64" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOrdinal :unsigned-int)
+  (RegOffset :unsigned-int)
+  (RegNumElems :unsigned-int)
+  (RegResult :unsigned-int)
+  (SearchType :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_search_interval_32" #.(swig-lispify "NdbInterpretedCode_search_interval_32" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOrdinal :unsigned-int)
+  (RegOffset :unsigned-int)
+  (RegNumElems :unsigned-int)
+  (RegResult :unsigned-int)
+  (SearchType :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_search_interval_16" #.(swig-lispify "NdbInterpretedCode_search_interval_16" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOrdinal :unsigned-int)
+  (RegOffset :unsigned-int)
+  (RegNumElems :unsigned-int)
+  (RegResult :unsigned-int)
+  (searchType :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_search_interval_odd" #.(swig-lispify "NdbInterpretedCode_search_interval_odd" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOrdinal :unsigned-int)
+  (RegOffset :unsigned-int)
+  (RegNumElems :unsigned-int)
+  (RegResult :unsigned-int)
+  (SearchType :unsigned-int)
+  (NumberSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_string_search" #.(swig-lispify "NdbInterpretedCode_string_search" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOffsetString :unsigned-int)
+  (RegStringLen :unsigned-int)
+  (RegOffsetSearch :unsigned-int)
+  (RegSearchLen :unsigned-int)
+  (RegResult :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_qsort_instr" #.(swig-lispify "NdbInterpretedCode_qsort_instr" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOffset :unsigned-int)
+  (RegNumElems :unsigned-int)
+  (NumberSize :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_compress_num_array" #.(swig-lispify "NdbInterpretedCode_compress_num_array" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegOffset :unsigned-int)
+  (RegNumElems :unsigned-int)
+  (NumberSizeIn :unsigned-int)
+  (NumberSizeOut :unsigned-int))
 
 (cffi:defcfun ("_wrap_NdbInterpretedCode_def_label" #.(swig-lispify "NdbInterpretedCode_def_label" 'function)) :int
   (self ndb-interpreted-code-type)
@@ -5386,6 +6429,42 @@
 (cffi:defcfun ("_wrap_NdbInterpretedCode_branch_eq_null" #.(swig-lispify "NdbInterpretedCode_branch_eq_null" 'function)) :int
   (self ndb-interpreted-code-type)
   (RegLvalue :unsigned-int)
+  (label :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_branch_ge_const" #.(swig-lispify "NdbInterpretedCode_branch_ge_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegLvalue :unsigned-int)
+  (Constant :unsigned-short)
+  (label :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_branch_gt_const" #.(swig-lispify "NdbInterpretedCode_branch_gt_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegLvalue :unsigned-int)
+  (Constant :unsigned-short)
+  (label :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_branch_le_const" #.(swig-lispify "NdbInterpretedCode_branch_le_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegLvalue :unsigned-int)
+  (Constant :unsigned-short)
+  (label :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_branch_lt_const" #.(swig-lispify "NdbInterpretedCode_branch_lt_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegLvalue :unsigned-int)
+  (Constant :unsigned-short)
+  (label :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_branch_eq_const" #.(swig-lispify "NdbInterpretedCode_branch_eq_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegLvalue :unsigned-int)
+  (Constant :unsigned-short)
+  (label :unsigned-int))
+
+(cffi:defcfun ("_wrap_NdbInterpretedCode_branch_ne_const" #.(swig-lispify "NdbInterpretedCode_branch_ne_const" 'function)) :int
+  (self ndb-interpreted-code-type)
+  (RegLvalue :unsigned-int)
+  (Constant :unsigned-short)
   (label :unsigned-int))
 
 (cffi:defcfun ("_wrap_NdbInterpretedCode_branch_col_eq__SWIG_0" #.(swig-lispify "NdbInterpretedCode_branch_col_eq/SWIG-0" 'function)) :int
@@ -5779,6 +6858,9 @@
 (cffi:defcfun ("_wrap_NdbRecAttr_get_size_in_bytes" #.(swig-lispify "NdbRecAttr_get_size_in_bytes" 'function)) :unsigned-int
   (self :pointer))
 
+(cffi:defcfun ("_wrap_NdbRecAttr_getPartialReadAI" #.(swig-lispify "NdbRecAttr_getPartialReadAI" 'function)) :unsigned-int
+  (self :pointer))
+
 (cffi:defcfun ("_wrap_NdbRecAttr_isNULL" #.(swig-lispify "NdbRecAttr_isNULL" 'function)) :int
   (self :pointer))
 
@@ -5888,6 +6970,12 @@
   (self :pointer)
   (anAttrName :string))
 
+(cffi:defcfun ("_wrap_NdbEventOperation_setFilterAnyvalueMySQLNoLogging" #.(swig-lispify "NdbEventOperation_setFilterAnyvalueMySQLNoLogging" 'function)) :void
+  (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbEventOperation_setFilterAnyvalueMySQLNoReplicaUpdates" #.(swig-lispify "NdbEventOperation_setFilterAnyvalueMySQLNoReplicaUpdates" 'function)) :void
+  (self :pointer))
+
 (cffi:defcfun ("_wrap_NdbEventOperation_isOverrun" #.(swig-lispify "NdbEventOperation_isOverrun" 'function)) :int
   (self :pointer))
 
@@ -5971,6 +7059,10 @@
 
 (cffi:defcfun ("_wrap_NdbEventOperation_getCustomData" #.(swig-lispify "NdbEventOperation_getCustomData" 'function)) :pointer
   (self :pointer))
+
+(cffi:defcfun ("_wrap_NdbEventOperation_setAnyValueFilter" #.(swig-lispify "NdbEventOperation_setAnyValueFilter" 'function)) :void
+  (self :pointer)
+  (arg1 :pointer))
 
 (cffi:defcfun ("_wrap_NdbEventOperation_clearError" #.(swig-lispify "NdbEventOperation_clearError" 'function)) :void
   (self :pointer))

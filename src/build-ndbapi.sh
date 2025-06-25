@@ -1,4 +1,11 @@
-swig3.0  -v -cpperraswarn -cffi -noswig-lisp -includeall -I/mnt/ssd/home/rondb/code/rondb/storage/ndb/include/ -I/mnt/ssd/home/rondb/code/rondb/prod_build/storage/ndb/include/ -I/mnt/ssd/home/rondb/code/rondb/storage/ndb/include/ndbapi/ -c++ -module ndbapi ndbapi.i 
+swig3.0  -v -cpperraswarn -cffi -noswig-lisp -includeall \
+	 -Irondb/storage/ndb/include/ \
+	 -Irondb/prod_build/storage/ndb/include/ \
+	 -Irondb/storage/ndb/include/ndbapi/ \
+         -Ilibs_c++/ \
+	 -c++ \
+	 -module ndbapi \
+	 ndbapi.i
 
 # fix clos file
 temp="$(tempfile)"

@@ -184,6 +184,8 @@ calling DELETE for NDB object on pointer: #.(SB-SYS:INT-SAP #X7FD1CC0011E0)
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "Ndb" 'class :ndbapi.ffi))
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "Ndb_cluster_connection" 'class :ndbapi.ffi))
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "Ndb_cluster_connection_node_iter" 'class :ndbapi.ffi))
+(make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "NdbAggregator" 'class :ndbapi.ffi))
+(make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "NdbAggregator_Column" 'class :ndbapi.ffi))
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "NdbDataPrintFormat" 'class :ndbapi.ffi))
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "NdbDictionary" 'class :ndbapi.ffi))
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "NdbIndexStat" 'class :ndbapi.ffi))
@@ -194,6 +196,8 @@ calling DELETE for NDB object on pointer: #.(SB-SYS:INT-SAP #X7FD1CC0011E0)
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "ObjectId" 'class :ndbapi.ffi))
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "OptimizeIndexHandle" 'class :ndbapi.ffi))
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "OptimizeTableHandle" 'class :ndbapi.ffi))
+(make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "Result" 'class :ndbapi.ffi))
+(make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "ResultRecord" 'class :ndbapi.ffi))
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "Table" 'class :ndbapi.ffi))
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "Tablespace" 'class :ndbapi.ffi))
 (make-concrete-foreign-type #.(ndbapi.ffi::swig-lispify "Undofile" 'class :ndbapi.ffi))
@@ -210,16 +214,16 @@ calling DELETE for NDB object on pointer: #.(SB-SYS:INT-SAP #X7FD1CC0011E0)
 ;; So better make sure, there is always only one! And it is only freed when the
 ;; NDB API is not used at all.
 
-(cffi:define-foreign-type ndbapi.ffi::ndb-init-type (garbage-collected-type)
-  ((lisp-class :allocation :class :initform 'ndbapi.ffi::ndb-init))
+(cffi:define-foreign-type ndbapi.ffi::ndb-api-initialisation-type (garbage-collected-type)
+  ((lisp-class :allocation :class :initform 'ndbapi.ffi::ndb-api-initialisation))
   (:actual-type :int)
-  (:simple-parser ndbapi.ffi::ndb-init-type))
+  (:simple-parser ndbapi.ffi::ndb-api-initialisation-type))
 
-(defclass ndbapi.ffi::ndb-init ()
+(defclass ndbapi.ffi::ndb-api-initialisation ()
   ((initialized :reader initialized :initarg :initialized)
    (valid-cons :reader valid-cons :initarg :valid-cons)))
 
-(defmethod print-object ((instance ndbapi.ffi::ndb-init) stream)
+(defmethod print-object ((instance ndbapi.ffi::ndb-api-initialisation) stream)
   (print-unreadable-object (instance stream :type t :identity t)
     (format stream "initialized: ~a, ~:[invalid~;valid~]"
             (ndbapi.types::initialized instance)
@@ -227,15 +231,15 @@ calling DELETE for NDB object on pointer: #.(SB-SYS:INT-SAP #X7FD1CC0011E0)
               (and valid-cons
                    (car valid-cons))))))
 
-(defmethod delete-foreign-object ((class (eql 'ndbapi.ffi::ndb-init)) initialized)
+(defmethod delete-foreign-object ((class (eql 'ndbapi.ffi::ndb-api-initialisation)) initialized)
   (declare (ignore initialized))
   #+ndbapi-verbose
   (when *ndbapi-verbose*
     (format *trace-output* "~&Calling ~a" 'ndbapi.ffi::ndb-end%)
     (force-output *trace-output*))
-  (ndbapi.ffi::ndb-end% 0))
+  (ndbapi.ffi::ndb-api-end% 0))
 
-(defmethod free-foreign-object% ((class (eql 'ndbapi.ffi::ndb-init)) initialized valid-cons)
+(defmethod free-foreign-object% ((class (eql 'ndbapi.ffi::ndb-api-initialisation)) initialized valid-cons)
   (let ((do-free (and initialized
                       (car valid-cons))))
     #+ndbapi-verbose
@@ -245,7 +249,7 @@ calling DELETE for NDB object on pointer: #.(SB-SYS:INT-SAP #X7FD1CC0011E0)
                  (delete-foreign-object class initialized))
             do-free)))
 
-(defmethod free-foreign-object ((object ndbapi.ffi::ndb-init))
+(defmethod free-foreign-object ((object ndbapi.ffi::ndb-api-initialisation))
   (multiple-value-bind (first-value do-free)
       (free-foreign-object% (class-name (class-of object))
                             (initialized object)
@@ -254,8 +258,8 @@ calling DELETE for NDB object on pointer: #.(SB-SYS:INT-SAP #X7FD1CC0011E0)
       (setf (slot-value object 'initialized) nil))
     first-value))
 
-(defmethod cffi:translate-to-foreign ((lisp-object ndbapi.ffi::ndb-init)
-                                      (foreign-type ndbapi.ffi::ndb-init-type))
+(defmethod cffi:translate-to-foreign ((lisp-object ndbapi.ffi::ndb-api-initialisation)
+                                      (foreign-type ndbapi.ffi::ndb-api-initialisation-type))
   #+ndbapi-verbose
   (when *ndbapi-verbose*
     (format *trace-output* "~&Translate ~a to ~a"
@@ -266,7 +270,7 @@ calling DELETE for NDB object on pointer: #.(SB-SYS:INT-SAP #X7FD1CC0011E0)
       0
       1))
 
-(defmethod cffi:translate-from-foreign (exit-code (foreign-type ndbapi.ffi::ndb-init-type))
+(defmethod cffi:translate-from-foreign (exit-code (foreign-type ndbapi.ffi::ndb-api-initialisation-type))
   (let* ((class (lisp-class foreign-type))
          (initialized (zerop exit-code)) ;; translate exit code to boolean
          (valid-cons (list t)) ;; hack: store validity of pointer in a cons cell
@@ -275,7 +279,7 @@ calling DELETE for NDB object on pointer: #.(SB-SYS:INT-SAP #X7FD1CC0011E0)
                                            :valid-cons valid-cons)))
     (assert initialized
             ()
-            "ndb-init failed")
+            "ndb-api-initialisation failed")
     #+ndbapi-verbose
     (when *ndbapi-verbose*
       (format *trace-output* "~&Translate ~a to ~a: ~a"

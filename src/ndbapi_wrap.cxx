@@ -235,6 +235,47 @@ EXPORT Ndb_cluster_connection_node_iter *_wrap_new_Ndb_cluster_connection_node_i
 }
 
 
+EXPORT void _wrap_Ndb_cluster_connection_node_iter_set_current_pos (Ndb_cluster_connection_node_iter *larg1, unsigned int larg2) {
+  Ndb_cluster_connection_node_iter *arg1 = (Ndb_cluster_connection_node_iter *) 0 ;
+  unsigned int arg2 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    (arg1)->set_current_pos(arg2);
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT void _wrap_Ndb_cluster_connection_node_iter_init_get_next_node (Ndb_cluster_connection_node_iter *larg1) {
+  Ndb_cluster_connection_node_iter *arg1 = (Ndb_cluster_connection_node_iter *) 0 ;
+
+  arg1 = larg1;
+  try {
+    (arg1)->init_get_next_node();
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT void _wrap_Ndb_cluster_connection_node_iter_reset_state (Ndb_cluster_connection_node_iter *larg1) {
+  Ndb_cluster_connection_node_iter *arg1 = (Ndb_cluster_connection_node_iter *) 0 ;
+
+  arg1 = larg1;
+  try {
+    (arg1)->reset_state();
+
+  } catch (...) {
+
+  }
+}
+
+
 EXPORT void _wrap_delete_Ndb_cluster_connection_node_iter (Ndb_cluster_connection_node_iter *larg1) {
   Ndb_cluster_connection_node_iter *arg1 = (Ndb_cluster_connection_node_iter *) 0 ;
   
@@ -244,6 +285,54 @@ EXPORT void _wrap_delete_Ndb_cluster_connection_node_iter (Ndb_cluster_connectio
     
   } catch (...) {
     
+  }
+}
+
+
+EXPORT void _wrap_delete_NdbApiLogConsumer (NdbApiLogConsumer *larg1) {
+  NdbApiLogConsumer *arg1 = (NdbApiLogConsumer *) 0 ;
+
+  arg1 = larg1;
+  try {
+    delete arg1;
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT char *_wrap_NdbApiLogConsumer_getLogLevelName (NdbApiLogConsumer::LogLevel larg1) {
+  char * lresult = (char *)0 ;
+  NdbApiLogConsumer::LogLevel arg1 ;
+  char *result = 0 ;
+
+  arg1 = larg1;
+  try {
+    result = (char *)NdbApiLogConsumer::getLogLevelName(arg1);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (char *)0;
+  }
+}
+
+
+EXPORT void _wrap_NdbApiLogConsumer_log (NdbApiLogConsumer *larg1, NdbApiLogConsumer::LogLevel larg2, char *larg3, char *larg4) {
+  NdbApiLogConsumer *arg1 = (NdbApiLogConsumer *) 0 ;
+  NdbApiLogConsumer::LogLevel arg2 ;
+  char *arg3 = (char *) 0 ;
+  char *arg4 = (char *) 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    (arg1)->log(arg2,(char const *)arg3,(char const *)arg4);
+
+  } catch (...) {
+
   }
 }
 
@@ -377,6 +466,39 @@ EXPORT void _wrap_Ndb_cluster_connection_set_name (Ndb_cluster_connection *larg1
 }
 
 
+EXPORT void _wrap_Ndb_cluster_connection_configure_tls (Ndb_cluster_connection *larg1, char *larg2, int larg3) {
+  Ndb_cluster_connection *arg1 = (Ndb_cluster_connection *) 0 ;
+  char *arg2 = (char *) 0 ;
+  int arg3 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    (arg1)->configure_tls((char const *)arg2,arg3);
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT char *_wrap_Ndb_cluster_connection_get_tls_certificate_path (Ndb_cluster_connection *larg1) {
+  char * lresult = (char *)0 ;
+  Ndb_cluster_connection *arg1 = (Ndb_cluster_connection *) 0 ;
+  char *result = 0 ;
+
+  arg1 = larg1;
+  try {
+    result = (char *)((Ndb_cluster_connection const *)arg1)->get_tls_certificate_path();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (char *)0;
+  }
+}
+
+
 EXPORT int _wrap_Ndb_cluster_connection_set_service_uri (Ndb_cluster_connection *larg1, char *larg2, char *larg3, int larg4, char *larg5) {
   int lresult = (int)0 ;
   Ndb_cluster_connection *arg1 = (Ndb_cluster_connection *) 0 ;
@@ -415,6 +537,19 @@ EXPORT int _wrap_Ndb_cluster_connection_set_timeout (Ndb_cluster_connection *lar
     return lresult;
   } catch (...) {
     return (int)0;
+  }
+}
+
+
+EXPORT void _wrap_Ndb_cluster_connection_set_log_consumer (NdbApiLogConsumer *larg1) {
+  NdbApiLogConsumer *arg1 = (NdbApiLogConsumer *) 0 ;
+
+  arg1 = larg1;
+  try {
+    Ndb_cluster_connection::set_log_consumer(arg1);
+
+  } catch (...) {
+
   }
 }
 
@@ -1094,23 +1229,26 @@ EXPORT unsigned int _wrap_Ndb_cluster_connection_get_min_api_version (Ndb_cluste
   }
 }
 
-
-EXPORT void _wrap_Ndb_cluster_connection_init_get_next_node (Ndb_cluster_connection *larg1, Ndb_cluster_connection_node_iter *larg2) {
+EXPORT unsigned int _wrap_Ndb_cluster_connection_get_next_node (Ndb_cluster_connection *larg1, Ndb_cluster_connection_node_iter *larg2, NdbImpl *larg3) {
+  unsigned int lresult = (unsigned int)0 ;
   Ndb_cluster_connection *arg1 = (Ndb_cluster_connection *) 0 ;
   Ndb_cluster_connection_node_iter *arg2 = 0 ;
+  NdbImpl *arg3 = (NdbImpl *) 0 ;
+  unsigned int result;
   
   arg1 = larg1;
   arg2 = larg2;
+  arg3 = larg3;
   try {
-    (arg1)->init_get_next_node(*arg2);
-    
+    result = (unsigned int)(arg1)->get_next_node(*arg2,arg3);
+    lresult = result;
+    return lresult;
   } catch (...) {
-    
+    return (unsigned int)0;
   }
 }
 
-
-EXPORT unsigned int _wrap_Ndb_cluster_connection_get_next_node (Ndb_cluster_connection *larg1, Ndb_cluster_connection_node_iter *larg2) {
+EXPORT unsigned int _wrap_Ndb_cluster_connection_get_next_node_any (Ndb_cluster_connection *larg1, Ndb_cluster_connection_node_iter *larg2) {
   unsigned int lresult = (unsigned int)0 ;
   Ndb_cluster_connection *arg1 = (Ndb_cluster_connection *) 0 ;
   Ndb_cluster_connection_node_iter *arg2 = 0 ;
@@ -1119,7 +1257,7 @@ EXPORT unsigned int _wrap_Ndb_cluster_connection_get_next_node (Ndb_cluster_conn
   arg1 = larg1;
   arg2 = larg2;
   try {
-    result = (unsigned int)(arg1)->get_next_node(*arg2);
+    result = (unsigned int)(arg1)->get_next_node_any(*arg2);
     lresult = result;
     return lresult;
   } catch (...) {
@@ -1228,6 +1366,22 @@ EXPORT int _wrap_Ndb_cluster_connection_wait_until_ready__SWIG_1 (Ndb_cluster_co
   arg4 = larg4;
   try {
     result = (int)(arg1)->wait_until_ready((int const *)arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_Ndb_cluster_connection_db_nodes_all_alive (Ndb_cluster_connection *larg1) {
+  int lresult = (int)0 ;
+  Ndb_cluster_connection *arg1 = (Ndb_cluster_connection *) 0 ;
+  int result;
+
+  arg1 = larg1;
+  try {
+    result = (int)(arg1)->db_nodes_all_alive();
     lresult = result;
     return lresult;
   } catch (...) {
@@ -2576,7 +2730,7 @@ EXPORT void _wrap_Column_setAutoIncrementInitialValue (NdbDictionary::Column *la
  * are created by NdbColumnImpl::create_pseudo_columns()
  * which is called when making a cluster connection (specificly in
  * function Ndb_cluster_connection_impl::Ndb_cluster_connection_impl()).
- * So it is only available in the context of a closter connection.
+ * So it is only available in the context of a cluster connection.
  * Sadly, there is no accessor function so we define our own here.
  * One would never want to change its value from the outside,
  * so this direction suffices.
@@ -2939,7 +3093,25 @@ EXPORT int _wrap_Table_getTableId (NdbDictionary::Table *larg1) {
 }
 
 
-EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_0 (NdbDictionary::Table *larg1, char *larg2) {
+EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_0 (NdbDictionary::Table *larg1, std::string_view *larg2) {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
+  std::string_view *arg2 = 0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    result = (NdbDictionary::Column *)((NdbDictionary::Table const *)arg1)->getColumn(*arg2);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+
+EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_1 (NdbDictionary::Table *larg1, char *larg2) {
   NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
   NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
   char *arg2 = (char *) 0 ;
@@ -2957,7 +3129,7 @@ EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_0 (NdbDictionary::Tabl
 }
 
 
-EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_1 (NdbDictionary::Table *larg1, int larg2) {
+EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_2 (NdbDictionary::Table *larg1, int larg2) {
   NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
   NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
   int arg2 ;
@@ -2975,7 +3147,7 @@ EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_1 (NdbDictionary::Tabl
 }
 
 
-EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_2 (NdbDictionary::Table *larg1, char *larg2) {
+EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_3 (NdbDictionary::Table *larg1, char *larg2) {
   NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
   NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
   char *arg2 = (char *) 0 ;
@@ -2993,7 +3165,7 @@ EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_2 (NdbDictionary::Tabl
 }
 
 
-EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_3 (NdbDictionary::Table *larg1, int larg2) {
+EXPORT NdbDictionary::Column *_wrap_Table_getColumn__SWIG_4 (NdbDictionary::Table *larg1, int larg2) {
   NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
   NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
   int arg2 ;
@@ -4661,6 +4833,84 @@ EXPORT int _wrap_Table_hasDefaultValues (NdbDictionary::Table *larg1) {
   arg1 = larg1;
   try {
     result = (bool)((NdbDictionary::Table const *)arg1)->hasDefaultValues();
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT void _wrap_Table_setTTLSec (NdbDictionary::Table *larg1, Uint32 larg2) {
+  NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
+  Uint32 arg2 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    (arg1)->setTTLSec(arg2);
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT Uint32 _wrap_Table_getTTLSec (NdbDictionary::Table *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)((NdbDictionary::Table const *)arg1)->getTTLSec();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
+EXPORT void _wrap_Table_setTTLColumnNo (NdbDictionary::Table *larg1, Uint32 larg2) {
+  NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
+  Uint32 arg2 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    (arg1)->setTTLColumnNo(arg2);
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT Uint32 _wrap_Table_getTTLColumnNo (NdbDictionary::Table *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)((NdbDictionary::Table const *)arg1)->getTTLColumnNo();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
+EXPORT int _wrap_Table_isTTLEnabled (NdbDictionary::Table *larg1) {
+  int lresult = (int)0 ;
+  NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
+  bool result;
+
+  arg1 = larg1;
+  try {
+    result = (bool)((NdbDictionary::Table const *)arg1)->isTTLEnabled();
     lresult = (int)result;
     return lresult;
   } catch (...) {
@@ -7228,7 +7478,7 @@ EXPORT int _wrap_Dictionary_listObjects__SWIG_0 (NdbDictionary::Dictionary *larg
   arg2 = larg2;
   arg3 = larg3;
   try {
-    result = (int)(arg1)->listObjects(*arg2,arg3);
+    result = (int)((NdbDictionary::Dictionary const *)arg1)->listObjects(*arg2,arg3);
     lresult = result;
     return lresult;
   } catch (...) {
@@ -7246,44 +7496,6 @@ EXPORT int _wrap_Dictionary_listObjects__SWIG_1 (NdbDictionary::Dictionary *larg
   arg1 = larg1;
   arg2 = larg2;
   try {
-    result = (int)(arg1)->listObjects(*arg2);
-    lresult = result;
-    return lresult;
-  } catch (...) {
-    return (int)0;
-  }
-}
-
-
-EXPORT int _wrap_Dictionary_listObjects__SWIG_2 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2, NdbDictionary::Object::Type larg3) {
-  int lresult = (int)0 ;
-  NdbDictionary::Dictionary *arg1 = (NdbDictionary::Dictionary *) 0 ;
-  NdbDictionary::Dictionary::List *arg2 = 0 ;
-  NdbDictionary::Object::Type arg3 ;
-  int result;
-  
-  arg1 = larg1;
-  arg2 = larg2;
-  arg3 = larg3;
-  try {
-    result = (int)((NdbDictionary::Dictionary const *)arg1)->listObjects(*arg2,arg3);
-    lresult = result;
-    return lresult;
-  } catch (...) {
-    return (int)0;
-  }
-}
-
-
-EXPORT int _wrap_Dictionary_listObjects__SWIG_3 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2) {
-  int lresult = (int)0 ;
-  NdbDictionary::Dictionary *arg1 = (NdbDictionary::Dictionary *) 0 ;
-  NdbDictionary::Dictionary::List *arg2 = 0 ;
-  int result;
-  
-  arg1 = larg1;
-  arg2 = larg2;
-  try {
     result = (int)((NdbDictionary::Dictionary const *)arg1)->listObjects(*arg2);
     lresult = result;
     return lresult;
@@ -7293,7 +7505,7 @@ EXPORT int _wrap_Dictionary_listObjects__SWIG_3 (NdbDictionary::Dictionary *larg
 }
 
 
-EXPORT int _wrap_Dictionary_listObjects__SWIG_4 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2, NdbDictionary::Object::Type larg3, int larg4) {
+EXPORT int _wrap_Dictionary_listObjects__SWIG_2 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2, NdbDictionary::Object::Type larg3, int larg4) {
   int lresult = (int)0 ;
   NdbDictionary::Dictionary *arg1 = (NdbDictionary::Dictionary *) 0 ;
   NdbDictionary::Dictionary::List *arg2 = 0 ;
@@ -7471,26 +7683,6 @@ EXPORT int _wrap_Dictionary_listIndexes__SWIG_0 (NdbDictionary::Dictionary *larg
   arg2 = larg2;
   arg3 = larg3;
   try {
-    result = (int)(arg1)->listIndexes(*arg2,(char const *)arg3);
-    lresult = result;
-    return lresult;
-  } catch (...) {
-    return (int)0;
-  }
-}
-
-
-EXPORT int _wrap_Dictionary_listIndexes__SWIG_1 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2, char *larg3) {
-  int lresult = (int)0 ;
-  NdbDictionary::Dictionary *arg1 = (NdbDictionary::Dictionary *) 0 ;
-  NdbDictionary::Dictionary::List *arg2 = 0 ;
-  char *arg3 = (char *) 0 ;
-  int result;
-  
-  arg1 = larg1;
-  arg2 = larg2;
-  arg3 = larg3;
-  try {
     result = (int)((NdbDictionary::Dictionary const *)arg1)->listIndexes(*arg2,(char const *)arg3);
     lresult = result;
     return lresult;
@@ -7500,7 +7692,7 @@ EXPORT int _wrap_Dictionary_listIndexes__SWIG_1 (NdbDictionary::Dictionary *larg
 }
 
 
-EXPORT int _wrap_Dictionary_listIndexes__SWIG_2 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2, char *larg3, int larg4) {
+EXPORT int _wrap_Dictionary_listIndexes__SWIG_1 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2, char *larg3, int larg4) {
   int lresult = (int)0 ;
   NdbDictionary::Dictionary *arg1 = (NdbDictionary::Dictionary *) 0 ;
   NdbDictionary::Dictionary::List *arg2 = 0 ;
@@ -7522,7 +7714,7 @@ EXPORT int _wrap_Dictionary_listIndexes__SWIG_2 (NdbDictionary::Dictionary *larg
 }
 
 
-EXPORT int _wrap_Dictionary_listIndexes__SWIG_3 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2, NdbDictionary::Table *larg3) {
+EXPORT int _wrap_Dictionary_listIndexes__SWIG_2 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2, NdbDictionary::Table *larg3) {
   int lresult = (int)0 ;
   NdbDictionary::Dictionary *arg1 = (NdbDictionary::Dictionary *) 0 ;
   NdbDictionary::Dictionary::List *arg2 = 0 ;
@@ -7649,25 +7841,7 @@ EXPORT void _wrap_Dictionary_releaseEvent (NdbDictionary::Event *larg1) {
 }
 
 
-EXPORT int _wrap_Dictionary_listEvents__SWIG_0 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2) {
-  int lresult = (int)0 ;
-  NdbDictionary::Dictionary *arg1 = (NdbDictionary::Dictionary *) 0 ;
-  NdbDictionary::Dictionary::List *arg2 = 0 ;
-  int result;
-  
-  arg1 = larg1;
-  arg2 = larg2;
-  try {
-    result = (int)(arg1)->listEvents(*arg2);
-    lresult = result;
-    return lresult;
-  } catch (...) {
-    return (int)0;
-  }
-}
-
-
-EXPORT int _wrap_Dictionary_listEvents__SWIG_1 (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2) {
+EXPORT int _wrap_Dictionary_listEvents (NdbDictionary::Dictionary *larg1, NdbDictionary::Dictionary::List *larg2) {
   int lresult = (int)0 ;
   NdbDictionary::Dictionary *arg1 = (NdbDictionary::Dictionary *) 0 ;
   NdbDictionary::Dictionary::List *arg2 = 0 ;
@@ -9153,6 +9327,25 @@ EXPORT void _wrap_Dictionary_invalidateDbGlobal (NdbDictionary::Dictionary *larg
 }
 
 
+EXPORT void _wrap_Dictionary_invalidateTableGlobal (NdbDictionary::Dictionary *larg1, char *larg2, char *larg3, char *larg4) {
+  NdbDictionary::Dictionary *arg1 = (NdbDictionary::Dictionary *) 0 ;
+  char *arg2 = (char *) 0 ;
+  char *arg3 = (char *) 0 ;
+  char *arg4 = (char *) 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    (arg1)->invalidateTableGlobal((char const *)arg2,(char const *)arg3,(char const *)arg4);
+
+  } catch (...) {
+
+  }
+}
+
+
 EXPORT NdbRecord *_wrap_Dictionary_createRecord__SWIG_0 (NdbDictionary::Dictionary *larg1, NdbDictionary::Table *larg2, NdbDictionary::RecordSpecification *larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6) {
   NdbRecord * lresult = (NdbRecord *)0 ;
   NdbDictionary::Dictionary *arg1 = (NdbDictionary::Dictionary *) 0 ;
@@ -10425,6 +10618,30 @@ EXPORT NdbEventOperation *_wrap_Ndb_getNextEventOpInEpoch3 (Ndb *larg1, Uint32 *
 }
 
 
+EXPORT NdbEventOperation *_wrap_Ndb_getNextEventOpInEpoch4 (Ndb *larg1, Uint32 *larg2, Uint32 *larg3, Uint32 *larg4, Uint32 *larg5) {
+  NdbEventOperation * lresult = (NdbEventOperation *)0 ;
+  Ndb *arg1 = (Ndb *) 0 ;
+  Uint32 *arg2 = (Uint32 *) 0 ;
+  Uint32 *arg3 = 0 ;
+  Uint32 *arg4 = 0 ;
+  Uint32 *arg5 = 0 ;
+  NdbEventOperation *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  try {
+    result = (NdbEventOperation *)((Ndb const *)arg1)->getNextEventOpInEpoch4(arg2,*arg3,*arg4,*arg5);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbEventOperation *)0;
+  }
+}
+
+
 EXPORT Uint64 *_wrap_Ndb_getHighestQueuedEpoch (Ndb *larg1) {
   Uint64 * lresult = (Uint64 *)0 ;
   Ndb *arg1 = (Ndb *) 0 ;
@@ -11678,6 +11895,22 @@ EXPORT char *_wrap_Ndb_getClientStatName (Ndb *larg1, Uint32 larg2) {
   }
 }
 
+
+EXPORT void _wrap_Ndb_set_optimized_node_selection (Ndb *larg1, int larg2) {
+  Ndb *arg1 = (Ndb *) 0 ;
+  int arg2 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    (arg1)->set_optimized_node_selection(arg2);
+
+  } catch (...) {
+
+  }
+}
+
+
 EXPORT int _wrap_compare_ndbrecord (NdbReceiver *larg1, NdbReceiver *larg2, NdbRecord *larg3, NdbRecord *larg4, unsigned char *larg5, int larg6, int larg7) {
   int lresult = (int)0 ;
   NdbReceiver *arg1 = (NdbReceiver *) 0 ;
@@ -11704,6 +11937,7 @@ EXPORT int _wrap_compare_ndbrecord (NdbReceiver *larg1, NdbReceiver *larg2, NdbR
     return (int)0;
   }
 }
+
 
 EXPORT NdbReceiver *_wrap_new_NdbReceiver (Ndb *larg1) {
   NdbReceiver * lresult = (NdbReceiver *)0 ;
@@ -12560,6 +12794,258 @@ EXPORT NdbRecAttr *_wrap_NdbOperation_getValue__SWIG_5 (NdbOperation *larg1, Ndb
 }
 
 
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_0 (NdbOperation *larg1, char *larg2, char *larg3, Uint32 larg4, Uint32 larg5) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  char *arg2 = (char *) 0 ;
+  char *arg3 = (char *) 0 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt((char const *)arg2,arg3,arg4,arg5);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_1 (NdbOperation *larg1, char *larg2, char *larg3, Uint32 larg4) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  char *arg2 = (char *) 0 ;
+  char *arg3 = (char *) 0 ;
+  Uint32 arg4 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt((char const *)arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_2 (NdbOperation *larg1, char *larg2, char *larg3) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  char *arg2 = (char *) 0 ;
+  char *arg3 = (char *) 0 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt((char const *)arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_3 (NdbOperation *larg1, char *larg2) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  char *arg2 = (char *) 0 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt((char const *)arg2);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_4 (NdbOperation *larg1, Uint32 larg2, char *larg3, Uint32 larg4, Uint32 larg5) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  Uint32 arg2 ;
+  char *arg3 = (char *) 0 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt(arg2,arg3,arg4,arg5);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_5 (NdbOperation *larg1, Uint32 larg2, char *larg3, Uint32 larg4) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  Uint32 arg2 ;
+  char *arg3 = (char *) 0 ;
+  Uint32 arg4 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_6 (NdbOperation *larg1, Uint32 larg2, char *larg3) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  Uint32 arg2 ;
+  char *arg3 = (char *) 0 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_7 (NdbOperation *larg1, Uint32 larg2) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  Uint32 arg2 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt(arg2);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_8 (NdbOperation *larg1, NdbDictionary::Column *larg2, char *larg3, Uint32 larg4, Uint32 larg5) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  NdbDictionary::Column *arg2 = (NdbDictionary::Column *) 0 ;
+  char *arg3 = (char *) 0 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt((NdbDictionary::Column const *)arg2,arg3,arg4,arg5);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_9 (NdbOperation *larg1, NdbDictionary::Column *larg2, char *larg3, Uint32 larg4) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  NdbDictionary::Column *arg2 = (NdbDictionary::Column *) 0 ;
+  char *arg3 = (char *) 0 ;
+  Uint32 arg4 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt((NdbDictionary::Column const *)arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_10 (NdbOperation *larg1, NdbDictionary::Column *larg2, char *larg3) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  NdbDictionary::Column *arg2 = (NdbDictionary::Column *) 0 ;
+  char *arg3 = (char *) 0 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt((NdbDictionary::Column const *)arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
+EXPORT NdbRecAttr *_wrap_NdbOperation_getValueExt__SWIG_11 (NdbOperation *larg1, NdbDictionary::Column *larg2) {
+  NdbRecAttr * lresult = (NdbRecAttr *)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  NdbDictionary::Column *arg2 = (NdbDictionary::Column *) 0 ;
+  NdbRecAttr *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    result = (NdbRecAttr *)(arg1)->getValueExt((NdbDictionary::Column const *)arg2);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbRecAttr *)0;
+  }
+}
+
+
 EXPORT int _wrap_NdbOperation_setValue__SWIG_0 (NdbOperation *larg1, char *larg2, char *larg3, Uint32 larg4) {
   int lresult = (int)0 ;
   NdbOperation *arg1 = (NdbOperation *) 0 ;
@@ -12594,6 +13080,48 @@ EXPORT int _wrap_NdbOperation_setValue__SWIG_1 (NdbOperation *larg1, char *larg2
   arg3 = larg3;
   try {
     result = (int)(arg1)->setValue((char const *)arg2,(char const *)arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbOperation_appendValue__SWIG_0 (NdbOperation *larg1, char *larg2, char *larg3) {
+  int lresult = (int)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  char *arg2 = (char *) 0 ;
+  char *arg3 = (char *) 0 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->appendValue((char const *)arg2,(char const *)arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbOperation_setPartialValue__SWIG_0 (NdbOperation *larg1, char *larg2, char *larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  char *arg2 = (char *) 0 ;
+  char *arg3 = (char *) 0 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->setPartialValue((char const *)arg2,(char const *)arg3,arg4);
     lresult = result;
     return lresult;
   } catch (...) {
@@ -12792,6 +13320,48 @@ EXPORT int _wrap_NdbOperation_setValue__SWIG_9 (NdbOperation *larg1, Uint32 larg
   arg3 = larg3;
   try {
     result = (int)(arg1)->setValue(arg2,(char const *)arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbOperation_appendValue__SWIG_1 (NdbOperation *larg1, Uint32 larg2, char *larg3) {
+  int lresult = (int)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  Uint32 arg2 ;
+  char *arg3 = (char *) 0 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->appendValue(arg2,(char const *)arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbOperation_setPartialValue__SWIG_1 (NdbOperation *larg1, Uint32 larg2, char *larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  Uint32 arg2 ;
+  char *arg3 = (char *) 0 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->setPartialValue(arg2,(char const *)arg3,arg4);
     lresult = result;
     return lresult;
   } catch (...) {
@@ -14028,23 +14598,7 @@ EXPORT NdbError *_wrap_NdbOperation_getNdbError (NdbOperation *larg1) {
 }
 
 
-EXPORT int _wrap_NdbOperation_getNdbErrorLine__SWIG_0 (NdbOperation *larg1) {
-  int lresult = (int)0 ;
-  NdbOperation *arg1 = (NdbOperation *) 0 ;
-  int result;
-  
-  arg1 = larg1;
-  try {
-    result = (int)(arg1)->getNdbErrorLine();
-    lresult = result;
-    return lresult;
-  } catch (...) {
-    return (int)0;
-  }
-}
-
-
-EXPORT int _wrap_NdbOperation_getNdbErrorLine__SWIG_1 (NdbOperation *larg1) {
+EXPORT int _wrap_NdbOperation_getNdbErrorLine (NdbOperation *larg1) {
   int lresult = (int)0 ;
   NdbOperation *arg1 = (NdbOperation *) 0 ;
   int result;
@@ -14205,6 +14759,37 @@ EXPORT Uint32 _wrap_NdbOperation_getPartitionId (NdbOperation *larg1) {
 }
 
 
+EXPORT void _wrap_NdbOperation_setTTLPurgeWindowSize (NdbOperation *larg1, Uint32 larg2) {
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  Uint32 arg2 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    (arg1)->setTTLPurgeWindowSize(arg2);
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT Uint32 _wrap_NdbOperation_getTTLPurgeWindowSize (NdbOperation *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbOperation *arg1 = (NdbOperation *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)((NdbOperation const *)arg1)->getTTLPurgeWindowSize();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
 EXPORT NdbLockHandle *_wrap_NdbOperation_getLockHandle__SWIG_0 (NdbOperation *larg1) {
   NdbLockHandle * lresult = (NdbLockHandle *)0 ;
   NdbOperation *arg1 = (NdbOperation *) 0 ;
@@ -14325,6 +14910,1151 @@ EXPORT void _wrap_NdbOperation_setCustomData (NdbOperation *larg1, void *larg2) 
     
   } catch (...) {
     
+  }
+}
+
+
+EXPORT NdbAggregator *_wrap_new_NdbAggregator (NdbDictionary::Table *larg1) {
+  NdbAggregator * lresult = (NdbAggregator *)0 ;
+  NdbDictionary::Table *arg1 = (NdbDictionary::Table *) 0 ;
+  NdbAggregator *result = 0 ;
+
+  arg1 = larg1;
+  try {
+    result = (NdbAggregator *)new NdbAggregator((NdbDictionary::Table const *)arg1);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbAggregator *)0;
+  }
+}
+
+
+EXPORT void _wrap_delete_NdbAggregator (NdbAggregator *larg1) {
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+
+  arg1 = larg1;
+  try {
+    delete arg1;
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT Uint32 *_wrap_NdbAggregator_buffer (NdbAggregator *larg1) {
+  Uint32 * lresult = (Uint32 *)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 *result = 0 ;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32 *)((NdbAggregator const *)arg1)->buffer();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32 *)0;
+  }
+}
+
+
+EXPORT Uint32 _wrap_NdbAggregator_instructions_length (NdbAggregator *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)((NdbAggregator const *)arg1)->instructions_length();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
+EXPORT Uint32 _wrap_NdbAggregator_n_gb_cols (NdbAggregator *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)((NdbAggregator const *)arg1)->n_gb_cols();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_finalized (NdbAggregator *larg1) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  bool result;
+
+  arg1 = larg1;
+  try {
+    result = (bool)((NdbAggregator const *)arg1)->finalized();
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_finished (NdbAggregator *larg1) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  bool result;
+
+  arg1 = larg1;
+  try {
+    result = (bool)((NdbAggregator const *)arg1)->finished();
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT AggregationError *_wrap_NdbAggregator_GetError (NdbAggregator *larg1) {
+  AggregationError * lresult = (AggregationError *)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  AggregationError *result = 0 ;
+
+  arg1 = larg1;
+  try {
+    result = (AggregationError *) &(arg1)->GetError();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (AggregationError *)0;
+  }
+}
+
+
+EXPORT NdbTableImpl *_wrap_NdbAggregator_table_impl (NdbAggregator *larg1) {
+  NdbTableImpl * lresult = (NdbTableImpl *)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  NdbTableImpl *result = 0 ;
+
+  arg1 = larg1;
+  try {
+    result = (NdbTableImpl *)((NdbAggregator const *)arg1)->table_impl();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbTableImpl *)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_disk_columns (NdbAggregator *larg1) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  bool result;
+
+  arg1 = larg1;
+  try {
+    result = (bool)((NdbAggregator const *)arg1)->disk_columns();
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT Int32 _wrap_NdbAggregator_ProcessRes (NdbAggregator *larg1, char *larg2) {
+  Int32 lresult = (Int32)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  char *arg2 = (char *) 0 ;
+  Int32 result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    result = (Int32)(arg1)->ProcessRes(arg2);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Int32)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_LoadColumn__SWIG_0 (NdbAggregator *larg1, char *larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  char *arg2 = (char *) 0 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->LoadColumn((char const *)arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_LoadColumn__SWIG_1 (NdbAggregator *larg1, Int32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Int32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->LoadColumn(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_LoadUint64 (NdbAggregator *larg1, Uint64 *larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint64 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = *larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->LoadUint64(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_LoadInt64 (NdbAggregator *larg1, Int64 *larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Int64 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = *larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->LoadInt64(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_LoadDouble (NdbAggregator *larg1, double larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  double arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->LoadDouble(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Mov (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->Mov(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Add (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->Add(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Minus (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->Minus(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Mul (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->Mul(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Div (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->Div(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_DivInt (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->DivInt(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Mod (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->Mod(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Sum (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->Sum(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Max (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->Max(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Min (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->Min(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Count (NdbAggregator *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (bool)(arg1)->Count(arg2,arg3);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_GroupBy__SWIG_0 (NdbAggregator *larg1, char *larg2) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  char *arg2 = (char *) 0 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    result = (bool)(arg1)->GroupBy((char const *)arg2);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_GroupBy__SWIG_1 (NdbAggregator *larg1, Int32 larg2) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  Int32 arg2 ;
+  bool result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    result = (bool)(arg1)->GroupBy(arg2);
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Finalize (NdbAggregator *larg1) {
+  int lresult = (int)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  bool result;
+
+  arg1 = larg1;
+  try {
+    result = (bool)(arg1)->Finalize();
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT void _wrap_NdbAggregator_PrepareResults (NdbAggregator *larg1) {
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+
+  arg1 = larg1;
+  try {
+    (arg1)->PrepareResults();
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT NdbAggregator::ResultRecord *_wrap_NdbAggregator_FetchResultRecord (NdbAggregator *larg1) {
+  NdbAggregator::ResultRecord * lresult = (NdbAggregator::ResultRecord *)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  SwigValueWrapper< NdbAggregator::ResultRecord > result;
+
+  arg1 = larg1;
+  try {
+    result = (arg1)->FetchResultRecord();
+    lresult = new NdbAggregator::ResultRecord(result);
+    return lresult;
+  } catch (...) {
+    return (NdbAggregator::ResultRecord *)0;
+  }
+}
+
+
+EXPORT std::map< GBHashEntry,GBHashEntry,GBHashEntryCmp > *_wrap_NdbAggregator_gb_map (NdbAggregator *larg1) {
+  std::map< GBHashEntry,GBHashEntry,GBHashEntryCmp > * lresult = (std::map< GBHashEntry,GBHashEntry,GBHashEntryCmp > *)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  std::map< GBHashEntry,GBHashEntry,GBHashEntryCmp > *result = 0 ;
+
+  arg1 = larg1;
+  try {
+    result = (std::map< GBHashEntry,GBHashEntry,GBHashEntryCmp > *)(arg1)->gb_map();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (std::map< GBHashEntry,GBHashEntry,GBHashEntryCmp > *)0;
+  }
+}
+
+
+EXPORT NdbAggregator::Column *_wrap_new_NdbAggregator_Column (Uint32 larg1, NdbDictionary::Column::Type larg2, Uint32 larg3, int larg4, char *larg5, int larg6) {
+  NdbAggregator::Column * lresult = (NdbAggregator::Column *)0 ;
+  Uint32 arg1 ;
+  NdbDictionary::Column::Type arg2 ;
+  Uint32 arg3 ;
+  bool arg4 ;
+  char *arg5 = (char *) 0 ;
+  bool arg6 ;
+  NdbAggregator::Column *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = (bool)larg4;
+  arg5 = larg5;
+  arg6 = (bool)larg6;
+  try {
+    result = (NdbAggregator::Column *)new NdbAggregator::Column(arg1,arg2,arg3,arg4,arg5,arg6);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbAggregator::Column *)0;
+  }
+}
+
+
+EXPORT Uint32 _wrap_NdbAggregator_Column_id (NdbAggregator::Column *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)(arg1)->id();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
+EXPORT NdbDictionary::Column::Type _wrap_NdbAggregator_Column_type (NdbAggregator::Column *larg1) {
+  NdbDictionary::Column::Type lresult = (NdbDictionary::Column::Type)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  NdbDictionary::Column::Type result;
+
+  arg1 = larg1;
+  try {
+    result = (NdbDictionary::Column::Type)(arg1)->type();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column::Type)0;
+  }
+}
+
+
+EXPORT Uint32 _wrap_NdbAggregator_Column_byte_size (NdbAggregator::Column *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)(arg1)->byte_size();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
+EXPORT Uint32 _wrap_NdbAggregator_Column_is_null (NdbAggregator::Column *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)(arg1)->is_null();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
+EXPORT char *_wrap_NdbAggregator_Column_ptr (NdbAggregator::Column *larg1) {
+  char * lresult = (char *)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  char *result = 0 ;
+
+  arg1 = larg1;
+  try {
+    result = (char *)(arg1)->ptr();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (char *)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbAggregator_Column_end (NdbAggregator::Column *larg1) {
+  int lresult = (int)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  bool result;
+
+  arg1 = larg1;
+  try {
+    result = (bool)(arg1)->end();
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT Int8 _wrap_NdbAggregator_Column_data_int8 (NdbAggregator::Column *larg1) {
+  Int8 lresult = (Int8)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Int8 result;
+
+  arg1 = larg1;
+  try {
+    result = (Int8)(arg1)->data_int8();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Int8)0;
+  }
+}
+
+
+EXPORT Uint8 _wrap_NdbAggregator_Column_data_uint8 (NdbAggregator::Column *larg1) {
+  Uint8 lresult = (Uint8)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Uint8 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint8)(arg1)->data_uint8();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint8)0;
+  }
+}
+
+
+EXPORT Int16 _wrap_NdbAggregator_Column_data_int16 (NdbAggregator::Column *larg1) {
+  Int16 lresult = (Int16)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Int16 result;
+
+  arg1 = larg1;
+  try {
+    result = (Int16)(arg1)->data_int16();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Int16)0;
+  }
+}
+
+
+EXPORT Uint16 _wrap_NdbAggregator_Column_data_uint16 (NdbAggregator::Column *larg1) {
+  Uint16 lresult = (Uint16)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Uint16 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint16)(arg1)->data_uint16();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint16)0;
+  }
+}
+
+
+EXPORT Int32 _wrap_NdbAggregator_Column_data_medium (NdbAggregator::Column *larg1) {
+  Int32 lresult = (Int32)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Int32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Int32)(arg1)->data_medium();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Int32)0;
+  }
+}
+
+
+EXPORT Uint32 _wrap_NdbAggregator_Column_data_umedium (NdbAggregator::Column *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)(arg1)->data_umedium();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
+EXPORT Int32 _wrap_NdbAggregator_Column_data_int32 (NdbAggregator::Column *larg1) {
+  Int32 lresult = (Int32)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Int32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Int32)(arg1)->data_int32();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Int32)0;
+  }
+}
+
+
+EXPORT Uint32 _wrap_NdbAggregator_Column_data_uint32 (NdbAggregator::Column *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)(arg1)->data_uint32();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
+EXPORT Int64 *_wrap_NdbAggregator_Column_data_int64 (NdbAggregator::Column *larg1) {
+  Int64 * lresult = (Int64 *)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Int64 result;
+
+  arg1 = larg1;
+  try {
+    result = (Int64)(arg1)->data_int64();
+    lresult = new Int64(result);
+    return lresult;
+  } catch (...) {
+    return (Int64 *)0;
+  }
+}
+
+
+EXPORT Uint64 *_wrap_NdbAggregator_Column_data_uint64 (NdbAggregator::Column *larg1) {
+  Uint64 * lresult = (Uint64 *)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  Uint64 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint64)(arg1)->data_uint64();
+    lresult = new Uint64(result);
+    return lresult;
+  } catch (...) {
+    return (Uint64 *)0;
+  }
+}
+
+
+EXPORT float _wrap_NdbAggregator_Column_data_float (NdbAggregator::Column *larg1) {
+  float lresult = (float)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  float result;
+
+  arg1 = larg1;
+  try {
+    result = (float)(arg1)->data_float();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (float)0;
+  }
+}
+
+
+EXPORT float _wrap_NdbAggregator_Column_data_double (NdbAggregator::Column *larg1) {
+  float lresult = (float)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  float result;
+
+  arg1 = larg1;
+  try {
+    result = (float)(arg1)->data_double();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (float)0;
+  }
+}
+
+
+EXPORT char *_wrap_NdbAggregator_Column_data (NdbAggregator::Column *larg1) {
+  char * lresult = (char *)0 ;
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+  char *result = 0 ;
+
+  arg1 = larg1;
+  try {
+    result = (char *)(arg1)->data();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (char *)0;
+  }
+}
+
+
+EXPORT void _wrap_delete_NdbAggregator_Column (NdbAggregator::Column *larg1) {
+  NdbAggregator::Column *arg1 = (NdbAggregator::Column *) 0 ;
+
+  arg1 = larg1;
+  try {
+    delete arg1;
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT NdbAggregator::Result *_wrap_new_Result (AggResItem *larg1, int larg2) {
+  NdbAggregator::Result * lresult = (NdbAggregator::Result *)0 ;
+  AggResItem *arg1 = (AggResItem *) 0 ;
+  bool arg2 ;
+  NdbAggregator::Result *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = (bool)larg2;
+  try {
+    result = (NdbAggregator::Result *)new NdbAggregator::Result(arg1,arg2);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbAggregator::Result *)0;
+  }
+}
+
+
+EXPORT NdbDictionary::Column::Type _wrap_Result_type (NdbAggregator::Result *larg1) {
+  NdbDictionary::Column::Type lresult = (NdbDictionary::Column::Type)0 ;
+  NdbAggregator::Result *arg1 = (NdbAggregator::Result *) 0 ;
+  NdbDictionary::Column::Type result;
+
+  arg1 = larg1;
+  try {
+    result = (NdbDictionary::Column::Type)(arg1)->type();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column::Type)0;
+  }
+}
+
+
+EXPORT int _wrap_Result_is_null (NdbAggregator::Result *larg1) {
+  int lresult = (int)0 ;
+  NdbAggregator::Result *arg1 = (NdbAggregator::Result *) 0 ;
+  bool result;
+
+  arg1 = larg1;
+  try {
+    result = (bool)(arg1)->is_null();
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_Result_end (NdbAggregator::Result *larg1) {
+  int lresult = (int)0 ;
+  NdbAggregator::Result *arg1 = (NdbAggregator::Result *) 0 ;
+  bool result;
+
+  arg1 = larg1;
+  try {
+    result = (bool)(arg1)->end();
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT Int64 *_wrap_Result_data_int64 (NdbAggregator::Result *larg1) {
+  Int64 * lresult = (Int64 *)0 ;
+  NdbAggregator::Result *arg1 = (NdbAggregator::Result *) 0 ;
+  Int64 result;
+
+  arg1 = larg1;
+  try {
+    result = (Int64)(arg1)->data_int64();
+    lresult = new Int64(result);
+    return lresult;
+  } catch (...) {
+    return (Int64 *)0;
+  }
+}
+
+
+EXPORT Uint64 *_wrap_Result_data_uint64 (NdbAggregator::Result *larg1) {
+  Uint64 * lresult = (Uint64 *)0 ;
+  NdbAggregator::Result *arg1 = (NdbAggregator::Result *) 0 ;
+  Uint64 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint64)(arg1)->data_uint64();
+    lresult = new Uint64(result);
+    return lresult;
+  } catch (...) {
+    return (Uint64 *)0;
+  }
+}
+
+
+EXPORT double _wrap_Result_data_double (NdbAggregator::Result *larg1) {
+  double lresult = (double)0 ;
+  NdbAggregator::Result *arg1 = (NdbAggregator::Result *) 0 ;
+  double result;
+
+  arg1 = larg1;
+  try {
+    result = (double)(arg1)->data_double();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (double)0;
+  }
+}
+
+
+EXPORT void _wrap_delete_Result (NdbAggregator::Result *larg1) {
+  NdbAggregator::Result *arg1 = (NdbAggregator::Result *) 0 ;
+
+  arg1 = larg1;
+  try {
+    delete arg1;
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT NdbAggregator::ResultRecord *_wrap_new_ResultRecord (NdbAggregator *larg1, GBHashEntry const *larg2, GBHashEntry const *larg3, int larg4) {
+  NdbAggregator::ResultRecord * lresult = (NdbAggregator::ResultRecord *)0 ;
+  NdbAggregator *arg1 = (NdbAggregator *) 0 ;
+  GBHashEntry arg2 ;
+  GBHashEntry arg3 ;
+  bool arg4 ;
+  NdbAggregator::ResultRecord *result = 0 ;
+
+  arg1 = larg1;
+  arg2 = *larg2;
+  arg3 = *larg3;
+  arg4 = (bool)larg4;
+  try {
+    result = (NdbAggregator::ResultRecord *)new NdbAggregator::ResultRecord((NdbAggregator const *)arg1,arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbAggregator::ResultRecord *)0;
+  }
+}
+
+
+EXPORT int _wrap_ResultRecord_end (NdbAggregator::ResultRecord *larg1) {
+  int lresult = (int)0 ;
+  NdbAggregator::ResultRecord *arg1 = (NdbAggregator::ResultRecord *) 0 ;
+  bool result;
+
+  arg1 = larg1;
+  try {
+    result = (bool)(arg1)->end();
+    lresult = (int)result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT NdbAggregator::Column *_wrap_ResultRecord_FetchGroupbyColumn (NdbAggregator::ResultRecord *larg1) {
+  NdbAggregator::Column * lresult = (NdbAggregator::Column *)0 ;
+  NdbAggregator::ResultRecord *arg1 = (NdbAggregator::ResultRecord *) 0 ;
+  SwigValueWrapper< NdbAggregator::Column > result;
+
+  arg1 = larg1;
+  try {
+    result = (arg1)->FetchGroupbyColumn();
+    lresult = new NdbAggregator::Column(result);
+    return lresult;
+  } catch (...) {
+    return (NdbAggregator::Column *)0;
+  }
+}
+
+
+EXPORT NdbAggregator::Result *_wrap_ResultRecord_FetchAggregationResult (NdbAggregator::ResultRecord *larg1) {
+  NdbAggregator::Result * lresult = (NdbAggregator::Result *)0 ;
+  NdbAggregator::ResultRecord *arg1 = (NdbAggregator::ResultRecord *) 0 ;
+  SwigValueWrapper< NdbAggregator::Result > result;
+
+  arg1 = larg1;
+  try {
+    result = (arg1)->FetchAggregationResult();
+    lresult = new NdbAggregator::Result(result);
+    return lresult;
+  } catch (...) {
+    return (NdbAggregator::Result *)0;
+  }
+}
+
+
+EXPORT void _wrap_delete_ResultRecord (NdbAggregator::ResultRecord *larg1) {
+  NdbAggregator::ResultRecord *arg1 = (NdbAggregator::ResultRecord *) 0 ;
+
+  arg1 = larg1;
+  try {
+    delete arg1;
+
+  } catch (...) {
+
   }
 }
 
@@ -14527,6 +16257,40 @@ EXPORT int _wrap_NdbScanOperation_setInterpretedCode (NdbScanOperation *larg1, N
   arg2 = larg2;
   try {
     result = (int)(arg1)->setInterpretedCode((NdbInterpretedCode const *)arg2);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbScanOperation_setAggregationCode (NdbScanOperation *larg1, NdbAggregator *larg2) {
+  int lresult = (int)0 ;
+  NdbScanOperation *arg1 = (NdbScanOperation *) 0 ;
+  NdbAggregator *arg2 = (NdbAggregator *) 0 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    result = (int)(arg1)->setAggregationCode((NdbAggregator const *)arg2);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbScanOperation_DoAggregation (NdbScanOperation *larg1) {
+  int lresult = (int)0 ;
+  NdbScanOperation *arg1 = (NdbScanOperation *) 0 ;
+  int result;
+
+  arg1 = larg1;
+  try {
+    result = (int)(arg1)->DoAggregation();
     lresult = result;
     return lresult;
   } catch (...) {
@@ -18862,6 +20626,68 @@ EXPORT int _wrap_NdbInterpretedCode_load_const_u64 (NdbInterpretedCode *larg1, U
 }
 
 
+EXPORT int _wrap_NdbInterpretedCode_load_op_type (NdbInterpretedCode *larg1, Uint32 larg2) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    result = (int)(arg1)->load_op_type(arg2);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_load_const_mem (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4, char *larg5) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  char *arg5 = (char *) 0 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  try {
+    result = (int)(arg1)->load_const_mem(arg2,arg3,arg4,(char const *)arg5);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_bzero (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->bzero(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
 EXPORT int _wrap_NdbInterpretedCode_read_attr__SWIG_0 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
   int lresult = (int)0 ;
   NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
@@ -18942,6 +20768,238 @@ EXPORT int _wrap_NdbInterpretedCode_write_attr__SWIG_1 (NdbInterpretedCode *larg
 }
 
 
+EXPORT int _wrap_NdbInterpretedCode_write_from_mem__SWIG_0 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->write_from_mem(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_from_mem__SWIG_1 (NdbInterpretedCode *larg1, NdbDictionary::Column *larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  NdbDictionary::Column *arg2 = (NdbDictionary::Column *) 0 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->write_from_mem((NdbDictionary::Column const *)arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_append_from_mem__SWIG_0 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->append_from_mem(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_append_from_mem__SWIG_1 (NdbInterpretedCode *larg1, NdbDictionary::Column *larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  NdbDictionary::Column *arg2 = (NdbDictionary::Column *) 0 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->append_from_mem((NdbDictionary::Column const *)arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_partial_from_mem__SWIG_0 (NdbInterpretedCode *larg1, NdbDictionary::Column *larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  NdbDictionary::Column *arg2 = (NdbDictionary::Column *) 0 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  try {
+    result = (int)(arg1)->write_partial_from_mem((NdbDictionary::Column const *)arg2,arg3,arg4,arg5);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_partial_from_mem__SWIG_1 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  try {
+    result = (int)(arg1)->write_partial_from_mem(arg2,arg3,arg4,arg5);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_partial__SWIG_0 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  try {
+    result = (int)(arg1)->read_partial(arg2,arg3,arg4,arg5,arg6);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_partial__SWIG_1 (NdbInterpretedCode *larg1, NdbDictionary::Column *larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  NdbDictionary::Column *arg2 = (NdbDictionary::Column *) 0 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  try {
+    result = (int)(arg1)->read_partial((NdbDictionary::Column const *)arg2,arg3,arg4,arg5,arg6);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_full__SWIG_0 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->read_full(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_full__SWIG_1 (NdbInterpretedCode *larg1, NdbDictionary::Column *larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  NdbDictionary::Column *arg2 = (NdbDictionary::Column *) 0 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->read_full((NdbDictionary::Column const *)arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
 EXPORT int _wrap_NdbInterpretedCode_add_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
   int lresult = (int)0 ;
   NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
@@ -18978,6 +21036,1170 @@ EXPORT int _wrap_NdbInterpretedCode_sub_reg (NdbInterpretedCode *larg1, Uint32 l
   arg4 = larg4;
   try {
     result = (int)(arg1)->sub_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_lshift_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->lshift_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_rshift_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->rshift_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_mul_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->mul_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_div_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->div_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_and_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->and_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_or_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->or_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_xor_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->xor_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_mod_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->mod_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_not_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->not_reg(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_move_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->move_reg(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_add_const_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->add_const_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_sub_const_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->sub_const_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_lshift_const_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->lshift_const_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_rshift_const_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->rshift_const_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_mul_const_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->mul_const_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_div_const_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->div_const_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_and_const_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->and_const_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_or_const_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->or_const_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_xor_const_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->xor_const_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_mod_const_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint16 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint16 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->mod_const_reg(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_interpreter_output (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->write_interpreter_output(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_interpreter_input (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->read_interpreter_input(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_convert_size (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->convert_size(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_size_mem (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->write_size_mem(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_uint8_to_reg_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->read_uint8_to_reg_const(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_uint16_to_reg_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->read_uint16_to_reg_const(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_uint32_to_reg_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->read_uint32_to_reg_const(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_int64_to_reg_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->read_int64_to_reg_const(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_uint8_to_reg_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->read_uint8_to_reg_reg(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_uint16_to_reg_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->read_uint16_to_reg_reg(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_uint32_to_reg_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->read_uint32_to_reg_reg(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_read_int64_to_reg_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->read_int64_to_reg_reg(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_uint8_reg_to_mem_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint16 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint16 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->write_uint8_reg_to_mem_const(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_uint16_reg_to_mem_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint16 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint16 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->write_uint16_reg_to_mem_const(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_uint32_reg_to_mem_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint16 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint16 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->write_uint32_reg_to_mem_const(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_int64_reg_to_mem_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint16 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint16 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->write_int64_reg_to_mem_const(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_uint8_reg_to_mem_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->write_uint8_reg_to_mem_reg(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_uint16_reg_to_mem_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->write_uint16_reg_to_mem_reg(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_uint32_reg_to_mem_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->write_uint32_reg_to_mem_reg(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_write_int64_reg_to_mem_reg (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  int result;
+  
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  try {
+    result = (int)(arg1)->write_int64_reg_to_mem_reg(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_str_to_int64 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->str_to_int64(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_int64_to_str (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->int64_to_str(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_binary_search_64 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  try {
+    result = (int)(arg1)->binary_search_64(arg2,arg3,arg4,arg5,arg6);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_binary_search_32 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  try {
+    result = (int)(arg1)->binary_search_32(arg2,arg3,arg4,arg5,arg6);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_binary_search_16 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  try {
+    result = (int)(arg1)->binary_search_16(arg2,arg3,arg4,arg5,arg6);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_binary_search_odd (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6, Uint32 larg7) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  Uint32 arg7 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  arg7 = larg7;
+  try {
+    result = (int)(arg1)->binary_search_odd(arg2,arg3,arg4,arg5,arg6,arg7);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_search_interval_64 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  try {
+    result = (int)(arg1)->search_interval_64(arg2,arg3,arg4,arg5,arg6);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_search_interval_32 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  try {
+    result = (int)(arg1)->search_interval_32(arg2,arg3,arg4,arg5,arg6);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_search_interval_16 (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  try {
+    result = (int)(arg1)->search_interval_16(arg2,arg3,arg4,arg5,arg6);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_search_interval_odd (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6, Uint32 larg7) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  Uint32 arg7 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  arg7 = larg7;
+  try {
+    result = (int)(arg1)->search_interval_odd(arg2,arg3,arg4,arg5,arg6,arg7);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_string_search (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5, Uint32 larg6) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  Uint32 arg6 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  arg6 = larg6;
+  try {
+    result = (int)(arg1)->string_search(arg2,arg3,arg4,arg5,arg6);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_qsort_instr (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->qsort_instr(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_compress_num_array (NdbInterpretedCode *larg1, Uint32 larg2, Uint32 larg3, Uint32 larg4, Uint32 larg5) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint32 arg3 ;
+  Uint32 arg4 ;
+  Uint32 arg5 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  arg5 = larg5;
+  try {
+    result = (int)(arg1)->compress_num_array(arg2,arg3,arg4,arg5);
     lresult = result;
     return lresult;
   } catch (...) {
@@ -19186,6 +22408,138 @@ EXPORT int _wrap_NdbInterpretedCode_branch_eq_null (NdbInterpretedCode *larg1, U
   arg3 = larg3;
   try {
     result = (int)(arg1)->branch_eq_null(arg2,arg3);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_branch_ge_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint16 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint16 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->branch_ge_const(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_branch_gt_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint16 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint16 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->branch_gt_const(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_branch_le_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint16 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint16 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->branch_le_const(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_branch_lt_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint16 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint16 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->branch_lt_const(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_branch_eq_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint16 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint16 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->branch_eq_const(arg2,arg3,arg4);
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (int)0;
+  }
+}
+
+
+EXPORT int _wrap_NdbInterpretedCode_branch_ne_const (NdbInterpretedCode *larg1, Uint32 larg2, Uint16 larg3, Uint32 larg4) {
+  int lresult = (int)0 ;
+  NdbInterpretedCode *arg1 = (NdbInterpretedCode *) 0 ;
+  Uint32 arg2 ;
+  Uint16 arg3 ;
+  Uint32 arg4 ;
+  int result;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  arg3 = larg3;
+  arg4 = larg4;
+  try {
+    result = (int)(arg1)->branch_ne_const(arg2,arg3,arg4);
     lresult = result;
     return lresult;
   } catch (...) {
@@ -20632,7 +23986,6 @@ EXPORT NdbOperation *_wrap_NdbScanFilter_getNdbOperation (NdbScanFilter *larg1) 
   }
 }
 
-
 EXPORT NdbDictionary::Column *_wrap_NdbRecAttr_getColumn (NdbRecAttr *larg1) {
   NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
   NdbRecAttr *arg1 = (NdbRecAttr *) 0 ;
@@ -20673,6 +24026,22 @@ EXPORT Uint32 _wrap_NdbRecAttr_get_size_in_bytes (NdbRecAttr *larg1) {
   arg1 = larg1;
   try {
     result = (Uint32)((NdbRecAttr const *)arg1)->get_size_in_bytes();
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (Uint32)0;
+  }
+}
+
+
+EXPORT Uint32 _wrap_NdbRecAttr_getPartialReadAI (NdbRecAttr *larg1) {
+  Uint32 lresult = (Uint32)0 ;
+  NdbRecAttr *arg1 = (NdbRecAttr *) 0 ;
+  Uint32 result;
+
+  arg1 = larg1;
+  try {
+    result = (Uint32)((NdbRecAttr const *)arg1)->getPartialReadAI();
     lresult = result;
     return lresult;
   } catch (...) {
@@ -21188,6 +24557,32 @@ EXPORT NdbBlob *_wrap_NdbEventOperation_getPreBlobHandle (NdbEventOperation *lar
 }
 
 
+EXPORT void _wrap_NdbEventOperation_setFilterAnyvalueMySQLNoLogging (NdbEventOperation *larg1) {
+  NdbEventOperation *arg1 = (NdbEventOperation *) 0 ;
+
+  arg1 = larg1;
+  try {
+    (arg1)->setFilterAnyvalueMySQLNoLogging();
+
+  } catch (...) {
+
+  }
+}
+
+
+EXPORT void _wrap_NdbEventOperation_setFilterAnyvalueMySQLNoReplicaUpdates (NdbEventOperation *larg1) {
+  NdbEventOperation *arg1 = (NdbEventOperation *) 0 ;
+
+  arg1 = larg1;
+  try {
+    (arg1)->setFilterAnyvalueMySQLNoReplicaUpdates();
+
+  } catch (...) {
+
+  }
+}
+
+
 EXPORT int _wrap_NdbEventOperation_isOverrun (NdbEventOperation *larg1) {
   int lresult = (int)0 ;
   NdbEventOperation *arg1 = (NdbEventOperation *) 0 ;
@@ -21620,6 +25015,21 @@ EXPORT void *_wrap_NdbEventOperation_getCustomData (NdbEventOperation *larg1) {
 }
 
 
+EXPORT void _wrap_NdbEventOperation_setAnyValueFilter (NdbEventOperation *larg1, NdbEventOperation::AnyValueFilterFn larg2) {
+  NdbEventOperation *arg1 = (NdbEventOperation *) 0 ;
+  NdbEventOperation::AnyValueFilterFn arg2 = (NdbEventOperation::AnyValueFilterFn) 0 ;
+
+  arg1 = larg1;
+  arg2 = larg2;
+  try {
+    (arg1)->setAnyValueFilter(arg2);
+
+  } catch (...) {
+
+  }
+}
+
+
 EXPORT void _wrap_NdbEventOperation_clearError (NdbEventOperation *larg1) {
   NdbEventOperation *arg1 = (NdbEventOperation *) 0 ;
   
@@ -21759,6 +25169,7 @@ EXPORT void _wrap_return_ndb_object (Ndb *larg1, Uint32 larg2) {
     
   }
 }
+
 
 
 EXPORT NdbBlob::State _wrap_NdbBlob_getState (NdbBlob *larg1) {

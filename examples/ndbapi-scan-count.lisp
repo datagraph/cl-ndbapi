@@ -83,7 +83,7 @@
                         )
   "WARNING: scan-count just gives an estimation of the matching rows.
 If you need an exact count call simple-scan instead with :just-count t"
-  (ndbapi:ensure-ndb-init)
+  (ndbapi:ensure-ndb-api-initialisation)
   (ndbapi:with-ndb-cluster-connection (ndbapi:*connection*
                                        (connection-string)
                                        :name "ndbapi-scan-count"
@@ -118,7 +118,10 @@ If you need an exact count call simple-scan instead with :just-count t"
 
                 (cffi:with-foreign-object (records-in-range-ptr :uint32 4)
                   (ndbapi:with-foreign-struct (extra-get-values (list :column (ndbapi:column-records-in-range)
-                                                                      :app-storage records-in-range-ptr)
+                                                                      :app-storage records-in-range-ptr
+                                                                      :rec-attr (cffi:null-pointer)
+                                                                      :m-start-pos 0
+                                                                      :m-size 0)
                                                                 '(:struct ndbapi:get-value-spec))
 
                     (ndbapi:with-foreign-struct (scan-options (list :options-present '(:+SO-SCANFLAGS+

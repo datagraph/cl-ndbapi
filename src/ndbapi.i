@@ -23,4 +23,4 @@
 %ignore operator<<;                      // Ignore = everywhere.
 %ignore spjTest;
 
-%include "/mnt/ssd/home/rondb/code/rondb/storage/ndb/include/ndbapi/NdbApi.hpp"
+%include "rondb/storage/ndb/include/ndbapi/NdbApi.hpp"

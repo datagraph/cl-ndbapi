@@ -25,8 +25,10 @@
 
 (defun simple-scan (&key connection-string database-name table-name index-name
                          bound-specs ;; list of specs: (&key low high (low-inclusive t) (high-inclusive t))
-                         just-count)
-  (ndbapi:ensure-ndb-init)
+                         just-count
+                         force-retrieval
+                         decode-visibility)
+  (ndbapi:ensure-ndb-api-initialisation)
   (ndbapi:with-ndb-cluster-connection (ndbapi:*connection* (connection-string)
                                                            :name "ndbapi-scan-count")
     (ndbapi:with-ndb (ndb (ndbapi:*connection* database-name))
@@ -53,7 +55,8 @@
                                                                 index-default-record
                                                                 table-default-record
                                                                 :+LM-READ+
-                                                                (if just-count
+                                                                (if (and just-count
+                                                                         (not force-retrieval))
                                                                     result-mask
                                                                     (cffi:null-pointer))
                                                                 (cffi:null-pointer)
@@ -103,7 +106,11 @@
                           do (unless just-count
                                (format t "~&row ~5d: ~{~12d~^, ~}" j
                                        (ndb.quads:quad-to-list
-                                        (ndb.quads:convert-foreign-quad (cffi:mem-aref row-data :pointer)))))
+                                        (ndb.quads:convert-foreign-quad (cffi:mem-aref row-data :pointer))
+                                        :decode-visibility decode-visibility)))
+                             (when force-retrieval
+                                     (assert (plusp (cffi:foreign-slot-value (cffi:mem-aref row-data :pointer)
+                                                                             '(:struct ndb.quads:quad-vis) :vis-size))))
                              (incf total-row-count)
                           finally (assert (= rc 1)
                                           ()

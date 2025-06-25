@@ -14,7 +14,7 @@
                (cond
                  ((typep instance 'garbage-collected-class)
                   (foreign-pointer instance))
-                 ((typep instance 'ndbapi.ffi::ndb-init)
+                 ((typep instance 'ndbapi.ffi::ndb-api-initialisation)
                   (if (initialized instance) :initialized :uninitialized))
                  (t :unknown)))
     (force-output *trace-output*)))
@@ -37,18 +37,18 @@
 (make-finalize-wrapper ndbapi.ffi::new-ndb/swig-1 (cluster-connection database-name))
 (make-finalize-wrapper ndbapi.ffi::new-ndb/swig-2 (cluster-connection))
 
-;; add ndb-init wrapper as first argument to keep reference in finalizer for the ndb-cluster-connection created
-(make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-0 (connect-string) ndb-init)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-1 () ndb-init)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-2 (connect-string force-api-nodeid) ndb-init)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-3 (connect-string main-connection) ndb-init)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-4 (connect-string main-connection force-api-nodeid) ndb-init)
+;; add ndb-api-initialisation wrapper as first argument to keep reference in finalizer for the ndb-cluster-connection created
+(make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-0 (connect-string) ndb-api-initialisation)
+(make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-1 () ndb-api-initialisation)
+(make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-2 (connect-string force-api-nodeid) ndb-api-initialisation)
+(make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-3 (connect-string main-connection) ndb-api-initialisation)
+(make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-4 (connect-string main-connection force-api-nodeid) ndb-api-initialisation)
 
-;; add ndb-init wrapper as first argument to keep reference in finalizer for the ndb-interpreted-code created
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-0 (table buffer buffer-word-size) ndb-init)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-1 (table buffer) ndb-init)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-2 (table) ndb-init)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-3 () ndb-init)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-4 (ndb-record buffer buffer-word-size) ndb-init)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-5 (ndb-record buffer) ndb-init)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-6 (ndb-record) ndb-init)
+;; add ndb-api-initialisation wrapper as first argument to keep reference in finalizer for the ndb-interpreted-code created
+(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-0 (table buffer buffer-word-size) ndb-api-initialisation)
+(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-1 (table buffer) ndb-api-initialisation)
+(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-2 (table) ndb-api-initialisation)
+(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-3 () ndb-api-initialisation)
+(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-4 (ndb-record buffer buffer-word-size) ndb-api-initialisation)
+(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-5 (ndb-record buffer) ndb-api-initialisation)
+(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-6 (ndb-record) ndb-api-initialisation)

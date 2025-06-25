@@ -1,4 +1,4 @@
-;;; Copyright (c) 2022 Max-Gerd Retzlaff <mgr@matroid.org>, Datagraph GmbH.
+;;; Copyright (c) 2024 Max-Gerd Retzlaff <mgr@matroid.org>, Datagraph GmbH.
 ;;; Distributed under the terms of the GNU General Public License, Version 2.0,
 ;;; see file LICENSE in the top level directory of this repository.
 
@@ -21,7 +21,7 @@
 (defun interpreted-scan (&key connection-string database-name table-name index-name
                          bound-specs ;; list of specs: (&key low high (low-inclusive t) (high-inclusive t))
                          just-count)
-  (ndbapi:ensure-ndb-init)
+  (ndbapi:ensure-ndb-api-initialisation)
   (ndbapi:with-ndb-cluster-connection (ndbapi:*connection* (connection-string)
                                                            :name "ndbapi-scan-count")
     (ndbapi:with-ndb (ndb (ndbapi:*connection* database-name))
@@ -60,8 +60,16 @@
                 (ndbapi.ic:call-sub code sub-test)
 
                 ;; filter out all statements that are not in the default graph
-                (ndbapi.ic:load-const-u32 code reg-default-graph #xffffffff) ;; default graph
+                (ndbapi.ic:load-const-u32 code reg-default-graph #xfffffff0) ;; default graph - #xf
+                (ndbapi.ic:add-const-reg code reg-default-graph reg-default-graph #xf) ;; test new command
                 (ndbapi.ic:read-attr code reg-graph-column graph-column)
+
+                ;; try reading some special colums, just test code
+                ;;(ndbapi.ic:load-const-u32 code reg-default-graph 54316)
+                ;;(ndbapi.ic:read-attr/attr-id code reg-graph-column (ndbapi:column-get-attr-id graph-column))
+                ;;(ndbapi.ic:read-attr/attr-id code reg-graph-column #xFFF2)
+                ;;(ndbapi.ic:read-attr code reg-graph-column (ndbapi:column-row-count))
+
                 (ndbapi.ic:branch-eq code reg-graph-column reg-default-graph label-exit-ok)
                 (ndbapi.ic:interpret-exit-nok code)
                 (ndbapi.ic:def-label code label-exit-ok)
@@ -236,10 +244,10 @@ or via graph store protocol to spocq:
 
   results in:
 
-    (ndb.simple-scan::simple-scan :connection-string "localhost"
-                                  :database-name "mgr°scantest"
-                                  :table-name "quads"
-                                  :index-name "PRIMARY" )
+    (ndb.simple-scan:simple-scan :connection-string "localhost"
+                                 :database-name "mgr°scantest"
+                                 :table-name "quads"
+                                 :index-name "PRIMARY" )
     =>
     table: quads
     columns:          GRAPH,      SUBJECT,    PREDICATE,       OBJECT
@@ -258,10 +266,10 @@ or via graph store protocol to spocq:
 |#
 
 #+(or)
-(ndb.interpreted-scan::interpreted-scan :connection-string "localhost"
-                                   :database-name "mgr°scantest"
-                                   :table-name "quads"
-                                   :index-name "PRIMARY" )
+(ndb.interpreted-scan:interpreted-scan :connection-string "localhost"
+                                       :database-name "mgr°scantest"
+                                       :table-name "quads"
+                                       :index-name "PRIMARY" )
 
 #|
 table: quads

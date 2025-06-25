@@ -45,10 +45,10 @@
 (cffi:defcstruct single
   (:s :unsigned-int))
 
-(defconstant +quad-size+ (cffi:foreign-type-size '(:struct ndb.quads::quad)))
-(defconstant +triple-size+ (cffi:foreign-type-size '(:struct ndb.quads::triple)))
-(defconstant +tuple-size+ (cffi:foreign-type-size '(:struct ndb.quads::tuple)))
-(defconstant +single-size+ (cffi:foreign-type-size '(:struct ndb.quads::single)))
+(defconstant +quad-size+ (cffi:foreign-type-size '(:struct ndb.quads:quad)))
+(defconstant +triple-size+ (cffi:foreign-type-size '(:struct ndb.quads:triple)))
+(defconstant +tuple-size+ (cffi:foreign-type-size '(:struct ndb.quads:tuple)))
+(defconstant +single-size+ (cffi:foreign-type-size '(:struct ndb.quads:single)))
 
 (defconstant +quad-count+ (/ +quad-size+ +single-size+))
 (defconstant +triple-count+ (/ +triple-size+ +single-size+))
@@ -56,25 +56,25 @@
 (defconstant +single-count+ (/ +single-size+ +single-size+))
 
 #|
-(defparameter *test* (cffi:convert-to-foreign (list :s 32 :p 42) '(:struct ndb.quads::tuple)))
+(defparameter *test* (cffi:convert-to-foreign (list :s 32 :p 42) '(:struct ndb.quads:tuple)))
 *TEST*
-(cffi:foreign-slot-value *test* '(:struct ndb.quads::tuple) :s)
+(cffi:foreign-slot-value *test* '(:struct ndb.quads:tuple) :s)
 32
-(cffi:foreign-slot-value *test* '(:struct ndb.quads::tuple) :p)
+(cffi:foreign-slot-value *test* '(:struct ndb.quads:tuple) :p)
 42
-(cffi::mem-aref *test* :uint32 0)
+(cffi:mem-aref *test* :uint32 0)
 32
-(cffi::mem-aref *test* :uint32 1)
+(cffi:mem-aref *test* :uint32 1)
 42
-(cffi:convert-from-foreign *test* '(:struct ndb.quads::tuple))
+(cffi:convert-from-foreign *test* '(:struct ndb.quads:tuple))
 (:P 42 :S 32)
-(cffi::free-converted-object *test* '(:struct ndb.quads::tuple) t)
+(cffi:free-converted-object *test* '(:struct ndb.quads:tuple) t)
 |#
 
 #|
-(ndbapi.types::with-foreign-struct (high (list :s 1109 :p 1105 :o 1106 :g 1108)
-                                         '(:struct ndb.quads::quad))
-  (cffi:convert-from-foreign high '(:struct ndb.quads::quad)))
+(ndbapi:with-foreign-struct (high (list :s 1109 :p 1105 :o 1106 :g 1108)
+                                   '(:struct ndb.quads:quad))
+  (cffi:convert-from-foreign high '(:struct ndb.quads:quad)))
 (:G 1108 :O 1106 :P 1105 :S 1109)
 |#
 
@@ -88,27 +88,45 @@
 (defun list-to-quad (list)
   "take spog list and return as quad (given as property list)"
   (destructuring-bind (&optional (g 0) (s 0) (p 0) (o 0) (visibility nil) (vis-size 0)) list
-    (list :g g :s s :p p :o o :visibility visibility :vis-size vis-size)))
+    (if visibility
+        (list :g g :s s :p p :o o :visibility visibility :vis-size vis-size)
+        (list :g g :s s :p p :o o))))
 
 (defun list-to-quad* (&rest list)
   (list-to-quad list))
 
-(defun decode-visibility (visibility vis-size &key (word-size :uint8))
-  (let* ((count (floor vis-size (cffi:foreign-type-size word-size)))
+(defun decode-visibility (visibility vis-size &key word-size)
+  (let* ((word-size (if (and word-size
+                             (not (eq word-size t)))
+                        word-size :uint8))
+         (count (floor vis-size (cffi:foreign-type-size word-size)))
          (vector (make-array count)))
     (dotimes (index count)
       (setf (aref vector index) (cffi:mem-aref visibility word-size index)))
     vector))
 
-(defun quad-to-list (quad &key (decode-visibility t))
+(defun decode-visibility-size (vis-size &key word-size)
+  (let* ((word-size (if (and word-size
+                             (not (eq word-size t)))
+                        word-size :uint8))
+         (count (floor vis-size (cffi:foreign-type-size word-size))))
+    count))
+
+(defun quad-to-list (quad &key (decode-visibility :uint8))
   "deconstruct quad (given as property list) and return as spog list"
   (destructuring-bind (&key (g 0) (s 0) (p 0) (o 0) (visibility nil) (vis-size 0)) quad
     (if visibility
-        (list g s p o vis-size (if decode-visibility (decode-visibility visibility vis-size) visibility))
+        (list g s p o
+              (if decode-visibility
+                  (decode-visibility-size vis-size :word-size decode-visibility)
+                  vis-size)
+              (if decode-visibility
+                  (decode-visibility visibility vis-size :word-size decode-visibility)
+                  visibility))
         (list g s p o))))
 
 (defun quad-to-list* (&rest quad)
   (quad-to-list quad))
 
 (defun convert-foreign-quad (sap)
-  (cffi:convert-from-foreign sap '(:struct ndb.quads::quad-vis)))
+  (cffi:convert-from-foreign sap '(:struct ndb.quads:quad-vis)))

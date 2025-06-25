@@ -35,6 +35,12 @@
 (cl:defmethod #.(swig-lispify "set-name" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)) (name cl:string))
   (#.(swig-lispify "Ndb_cluster_connection_set_name" 'function) (ff-pointer self) name))
 
+(cl:defmethod #.(swig-lispify "configure-tls" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)) (tls_search_path cl:string) (mgm_tls_level cl:integer))
+  (#.(swig-lispify "Ndb_cluster_connection_configure_tls" 'function) (ff-pointer self) tls_search_path mgm_tls_level))
+
+(cl:defmethod #.(swig-lispify "get-tls-certificate-path" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)))
+  (#.(swig-lispify "Ndb_cluster_connection_get_tls_certificate_path" 'function) (ff-pointer self)))
+
 (cl:defmethod #.(swig-lispify "set-service-uri" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)) (scheme cl:string) (host cl:string) (port cl:integer) (path cl:string))
   (#.(swig-lispify "Ndb_cluster_connection_set_service_uri" 'function) (ff-pointer self) scheme host port path))
 
@@ -161,11 +167,11 @@
 (cl:defmethod #.(swig-lispify "get-min-api-version" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)))
   (#.(swig-lispify "Ndb_cluster_connection_get_min_api_version" 'function) (ff-pointer self)))
 
-(cl:defmethod #.(swig-lispify "init-get-next-node" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)) (iter #.(swig-lispify "ndb-cluster-connection-node-iter" 'classname)))
-  (#.(swig-lispify "Ndb_cluster_connection_init_get_next_node" 'function) (ff-pointer self) iter))
+(cl:defmethod #.(swig-lispify "get-next-node" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)) (iter #.(swig-lispify "ndb-cluster-connection-node-iter" 'classname)) arg2)
+  (#.(swig-lispify "Ndb_cluster_connection_get_next_node" 'function) (ff-pointer self) iter arg2))
 
-(cl:defmethod #.(swig-lispify "get-next-node" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)) (iter #.(swig-lispify "ndb-cluster-connection-node-iter" 'classname)))
-  (#.(swig-lispify "Ndb_cluster_connection_get_next_node" 'function) (ff-pointer self) iter))
+(cl:defmethod #.(swig-lispify "get-next-node-any" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)) (iter #.(swig-lispify "ndb-cluster-connection-node-iter" 'classname)))
+  (#.(swig-lispify "Ndb_cluster_connection_get_next_node_any" 'function) (ff-pointer self) iter))
 
 (cl:defmethod #.(swig-lispify "get-next-alive-node" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)) (iter #.(swig-lispify "ndb-cluster-connection-node-iter" 'classname)))
   (#.(swig-lispify "Ndb_cluster_connection_get_next_alive_node" 'function) (ff-pointer self) iter))
@@ -184,6 +190,9 @@
 
 (cl:defmethod #.(swig-lispify "wait-until-ready" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)) nodes (cnt cl:integer) (timeout cl:integer))
   (#.(swig-lispify "Ndb_cluster_connection_wait_until_ready" 'function) (ff-pointer self) nodes cnt timeout))
+
+(cl:defmethod #.(swig-lispify "db-nodes-all-alive" 'method) ((self #.(swig-lispify "ndb-cluster-connection" 'classname)))
+  (#.(swig-lispify "Ndb_cluster_connection_db_nodes_all_alive" 'function) (ff-pointer self)))
 
 
 (cl:defclass #.(swig-lispify "ndb-dictionary" 'classname)()
@@ -396,6 +405,9 @@
 
 (cl:defmethod #.(swig-lispify "get-table-id" 'method) ((self #.(swig-lispify "table" 'classname)))
   (#.(swig-lispify "Table_getTableId" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "get-column" 'method) ((self #.(swig-lispify "table" 'classname)) name)
+  (#.(swig-lispify "Table_getColumn" 'function) (ff-pointer self) name))
 
 (cl:defmethod #.(swig-lispify "get-column" 'method) ((self #.(swig-lispify "table" 'classname)) (name cl:string))
   (#.(swig-lispify "Table_getColumn" 'function) (ff-pointer self) name))
@@ -703,6 +715,21 @@
 
 (cl:defmethod #.(swig-lispify "has-default-values" 'method) ((self #.(swig-lispify "table" 'classname)))
   (#.(swig-lispify "Table_hasDefaultValues" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "set-ttlsec" 'method) ((self #.(swig-lispify "table" 'classname)) (sec cl:integer))
+  (#.(swig-lispify "Table_setTTLSec" 'function) (ff-pointer self) sec))
+
+(cl:defmethod #.(swig-lispify "get-ttlsec" 'method) ((self #.(swig-lispify "table" 'classname)))
+  (#.(swig-lispify "Table_getTTLSec" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "set-ttlcolumn-no" 'method) ((self #.(swig-lispify "table" 'classname)) (no cl:integer))
+  (#.(swig-lispify "Table_setTTLColumnNo" 'function) (ff-pointer self) no))
+
+(cl:defmethod #.(swig-lispify "get-ttlcolumn-no" 'method) ((self #.(swig-lispify "table" 'classname)))
+  (#.(swig-lispify "Table_getTTLColumnNo" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "is-ttlenabled" 'method) ((self #.(swig-lispify "table" 'classname)))
+  (#.(swig-lispify "Table_isTTLEnabled" 'function) (ff-pointer self)))
 
 
 (cl:defclass #.(swig-lispify "index" 'classname)(#.(swig-lispify "ndb-dictionary::-object" 'classname))
@@ -1207,12 +1234,6 @@
 (cl:defmethod #.(swig-lispify "list-objects" 'method) ((self #.(swig-lispify "dictionary" 'classname)) list)
   (#.(swig-lispify "Dictionary_listObjects" 'function) (ff-pointer self) list))
 
-(cl:defmethod #.(swig-lispify "list-objects" 'method) ((self #.(swig-lispify "dictionary" 'classname)) list (type cl:integer))
-  (#.(swig-lispify "Dictionary_listObjects" 'function) (ff-pointer self) list type))
-
-(cl:defmethod #.(swig-lispify "list-objects" 'method) ((self #.(swig-lispify "dictionary" 'classname)) list)
-  (#.(swig-lispify "Dictionary_listObjects" 'function) (ff-pointer self) list))
-
 (cl:defmethod #.(swig-lispify "list-objects" 'method) ((self #.(swig-lispify "dictionary" 'classname)) list (type cl:integer) (fullyQualified cl:t))
   (#.(swig-lispify "Dictionary_listObjects" 'function) (ff-pointer self) list type fullyQualified))
 
@@ -1243,9 +1264,6 @@
 (cl:defmethod #.(swig-lispify "list-indexes" 'method) ((self #.(swig-lispify "dictionary" 'classname)) list (tableName cl:string))
   (#.(swig-lispify "Dictionary_listIndexes" 'function) (ff-pointer self) list tableName))
 
-(cl:defmethod #.(swig-lispify "list-indexes" 'method) ((self #.(swig-lispify "dictionary" 'classname)) list (tableName cl:string))
-  (#.(swig-lispify "Dictionary_listIndexes" 'function) (ff-pointer self) list tableName))
-
 (cl:defmethod #.(swig-lispify "list-indexes" 'method) ((self #.(swig-lispify "dictionary" 'classname)) list (tableName cl:string) (fullyQualified cl:t))
   (#.(swig-lispify "Dictionary_listIndexes" 'function) (ff-pointer self) list tableName fullyQualified))
 
@@ -1266,9 +1284,6 @@
 
 (cl:defmethod #.(swig-lispify "get-event" 'method) ((self #.(swig-lispify "dictionary" 'classname)) (eventName cl:string))
   (#.(swig-lispify "Dictionary_getEvent" 'function) (ff-pointer self) eventName))
-
-(cl:defmethod #.(swig-lispify "list-events" 'method) ((self #.(swig-lispify "dictionary" 'classname)) list)
-  (#.(swig-lispify "Dictionary_listEvents" 'function) (ff-pointer self) list))
 
 (cl:defmethod #.(swig-lispify "list-events" 'method) ((self #.(swig-lispify "dictionary" 'classname)) list)
   (#.(swig-lispify "Dictionary_listEvents" 'function) (ff-pointer self) list))
@@ -1507,6 +1522,9 @@
 (cl:defmethod #.(swig-lispify "invalidate-db-global" 'method) ((self #.(swig-lispify "dictionary" 'classname)) (dbname cl:string))
   (#.(swig-lispify "Dictionary_invalidateDbGlobal" 'function) (ff-pointer self) dbname))
 
+(cl:defmethod #.(swig-lispify "invalidate-table-global" 'method) ((self #.(swig-lispify "dictionary" 'classname)) (dbName cl:string) (schemaName cl:string) (tableName cl:string))
+  (#.(swig-lispify "Dictionary_invalidateTableGlobal" 'function) (ff-pointer self) dbName schemaName tableName))
+
 (cl:defmethod #.(swig-lispify "create-record" 'method) ((self #.(swig-lispify "dictionary" 'classname)) (table #.(swig-lispify "table" 'classname)) recSpec (length cl:integer) (elemSize cl:integer) (flags cl:integer))
   (#.(swig-lispify "Dictionary_createRecord" 'function) (ff-pointer self) table recSpec length elemSize flags))
 
@@ -1594,6 +1612,23 @@
 
 (cl:defmethod #.(swig-lispify "hex_format" 'method) ((obj #.(swig-lispify "ndb-data-print-format" 'class)))
   (#.(swig-lispify "NdbDataPrintFormat_hex_format_get" 'function) (ff-pointer obj)))
+
+
+(cl:defmethod #.(swig-lispify "set-current-pos" 'method) ((self #.(swig-lispify "ndb-cluster-connection-node-iter" 'classname)) (pos cl:integer))
+  (#.(swig-lispify "Ndb_cluster_connection_node_iter_set_current_pos" 'function) (ff-pointer self) pos))
+
+(cl:defmethod #.(swig-lispify "init-get-next-node" 'method) ((self #.(swig-lispify "ndb-cluster-connection-node-iter" 'classname)))
+  (#.(swig-lispify "Ndb_cluster_connection_node_iter_init_get_next_node" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "reset-state" 'method) ((self #.(swig-lispify "ndb-cluster-connection-node-iter" 'classname)))
+  (#.(swig-lispify "Ndb_cluster_connection_node_iter_reset_state" 'function) (ff-pointer self)))
+
+
+(cl:defclass #.(swig-lispify "ndb-api-log-consumer" 'classname)()
+  ((ff-pointer :reader ff-pointer)))
+
+(cl:defmethod #.(swig-lispify "log" 'method) ((self #.(swig-lispify "ndb-api-log-consumer" 'classname)) (level cl:integer) (category cl:string) (message cl:string))
+  (#.(swig-lispify "NdbApiLogConsumer_log" 'function) (ff-pointer self) level category message))
 
 
 (cl:defclass #.(swig-lispify "ndb" 'classname)()
@@ -1718,6 +1753,9 @@
 
 (cl:defmethod #.(swig-lispify "get-next-event-op-in-epoch3" 'method) ((self #.(swig-lispify "ndb" 'classname)) iter event_types cumulative_any_value)
   (#.(swig-lispify "Ndb_getNextEventOpInEpoch3" 'function) (ff-pointer self) iter event_types cumulative_any_value))
+
+(cl:defmethod #.(swig-lispify "get-next-event-op-in-epoch4" 'method) ((self #.(swig-lispify "ndb" 'classname)) iter event_types cumulative_any_value filtered_any_value)
+  (#.(swig-lispify "Ndb_getNextEventOpInEpoch4" 'function) (ff-pointer self) iter event_types cumulative_any_value filtered_any_value))
 
 (cl:defmethod #.(swig-lispify "get-highest-queued-epoch" 'method) ((self #.(swig-lispify "ndb" 'classname)))
   (#.(swig-lispify "Ndb_getHighestQueuedEpoch" 'function) (ff-pointer self)))
@@ -1902,6 +1940,9 @@
 (cl:defmethod #.(swig-lispify "get-client-stat-name" 'method) ((self #.(swig-lispify "ndb" 'classname)) (id cl:integer))
   (#.(swig-lispify "Ndb_getClientStatName" 'function) (ff-pointer self) id))
 
+(cl:defmethod #.(swig-lispify "set-optimized-node-selection" 'method) ((self #.(swig-lispify "ndb" 'classname)) (val cl:integer))
+  (#.(swig-lispify "Ndb_set_optimized_node_selection" 'function) (ff-pointer self) val))
+
 
 (cl:defclass #.(swig-lispify "ndb-receiver" 'classname)()
   ((ff-pointer :reader ff-pointer)))
@@ -2048,11 +2089,53 @@
 (cl:defmethod #.(swig-lispify "get-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (arg1 #.(swig-lispify "column" 'classname)))
   (#.(swig-lispify "NdbOperation_getValue" 'function) (ff-pointer self) arg1))
 
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (aValue cl:string) (aStartPos cl:integer) (aSize cl:integer))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) anAttrName aValue aStartPos aSize))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (aValue cl:string) (aStartPos cl:integer))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) anAttrName aValue aStartPos))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (aValue cl:string))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) anAttrName aValue))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) anAttrName))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:string) (aStartPos cl:integer) (aSize cl:integer))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) anAttrId aValue aStartPos aSize))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:string) (aStartPos cl:integer))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) anAttrId aValue aStartPos))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:string))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) anAttrId aValue))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) anAttrId))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (arg1 #.(swig-lispify "column" 'classname)) (val cl:string) (aStartPos cl:integer) (aSize cl:integer))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) arg1 val aStartPos aSize))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (arg1 #.(swig-lispify "column" 'classname)) (val cl:string) (aStartPos cl:integer))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) arg1 val aStartPos))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (arg1 #.(swig-lispify "column" 'classname)) (val cl:string))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) arg1 val))
+
+(cl:defmethod #.(swig-lispify "get-value-ext" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (arg1 #.(swig-lispify "column" 'classname)))
+  (#.(swig-lispify "NdbOperation_getValueExt" 'function) (ff-pointer self) arg1))
+
 (cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (aValue cl:string) (len cl:integer))
   (#.(swig-lispify "NdbOperation_setValue" 'function) (ff-pointer self) anAttrName aValue len))
 
 (cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (aValue cl:string))
   (#.(swig-lispify "NdbOperation_setValue" 'function) (ff-pointer self) anAttrName aValue))
+
+(cl:defmethod #.(swig-lispify "append-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (aValue cl:string))
+  (#.(swig-lispify "NdbOperation_appendValue" 'function) (ff-pointer self) anAttrName aValue))
+
+(cl:defmethod #.(swig-lispify "set-partial-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (aValue cl:string) (startPos cl:integer))
+  (#.(swig-lispify "NdbOperation_setPartialValue" 'function) (ff-pointer self) anAttrName aValue startPos))
 
 (cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (aValue cl:integer))
   (#.(swig-lispify "NdbOperation_setValue" 'function) (ff-pointer self) anAttrName aValue))
@@ -2084,239 +2167,453 @@
 (cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:string))
   (#.(swig-lispify "NdbOperation_setValue" 'function) (ff-pointer self) anAttrId aValue))
 
-(cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:integer))
-  (#.(swig-lispify "NdbOperation_setValue" 'function) (ff-pointer self) anAttrId aValue))
+(cl:defmethod #.(swig-lispify "append-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:string))
+  (#.(swig-lispify "NdbOperation_appendValue" 'function) (ff-pointer self) anAttrId aValue))
+
+(cl:defmethod #.(swig-lispify "set-partial-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:string) (startPos cl:integer))
+  (#.(swig-lispify "NdbOperation_setPartialValue" 'function) (ff-pointer self) anAttrId aValue startPos))
 
 (cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:integer))
-  (#.(swig-lispify "NdbOperation_setValue" 'function) (ff-pointer self) anAttrId aValue))
+  (#.(swig-lispify "ndboperation_setvalue" 'function) (ff-pointer self) anattrid avalue))
 
-(cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) aValue)
-  (#.(swig-lispify "NdbOperation_setValue" 'function) (ff-pointer self) anAttrId aValue))
+(cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) (avalue cl:integer))
+  (#.(swig-lispify "ndboperation_setvalue" 'function) (ff-pointer self) anattrid avalue))
 
-(cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) aValue)
-  (#.(swig-lispify "NdbOperation_setValue" 'function) (ff-pointer self) anAttrId aValue))
+(cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) avalue)
+  (#.(swig-lispify "ndboperation_setvalue" 'function) (ff-pointer self) anattrid avalue))
 
-(cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:number))
-  (#.(swig-lispify "NdbOperation_setValue" 'function) (ff-pointer self) anAttrId aValue))
+(cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) avalue)
+  (#.(swig-lispify "ndboperation_setvalue" 'function) (ff-pointer self) anattrid avalue))
 
-(cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:number))
-  (#.(swig-lispify "NdbOperation_setValue" 'function) (ff-pointer self) anAttrId aValue))
+(cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) (avalue cl:number))
+  (#.(swig-lispify "ndboperation_setvalue" 'function) (ff-pointer self) anattrid avalue))
 
-(cl:defmethod #.(swig-lispify "get-blob-handle" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string))
-  (#.(swig-lispify "NdbOperation_getBlobHandle" 'function) (ff-pointer self) anAttrName))
+(cl:defmethod #.(swig-lispify "set-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) (avalue cl:number))
+  (#.(swig-lispify "ndboperation_setvalue" 'function) (ff-pointer self) anattrid avalue))
 
-(cl:defmethod #.(swig-lispify "get-blob-handle" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer))
-  (#.(swig-lispify "NdbOperation_getBlobHandle" 'function) (ff-pointer self) anAttrId))
+(cl:defmethod #.(swig-lispify "get-blob-handle" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrname cl:string))
+  (#.(swig-lispify "ndboperation_getblobhandle" 'function) (ff-pointer self) anattrname))
 
-(cl:defmethod #.(swig-lispify "get-blob-handle" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string))
-  (#.(swig-lispify "NdbOperation_getBlobHandle" 'function) (ff-pointer self) anAttrName))
+(cl:defmethod #.(swig-lispify "get-blob-handle" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer))
+  (#.(swig-lispify "ndboperation_getblobhandle" 'function) (ff-pointer self) anattrid))
 
-(cl:defmethod #.(swig-lispify "get-blob-handle" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer))
-  (#.(swig-lispify "NdbOperation_getBlobHandle" 'function) (ff-pointer self) anAttrId))
+(cl:defmethod #.(swig-lispify "get-blob-handle" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrname cl:string))
+  (#.(swig-lispify "ndboperation_getblobhandle" 'function) (ff-pointer self) anattrname))
 
-(cl:defmethod #.(swig-lispify "inc-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (aValue cl:integer))
-  (#.(swig-lispify "NdbOperation_incValue" 'function) (ff-pointer self) anAttrName aValue))
+(cl:defmethod #.(swig-lispify "get-blob-handle" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer))
+  (#.(swig-lispify "ndboperation_getblobhandle" 'function) (ff-pointer self) anattrid))
 
-(cl:defmethod #.(swig-lispify "inc-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) aValue)
-  (#.(swig-lispify "NdbOperation_incValue" 'function) (ff-pointer self) anAttrName aValue))
+(cl:defmethod #.(swig-lispify "inc-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrname cl:string) (avalue cl:integer))
+  (#.(swig-lispify "ndboperation_incvalue" 'function) (ff-pointer self) anattrname avalue))
 
-(cl:defmethod #.(swig-lispify "inc-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:integer))
-  (#.(swig-lispify "NdbOperation_incValue" 'function) (ff-pointer self) anAttrId aValue))
+(cl:defmethod #.(swig-lispify "inc-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrname cl:string) avalue)
+  (#.(swig-lispify "ndboperation_incvalue" 'function) (ff-pointer self) anattrname avalue))
 
-(cl:defmethod #.(swig-lispify "inc-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) aValue)
-  (#.(swig-lispify "NdbOperation_incValue" 'function) (ff-pointer self) anAttrId aValue))
+(cl:defmethod #.(swig-lispify "inc-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) (avalue cl:integer))
+  (#.(swig-lispify "ndboperation_incvalue" 'function) (ff-pointer self) anattrid avalue))
 
-(cl:defmethod #.(swig-lispify "sub-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (aValue cl:integer))
-  (#.(swig-lispify "NdbOperation_subValue" 'function) (ff-pointer self) anAttrName aValue))
+(cl:defmethod #.(swig-lispify "inc-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) avalue)
+  (#.(swig-lispify "ndboperation_incvalue" 'function) (ff-pointer self) anattrid avalue))
 
-(cl:defmethod #.(swig-lispify "sub-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) aValue)
-  (#.(swig-lispify "NdbOperation_subValue" 'function) (ff-pointer self) anAttrName aValue))
+(cl:defmethod #.(swig-lispify "sub-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrname cl:string) (avalue cl:integer))
+  (#.(swig-lispify "ndboperation_subvalue" 'function) (ff-pointer self) anattrname avalue))
 
-(cl:defmethod #.(swig-lispify "sub-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (aValue cl:integer))
-  (#.(swig-lispify "NdbOperation_subValue" 'function) (ff-pointer self) anAttrId aValue))
+(cl:defmethod #.(swig-lispify "sub-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrname cl:string) avalue)
+  (#.(swig-lispify "ndboperation_subvalue" 'function) (ff-pointer self) anattrname avalue))
 
-(cl:defmethod #.(swig-lispify "sub-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) aValue)
-  (#.(swig-lispify "NdbOperation_subValue" 'function) (ff-pointer self) anAttrId aValue))
+(cl:defmethod #.(swig-lispify "sub-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) (avalue cl:integer))
+  (#.(swig-lispify "ndboperation_subvalue" 'function) (ff-pointer self) anattrid avalue))
 
-(cl:defmethod #.(swig-lispify "def-label" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (labelNumber cl:integer))
-  (#.(swig-lispify "NdbOperation_def_label" 'function) (ff-pointer self) labelNumber))
+(cl:defmethod #.(swig-lispify "sub-value" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) avalue)
+  (#.(swig-lispify "ndboperation_subvalue" 'function) (ff-pointer self) anattrid avalue))
 
-(cl:defmethod #.(swig-lispify "add-reg" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegSource1 cl:integer) (RegSource2 cl:integer) (RegDest cl:integer))
-  (#.(swig-lispify "NdbOperation_add_reg" 'function) (ff-pointer self) RegSource1 RegSource2 RegDest))
+(cl:defmethod #.(swig-lispify "def-label" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (labelnumber cl:integer))
+  (#.(swig-lispify "ndboperation_def_label" 'function) (ff-pointer self) labelnumber))
 
-(cl:defmethod #.(swig-lispify "sub-reg" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegSource1 cl:integer) (RegSource2 cl:integer) (RegDest cl:integer))
-  (#.(swig-lispify "NdbOperation_sub_reg" 'function) (ff-pointer self) RegSource1 RegSource2 RegDest))
+(cl:defmethod #.(swig-lispify "add-reg" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (regsource1 cl:integer) (regsource2 cl:integer) (regdest cl:integer))
+  (#.(swig-lispify "ndboperation_add_reg" 'function) (ff-pointer self) regsource1 regsource2 regdest))
 
-(cl:defmethod #.(swig-lispify "load-const-u32" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegDest cl:integer) (Constant cl:integer))
-  (#.(swig-lispify "NdbOperation_load_const_u32" 'function) (ff-pointer self) RegDest Constant))
+(cl:defmethod #.(swig-lispify "sub-reg" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (regsource1 cl:integer) (regsource2 cl:integer) (regdest cl:integer))
+  (#.(swig-lispify "ndboperation_sub_reg" 'function) (ff-pointer self) regsource1 regsource2 regdest))
 
-(cl:defmethod #.(swig-lispify "load-const-u64" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegDest cl:integer) Constant)
-  (#.(swig-lispify "NdbOperation_load_const_u64" 'function) (ff-pointer self) RegDest Constant))
+(cl:defmethod #.(swig-lispify "load-const-u32" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (regdest cl:integer) (constant cl:integer))
+  (#.(swig-lispify "ndboperation_load_const_u32" 'function) (ff-pointer self) regdest constant))
 
-(cl:defmethod #.(swig-lispify "load-const-null" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegDest cl:integer))
-  (#.(swig-lispify "NdbOperation_load_const_null" 'function) (ff-pointer self) RegDest))
+(cl:defmethod #.(swig-lispify "load-const-u64" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (regdest cl:integer) constant)
+  (#.(swig-lispify "ndboperation_load_const_u64" 'function) (ff-pointer self) regdest constant))
 
-(cl:defmethod #.(swig-lispify "read-attr" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (RegDest cl:integer))
-  (#.(swig-lispify "NdbOperation_read_attr" 'function) (ff-pointer self) anAttrName RegDest))
+(cl:defmethod #.(swig-lispify "load-const-null" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (regdest cl:integer))
+  (#.(swig-lispify "ndboperation_load_const_null" 'function) (ff-pointer self) regdest))
 
-(cl:defmethod #.(swig-lispify "write-attr" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrName cl:string) (RegSource cl:integer))
-  (#.(swig-lispify "NdbOperation_write_attr" 'function) (ff-pointer self) anAttrName RegSource))
+(cl:defmethod #.(swig-lispify "read-attr" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrname cl:string) (regdest cl:integer))
+  (#.(swig-lispify "ndboperation_read_attr" 'function) (ff-pointer self) anattrname regdest))
 
-(cl:defmethod #.(swig-lispify "read-attr" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (RegDest cl:integer))
-  (#.(swig-lispify "NdbOperation_read_attr" 'function) (ff-pointer self) anAttrId RegDest))
+(cl:defmethod #.(swig-lispify "write-attr" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrname cl:string) (regsource cl:integer))
+  (#.(swig-lispify "ndboperation_write_attr" 'function) (ff-pointer self) anattrname regsource))
 
-(cl:defmethod #.(swig-lispify "write-attr" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anAttrId cl:integer) (RegSource cl:integer))
-  (#.(swig-lispify "NdbOperation_write_attr" 'function) (ff-pointer self) anAttrId RegSource))
+(cl:defmethod #.(swig-lispify "read-attr" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) (regdest cl:integer))
+  (#.(swig-lispify "ndboperation_read_attr" 'function) (ff-pointer self) anattrid regdest))
 
-(cl:defmethod #.(swig-lispify "branch-ge" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_ge" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "write-attr" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (anattrid cl:integer) (regsource cl:integer))
+  (#.(swig-lispify "ndboperation_write_attr" 'function) (ff-pointer self) anattrid regsource))
 
-(cl:defmethod #.(swig-lispify "branch-gt" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_gt" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "branch-ge" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (reglvalue cl:integer) (regrvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_ge" 'function) (ff-pointer self) reglvalue regrvalue label))
 
-(cl:defmethod #.(swig-lispify "branch-le" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_le" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "branch-gt" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (reglvalue cl:integer) (regrvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_gt" 'function) (ff-pointer self) reglvalue regrvalue label))
 
-(cl:defmethod #.(swig-lispify "branch-lt" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_lt" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "branch-le" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (reglvalue cl:integer) (regrvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_le" 'function) (ff-pointer self) reglvalue regrvalue label))
 
-(cl:defmethod #.(swig-lispify "branch-eq" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_eq" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "branch-lt" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (reglvalue cl:integer) (regrvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_lt" 'function) (ff-pointer self) reglvalue regrvalue label))
 
-(cl:defmethod #.(swig-lispify "branch-ne" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_ne" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "branch-eq" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (reglvalue cl:integer) (regrvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_eq" 'function) (ff-pointer self) reglvalue regrvalue label))
 
-(cl:defmethod #.(swig-lispify "branch-ne-null" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegLvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_ne_null" 'function) (ff-pointer self) RegLvalue Label))
+(cl:defmethod #.(swig-lispify "branch-ne" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (reglvalue cl:integer) (regrvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_ne" 'function) (ff-pointer self) reglvalue regrvalue label))
 
-(cl:defmethod #.(swig-lispify "branch-eq-null" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (RegLvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_eq_null" 'function) (ff-pointer self) RegLvalue Label))
+(cl:defmethod #.(swig-lispify "branch-ne-null" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (reglvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_ne_null" 'function) (ff-pointer self) reglvalue label))
 
-(cl:defmethod #.(swig-lispify "branch-label" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_label" 'function) (ff-pointer self) Label))
+(cl:defmethod #.(swig-lispify "branch-eq-null" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (reglvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_eq_null" 'function) (ff-pointer self) reglvalue label))
 
-(cl:defmethod #.(swig-lispify "branch-col-eq-null" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_eq_null" 'function) (ff-pointer self) ColId Label))
+(cl:defmethod #.(swig-lispify "branch-label" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_label" 'function) (ff-pointer self) label))
 
-(cl:defmethod #.(swig-lispify "branch-col-ne-null" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_ne_null" 'function) (ff-pointer self) ColId Label))
+(cl:defmethod #.(swig-lispify "branch-col-eq-null" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_eq_null" 'function) (ff-pointer self) colid label))
 
-(cl:defmethod #.(swig-lispify "branch-col-eq" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) val (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_eq" 'function) (ff-pointer self) ColId val len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-ne-null" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_ne_null" 'function) (ff-pointer self) colid label))
 
-(cl:defmethod #.(swig-lispify "branch-col-ne" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) val (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_ne" 'function) (ff-pointer self) ColId val len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-eq" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) val (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_eq" 'function) (ff-pointer self) colid val len nopad label))
 
-(cl:defmethod #.(swig-lispify "branch-col-lt" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) val (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_lt" 'function) (ff-pointer self) ColId val len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-ne" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) val (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_ne" 'function) (ff-pointer self) colid val len nopad label))
 
-(cl:defmethod #.(swig-lispify "branch-col-le" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) val (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_le" 'function) (ff-pointer self) ColId val len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-lt" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) val (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_lt" 'function) (ff-pointer self) colid val len nopad label))
 
-(cl:defmethod #.(swig-lispify "branch-col-gt" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) val (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_gt" 'function) (ff-pointer self) ColId val len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-le" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) val (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_le" 'function) (ff-pointer self) colid val len nopad label))
 
-(cl:defmethod #.(swig-lispify "branch-col-ge" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) val (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_ge" 'function) (ff-pointer self) ColId val len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-gt" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) val (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_gt" 'function) (ff-pointer self) colid val len nopad label))
 
-(cl:defmethod #.(swig-lispify "branch-col-like" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) arg2 (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_like" 'function) (ff-pointer self) ColId arg2 len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-ge" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) val (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_ge" 'function) (ff-pointer self) colid val len nopad label))
 
-(cl:defmethod #.(swig-lispify "branch-col-notlike" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) arg2 (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_notlike" 'function) (ff-pointer self) ColId arg2 len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-like" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) arg2 (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_like" 'function) (ff-pointer self) colid arg2 len nopad label))
 
-(cl:defmethod #.(swig-lispify "branch-col-and-mask-eq-mask" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) mask (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_and_mask_eq_mask" 'function) (ff-pointer self) ColId mask len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-notlike" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) arg2 (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_notlike" 'function) (ff-pointer self) colid arg2 len nopad label))
 
-(cl:defmethod #.(swig-lispify "branch-col-and-mask-ne-mask" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) mask (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_and_mask_ne_mask" 'function) (ff-pointer self) ColId mask len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-and-mask-eq-mask" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) mask (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_and_mask_eq_mask" 'function) (ff-pointer self) colid mask len nopad label))
 
-(cl:defmethod #.(swig-lispify "branch-col-and-mask-eq-zero" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) mask (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_and_mask_eq_zero" 'function) (ff-pointer self) ColId mask len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-and-mask-ne-mask" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) mask (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_and_mask_ne_mask" 'function) (ff-pointer self) colid mask len nopad label))
 
-(cl:defmethod #.(swig-lispify "branch-col-and-mask-ne-zero" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ColId cl:integer) mask (len cl:integer) (nopad cl:t) (Label cl:integer))
-  (#.(swig-lispify "NdbOperation_branch_col_and_mask_ne_zero" 'function) (ff-pointer self) ColId mask len nopad Label))
+(cl:defmethod #.(swig-lispify "branch-col-and-mask-eq-zero" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) mask (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_and_mask_eq_zero" 'function) (ff-pointer self) colid mask len nopad label))
+
+(cl:defmethod #.(swig-lispify "branch-col-and-mask-ne-zero" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (colid cl:integer) mask (len cl:integer) (nopad t) (label cl:integer))
+  (#.(swig-lispify "ndboperation_branch_col_and_mask_ne_zero" 'function) (ff-pointer self) colid mask len nopad label))
 
 (cl:defmethod #.(swig-lispify "interpret-exit-ok" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_interpret_exit_ok" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_interpret_exit_ok" 'function) (ff-pointer self)))
 
-(cl:defmethod #.(swig-lispify "interpret-exit-nok" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (ErrorCode cl:integer))
-  (#.(swig-lispify "NdbOperation_interpret_exit_nok" 'function) (ff-pointer self) ErrorCode))
+(cl:defmethod #.(swig-lispify "interpret-exit-nok" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (errorcode cl:integer))
+  (#.(swig-lispify "ndboperation_interpret_exit_nok" 'function) (ff-pointer self) errorcode))
 
 (cl:defmethod #.(swig-lispify "interpret-exit-nok" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_interpret_exit_nok" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_interpret_exit_nok" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "interpret-exit-last-row" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_interpret_exit_last_row" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_interpret_exit_last_row" 'function) (ff-pointer self)))
 
-(cl:defmethod #.(swig-lispify "def-subroutine" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (SubroutineNumber cl:integer))
-  (#.(swig-lispify "NdbOperation_def_subroutine" 'function) (ff-pointer self) SubroutineNumber))
+(cl:defmethod #.(swig-lispify "def-subroutine" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (subroutinenumber cl:integer))
+  (#.(swig-lispify "ndboperation_def_subroutine" 'function) (ff-pointer self) subroutinenumber))
 
-(cl:defmethod #.(swig-lispify "call-sub" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (Subroutine cl:integer))
-  (#.(swig-lispify "NdbOperation_call_sub" 'function) (ff-pointer self) Subroutine))
+(cl:defmethod #.(swig-lispify "call-sub" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (subroutine cl:integer))
+  (#.(swig-lispify "ndboperation_call_sub" 'function) (ff-pointer self) subroutine))
 
 (cl:defmethod #.(swig-lispify "ret-sub" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_ret_sub" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_ret_sub" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-ndb-error" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getNdbError" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_getndberror" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-ndb-error-line" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getNdbErrorLine" 'function) (ff-pointer self)))
-
-(cl:defmethod #.(swig-lispify "get-ndb-error-line" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getNdbErrorLine" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_getndberrorline" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-table-name" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getTableName" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_gettablename" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-table" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getTable" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_gettable" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-type" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getType" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_gettype" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-lock-mode" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getLockMode" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_getlockmode" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-abort-option" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getAbortOption" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_getabortoption" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "set-abort-option" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (arg1 cl:integer))
-  (#.(swig-lispify "NdbOperation_setAbortOption" 'function) (ff-pointer self) arg1))
+  (#.(swig-lispify "ndboperation_setabortoption" 'function) (ff-pointer self) arg1))
 
 (cl:defmethod #.(swig-lispify "get-ndb-transaction" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getNdbTransaction" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_getndbtransaction" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "set-partition-id" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (id cl:integer))
-  (#.(swig-lispify "NdbOperation_setPartitionId" 'function) (ff-pointer self) id))
+  (#.(swig-lispify "ndboperation_setpartitionid" 'function) (ff-pointer self) id))
 
 (cl:defmethod #.(swig-lispify "get-partition-id" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getPartitionId" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_getpartitionid" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "set-ttlpurge-window-size" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) (size cl:integer))
+  (#.(swig-lispify "ndboperation_setttlpurgewindowsize" 'function) (ff-pointer self) size))
+
+(cl:defmethod #.(swig-lispify "get-ttlpurge-window-size" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
+  (#.(swig-lispify "ndboperation_getttlpurgewindowsize" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-lock-handle" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getLockHandle" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_getlockhandle" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-lock-handle" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getLockHandle" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_getlockhandle" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "set-disable-fk" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_set_disable_fk" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_set_disable_fk" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "set-no-wait" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_setNoWait" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_setnowait" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "next" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_next" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_next" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-first-rec-attr" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getFirstRecAttr" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_getfirstrecattr" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "get-custom-data" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)))
-  (#.(swig-lispify "NdbOperation_getCustomData" 'function) (ff-pointer self)))
+  (#.(swig-lispify "ndboperation_getcustomdata" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "set-custom-data" 'method) ((self #.(swig-lispify "ndb-operation" 'classname)) p)
-  (#.(swig-lispify "NdbOperation_setCustomData" 'function) (ff-pointer self) p))
+  (#.(swig-lispify "ndboperation_setcustomdata" 'function) (ff-pointer self) p))
+
+
+(cl:defclass #.(swig-lispify "ndb-aggregator" 'classname)()
+  ((ff-pointer :reader ff-pointer)))
+
+(cl:defmethod initialize-instance :after ((obj #.(swig-lispify "ndb-aggregator" 'class)) &key (table #.(swig-lispify "table" 'classname)))
+  (setf (slot-value obj 'ff-pointer) (#.(swig-lispify "new_NdbAggregator" 'function) table)))
+
+(cl:defmethod #.(swig-lispify "buffer" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_buffer" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "instructions-length" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_instructions_length" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "n-gb-cols" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_n_gb_cols" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "finalized" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_finalized" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "finished" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_finished" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "get-error" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_GetError" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "table-impl" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_table_impl" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "disk-columns" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_disk_columns" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "process-res" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (buf cl:string))
+  (#.(swig-lispify "NdbAggregator_ProcessRes" 'function) (ff-pointer self) buf))
+
+(cl:defmethod #.(swig-lispify "load-column" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (name cl:string) (reg_id cl:integer))
+  (#.(swig-lispify "NdbAggregator_LoadColumn" 'function) (ff-pointer self) name reg_id))
+
+(cl:defmethod #.(swig-lispify "load-column" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (col_id cl:integer) (reg_id cl:integer))
+  (#.(swig-lispify "NdbAggregator_LoadColumn" 'function) (ff-pointer self) col_id reg_id))
+
+(cl:defmethod #.(swig-lispify "load-uint64" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) value (reg_id cl:integer))
+  (#.(swig-lispify "NdbAggregator_LoadUint64" 'function) (ff-pointer self) value reg_id))
+
+(cl:defmethod #.(swig-lispify "load-int64" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) value (reg_id cl:integer))
+  (#.(swig-lispify "NdbAggregator_LoadInt64" 'function) (ff-pointer self) value reg_id))
+
+(cl:defmethod #.(swig-lispify "load-double" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (value cl:number) (reg_id cl:integer))
+  (#.(swig-lispify "NdbAggregator_LoadDouble" 'function) (ff-pointer self) value reg_id))
+
+(cl:defmethod #.(swig-lispify "mov" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (reg_1 cl:integer) (reg_2 cl:integer))
+  (#.(swig-lispify "NdbAggregator_Mov" 'function) (ff-pointer self) reg_1 reg_2))
+
+(cl:defmethod #.(swig-lispify "add" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (reg_1 cl:integer) (reg_2 cl:integer))
+  (#.(swig-lispify "NdbAggregator_Add" 'function) (ff-pointer self) reg_1 reg_2))
+
+(cl:defmethod #.(swig-lispify "minus" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (reg_1 cl:integer) (reg_2 cl:integer))
+  (#.(swig-lispify "NdbAggregator_Minus" 'function) (ff-pointer self) reg_1 reg_2))
+
+(cl:defmethod #.(swig-lispify "mul" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (reg_1 cl:integer) (reg_2 cl:integer))
+  (#.(swig-lispify "NdbAggregator_Mul" 'function) (ff-pointer self) reg_1 reg_2))
+
+(cl:defmethod #.(swig-lispify "div" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (reg_1 cl:integer) (reg_2 cl:integer))
+  (#.(swig-lispify "NdbAggregator_Div" 'function) (ff-pointer self) reg_1 reg_2))
+
+(cl:defmethod #.(swig-lispify "div-int" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (reg_1 cl:integer) (reg_2 cl:integer))
+  (#.(swig-lispify "NdbAggregator_DivInt" 'function) (ff-pointer self) reg_1 reg_2))
+
+(cl:defmethod #.(swig-lispify "mod" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (reg_1 cl:integer) (reg_2 cl:integer))
+  (#.(swig-lispify "NdbAggregator_Mod" 'function) (ff-pointer self) reg_1 reg_2))
+
+(cl:defmethod #.(swig-lispify "sum" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (agg_id cl:integer) (reg_id cl:integer))
+  (#.(swig-lispify "NdbAggregator_Sum" 'function) (ff-pointer self) agg_id reg_id))
+
+(cl:defmethod #.(swig-lispify "max" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (agg_id cl:integer) (reg_id cl:integer))
+  (#.(swig-lispify "NdbAggregator_Max" 'function) (ff-pointer self) agg_id reg_id))
+
+(cl:defmethod #.(swig-lispify "min" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (agg_id cl:integer) (reg_id cl:integer))
+  (#.(swig-lispify "NdbAggregator_Min" 'function) (ff-pointer self) agg_id reg_id))
+
+(cl:defmethod #.(swig-lispify "count" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (agg_id cl:integer) (reg_id cl:integer))
+  (#.(swig-lispify "NdbAggregator_Count" 'function) (ff-pointer self) agg_id reg_id))
+
+(cl:defmethod #.(swig-lispify "group-by" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (name cl:string))
+  (#.(swig-lispify "NdbAggregator_GroupBy" 'function) (ff-pointer self) name))
+
+(cl:defmethod #.(swig-lispify "group-by" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)) (col_id cl:integer))
+  (#.(swig-lispify "NdbAggregator_GroupBy" 'function) (ff-pointer self) col_id))
+
+(cl:defmethod #.(swig-lispify "finalize" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Finalize" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "prepare-results" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_PrepareResults" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "fetch-result-record" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_FetchResultRecord" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "gb-map" 'method) ((self #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbAggregator_gb_map" 'function) (ff-pointer self)))
+
+
+(cl:defclass #.(swig-lispify "ndb-aggregator-column" 'classname)()
+  ((ff-pointer :reader ff-pointer)))
+
+(cl:defmethod initialize-instance :after ((obj #.(swig-lispify "ndb-aggregator-column" 'class)) &key (id cl:integer) (type cl:integer) (byte_size cl:integer) (is_null t) (ptr cl:string) (end t))
+  (setf (slot-value obj 'ff-pointer) (#.(swig-lispify "new_NdbAggregator_Column" 'function) id type byte_size is_null ptr end)))
+
+(cl:defmethod #.(swig-lispify "id" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_id" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "type" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_type" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "byte-size" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_byte_size" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "is-null" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_is_null" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "ptr" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_ptr" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "end" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_end" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-int8" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_int8" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-uint8" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_uint8" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-int16" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_int16" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-uint16" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_uint16" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-medium" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_medium" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-umedium" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_umedium" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-int32" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_int32" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-uint32" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_uint32" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-int64" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_int64" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-uint64" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_uint64" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-float" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_float" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-double" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data_double" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data" 'method) ((self #.(swig-lispify "ndb-aggregator-column" 'classname)))
+  (#.(swig-lispify "NdbAggregator_Column_data" 'function) (ff-pointer self)))
+
+
+(cl:defclass #.(swig-lispify "result" 'classname)()
+  ((ff-pointer :reader ff-pointer)))
+
+(cl:defmethod initialize-instance :after ((obj #.(swig-lispify "result" 'class)) &key item (end t))
+  (setf (slot-value obj 'ff-pointer) (#.(swig-lispify "new_Result" 'function) item end)))
+
+(cl:defmethod #.(swig-lispify "type" 'method) ((self #.(swig-lispify "result" 'classname)))
+  (#.(swig-lispify "Result_type" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "is-null" 'method) ((self #.(swig-lispify "result" 'classname)))
+  (#.(swig-lispify "Result_is_null" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "end" 'method) ((self #.(swig-lispify "result" 'classname)))
+  (#.(swig-lispify "Result_end" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-int64" 'method) ((self #.(swig-lispify "result" 'classname)))
+  (#.(swig-lispify "Result_data_int64" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-uint64" 'method) ((self #.(swig-lispify "result" 'classname)))
+  (#.(swig-lispify "Result_data_uint64" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "data-double" 'method) ((self #.(swig-lispify "result" 'classname)))
+  (#.(swig-lispify "Result_data_double" 'function) (ff-pointer self)))
+
+
+(cl:defclass #.(swig-lispify "result-record" 'classname)()
+  ((ff-pointer :reader ff-pointer)))
+
+(cl:defmethod initialize-instance :after ((obj #.(swig-lispify "result-record" 'class)) &key (aggregator #.(swig-lispify "ndb-aggregator" 'classname)) group result (end t))
+  (setf (slot-value obj 'ff-pointer) (#.(swig-lispify "new_ResultRecord" 'function) aggregator group result end)))
+
+(cl:defmethod #.(swig-lispify "end" 'method) ((self #.(swig-lispify "result-record" 'classname)))
+  (#.(swig-lispify "ResultRecord_end" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "fetch-groupby-column" 'method) ((self #.(swig-lispify "result-record" 'classname)))
+  (#.(swig-lispify "ResultRecord_FetchGroupbyColumn" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "fetch-aggregation-result" 'method) ((self #.(swig-lispify "result-record" 'classname)))
+  (#.(swig-lispify "ResultRecord_FetchAggregationResult" 'function) (ff-pointer self)))
 
 
 (cl:defclass #.(swig-lispify "ndb-scan-operation" 'classname)(#.(swig-lispify "ndb-operation" 'classname))
@@ -2354,6 +2651,12 @@
 
 (cl:defmethod #.(swig-lispify "set-interpreted-code" 'method) ((self #.(swig-lispify "ndb-scan-operation" 'classname)) code)
   (#.(swig-lispify "NdbScanOperation_setInterpretedCode" 'function) (ff-pointer self) code))
+
+(cl:defmethod #.(swig-lispify "set-aggregation-code" 'method) ((self #.(swig-lispify "ndb-scan-operation" 'classname)) (code #.(swig-lispify "ndb-aggregator" 'classname)))
+  (#.(swig-lispify "NdbScanOperation_setAggregationCode" 'function) (ff-pointer self) code))
+
+(cl:defmethod #.(swig-lispify "do-aggregation" 'method) ((self #.(swig-lispify "ndb-scan-operation" 'classname)))
+  (#.(swig-lispify "NdbScanOperation_DoAggregation" 'function) (ff-pointer self)))
 
 (cl:defmethod #.(swig-lispify "next-result" 'method) ((self #.(swig-lispify "ndb-scan-operation" 'classname)) (fetchAllowed cl:t) (forceSend cl:t))
   (#.(swig-lispify "NdbScanOperation_nextResult" 'function) (ff-pointer self) fetchAllowed forceSend))
@@ -2567,41 +2870,41 @@
 (cl:defmethod #.(swig-lispify "execute" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer))
   (#.(swig-lispify "NdbTransaction_execute" 'function) (ff-pointer self) execType))
 
-(cl:defmethod #.(swig-lispify "execute" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer) (abortOption cl:integer) (force cl:integer))
-  (#.(swig-lispify "NdbTransaction_execute" 'function) (ff-pointer self) execType abortOption force))
+(cl:defmethod #.(swig-lispify "execute" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer) (abort-option cl:integer) (force cl:integer))
+  (#.(swig-lispify "NdbTransaction_execute" 'function) (ff-pointer self) execType abort-option force))
 
-(cl:defmethod #.(swig-lispify "execute" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer) (abortOption cl:integer))
-  (#.(swig-lispify "NdbTransaction_execute" 'function) (ff-pointer self) execType abortOption))
+(cl:defmethod #.(swig-lispify "execute" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer) (abort-option cl:integer))
+  (#.(swig-lispify "NdbTransaction_execute" 'function) (ff-pointer self) execType abort-option))
 
 (cl:defmethod #.(swig-lispify "execute" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer))
   (#.(swig-lispify "NdbTransaction_execute" 'function) (ff-pointer self) execType))
 
-(cl:defmethod #.(swig-lispify "execute-asynch-prepare" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer) callback anyObject (arg4 cl:integer))
-  (#.(swig-lispify "NdbTransaction_executeAsynchPrepare" 'function) (ff-pointer self) execType callback anyObject arg4))
+(cl:defmethod #.(swig-lispify "execute-asynch-prepare" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer) callback anyObject (abort-option cl:integer))
+  (#.(swig-lispify "NdbTransaction_executeAsynchPrepare" 'function) (ff-pointer self) execType callback anyObject abort-option))
 
 (cl:defmethod #.(swig-lispify "execute-asynch-prepare" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer) callback anyObject)
   (#.(swig-lispify "NdbTransaction_executeAsynchPrepare" 'function) (ff-pointer self) execType callback anyObject))
 
-(cl:defmethod #.(swig-lispify "execute-asynch-prepare" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer) callback anyObject (ao cl:integer))
-  (#.(swig-lispify "NdbTransaction_executeAsynchPrepare" 'function) (ff-pointer self) execType callback anyObject ao))
+(cl:defmethod #.(swig-lispify "execute-asynch-prepare" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer) callback anyObject (abort-option cl:integer))
+  (#.(swig-lispify "NdbTransaction_executeAsynchPrepare" 'function) (ff-pointer self) execType callback anyObject abort-option))
 
 (cl:defmethod #.(swig-lispify "execute-asynch-prepare" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (execType cl:integer) callback anyObject)
   (#.(swig-lispify "NdbTransaction_executeAsynchPrepare" 'function) (ff-pointer self) execType callback anyObject))
 
-(cl:defmethod #.(swig-lispify "execute-asynch" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (aTypeOfExec cl:integer) aCallback anyObject (arg4 cl:integer) (forceSend cl:integer))
-  (#.(swig-lispify "NdbTransaction_executeAsynch" 'function) (ff-pointer self) aTypeOfExec aCallback anyObject arg4 forceSend))
+(cl:defmethod #.(swig-lispify "execute-asynch" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (aTypeOfExec cl:integer) aCallback anyObject (abort-option cl:integer) (forceSend cl:integer))
+  (#.(swig-lispify "NdbTransaction_executeAsynch" 'function) (ff-pointer self) aTypeOfExec aCallback anyObject abort-option forceSend))
 
-(cl:defmethod #.(swig-lispify "execute-asynch" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (aTypeOfExec cl:integer) aCallback anyObject (arg4 cl:integer))
-  (#.(swig-lispify "NdbTransaction_executeAsynch" 'function) (ff-pointer self) aTypeOfExec aCallback anyObject arg4))
+(cl:defmethod #.(swig-lispify "execute-asynch" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (aTypeOfExec cl:integer) aCallback anyObject (abort-option cl:integer))
+  (#.(swig-lispify "NdbTransaction_executeAsynch" 'function) (ff-pointer self) aTypeOfExec aCallback anyObject abort-option))
 
 (cl:defmethod #.(swig-lispify "execute-asynch" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (aTypeOfExec cl:integer) aCallback anyObject)
   (#.(swig-lispify "NdbTransaction_executeAsynch" 'function) (ff-pointer self) aTypeOfExec aCallback anyObject))
 
-(cl:defmethod #.(swig-lispify "execute-asynch" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (aTypeOfExec cl:integer) aCallback anyObject (abortOption cl:integer) (forceSend cl:integer))
-  (#.(swig-lispify "NdbTransaction_executeAsynch" 'function) (ff-pointer self) aTypeOfExec aCallback anyObject abortOption forceSend))
+(cl:defmethod #.(swig-lispify "execute-asynch" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (aTypeOfExec cl:integer) aCallback anyObject (abort-option cl:integer) (forceSend cl:integer))
+  (#.(swig-lispify "NdbTransaction_executeAsynch" 'function) (ff-pointer self) aTypeOfExec aCallback anyObject abort-option forceSend))
 
-(cl:defmethod #.(swig-lispify "execute-asynch" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (aTypeOfExec cl:integer) aCallback anyObject (abortOption cl:integer))
-  (#.(swig-lispify "NdbTransaction_executeAsynch" 'function) (ff-pointer self) aTypeOfExec aCallback anyObject abortOption))
+(cl:defmethod #.(swig-lispify "execute-asynch" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (aTypeOfExec cl:integer) aCallback anyObject (abort-option cl:integer))
+  (#.(swig-lispify "NdbTransaction_executeAsynch" 'function) (ff-pointer self) aTypeOfExec aCallback anyObject abort-option))
 
 (cl:defmethod #.(swig-lispify "execute-asynch" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) (aTypeOfExec cl:integer) aCallback anyObject)
   (#.(swig-lispify "NdbTransaction_executeAsynch" 'function) (ff-pointer self) aTypeOfExec aCallback anyObject))
@@ -2777,8 +3080,8 @@
 (cl:defmethod #.(swig-lispify "scan-index" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) key_record result_record)
   (#.(swig-lispify "NdbTransaction_scanIndex" 'function) (ff-pointer self) key_record result_record))
 
-(cl:defmethod #.(swig-lispify "create-query" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) query paramValue (lock_mode cl:integer))
-  (#.(swig-lispify "NdbTransaction_createQuery" 'function) (ff-pointer self) query paramValue lock_mode))
+(cl:defmethod #.(swig-lispify "create-query" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) query paramValue (lock-mode cl:integer))
+  (#.(swig-lispify "NdbTransaction_createQuery" 'function) (ff-pointer self) query paramValue lock-mode))
 
 (cl:defmethod #.(swig-lispify "create-query" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) query paramValue)
   (#.(swig-lispify "NdbTransaction_createQuery" 'function) (ff-pointer self) query paramValue))
@@ -2786,8 +3089,8 @@
 (cl:defmethod #.(swig-lispify "create-query" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) query)
   (#.(swig-lispify "NdbTransaction_createQuery" 'function) (ff-pointer self) query))
 
-(cl:defmethod #.(swig-lispify "unlock" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) lockHandle (ao cl:integer))
-  (#.(swig-lispify "NdbTransaction_unlock" 'function) (ff-pointer self) lockHandle ao))
+(cl:defmethod #.(swig-lispify "unlock" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) lockHandle (abort-option cl:integer))
+  (#.(swig-lispify "NdbTransaction_unlock" 'function) (ff-pointer self) lockHandle abort-option))
 
 (cl:defmethod #.(swig-lispify "unlock" 'method) ((self #.(swig-lispify "ndb-transaction" 'classname)) lockHandle)
   (#.(swig-lispify "NdbTransaction_unlock" 'function) (ff-pointer self) lockHandle))
@@ -3008,6 +3311,15 @@
 (cl:defmethod #.(swig-lispify "load-const-u64" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) Constant)
   (#.(swig-lispify "NdbInterpretedCode_load_const_u64" 'function) (ff-pointer self) RegDest Constant))
 
+(cl:defmethod #.(swig-lispify "load-op-type" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_load_op_type" 'function) (ff-pointer self) RegDest))
+
+(cl:defmethod #.(swig-lispify "load-const-mem" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegMemoryOffset cl:integer) (RegDestSize cl:integer) (SizeConstant cl:integer) (const_memory cl:string))
+  (#.(swig-lispify "NdbInterpretedCode_load_const_mem" 'function) (ff-pointer self) RegMemoryOffset RegDestSize SizeConstant const_memory))
+
+(cl:defmethod #.(swig-lispify "bzero" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegMemoryOffset cl:integer) (RegSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_bzero" 'function) (ff-pointer self) RegMemoryOffset RegSize))
+
 (cl:defmethod #.(swig-lispify "read-attr" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (attrId cl:integer))
   (#.(swig-lispify "NdbInterpretedCode_read_attr" 'function) (ff-pointer self) RegDest attrId))
 
@@ -3020,59 +3332,266 @@
 (cl:defmethod #.(swig-lispify "write-attr" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (column #.(swig-lispify "column" 'classname)) (RegSource cl:integer))
   (#.(swig-lispify "NdbInterpretedCode_write_attr" 'function) (ff-pointer self) column RegSource))
 
+(cl:defmethod #.(swig-lispify "write-from-mem" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (RegMemoryOffset cl:integer) (RegSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_from_mem" 'function) (ff-pointer self) attrId RegMemoryOffset RegSize))
+
+(cl:defmethod #.(swig-lispify "write-from-mem" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (column #.(swig-lispify "column" 'classname)) (RegMemoryOffset cl:integer) (RegSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_from_mem" 'function) (ff-pointer self) column RegMemoryOffset RegSize))
+
+(cl:defmethod #.(swig-lispify "append-from-mem" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (RegMemoryOffset cl:integer) (RegSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_append_from_mem" 'function) (ff-pointer self) attrId RegMemoryOffset RegSize))
+
+(cl:defmethod #.(swig-lispify "append-from-mem" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (column #.(swig-lispify "column" 'classname)) (RegMemoryOffset cl:integer) (RegSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_append_from_mem" 'function) (ff-pointer self) column RegMemoryOffset RegSize))
+
+(cl:defmethod #.(swig-lispify "write-partial-from-mem" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (column #.(swig-lispify "column" 'classname)) (RegMemoryOffset cl:integer) (RegSize cl:integer) (RegStartPos cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_partial_from_mem" 'function) (ff-pointer self) column RegMemoryOffset RegSize RegStartPos))
+
+(cl:defmethod #.(swig-lispify "write-partial-from-mem" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (RegMemoryOffset cl:integer) (RegSize cl:integer) (RegStartPos cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_partial_from_mem" 'function) (ff-pointer self) attrId RegMemoryOffset RegSize RegStartPos))
+
+(cl:defmethod #.(swig-lispify "read-partial" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (RegMemoryOffset cl:integer) (RegPos cl:integer) (RegSize cl:integer) (RegDestSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_partial" 'function) (ff-pointer self) attrId RegMemoryOffset RegPos RegSize RegDestSize))
+
+(cl:defmethod #.(swig-lispify "read-partial" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (column #.(swig-lispify "column" 'classname)) (RegMemoryOffset cl:integer) (RegPos cl:integer) (RegSize cl:integer) (RegDestSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_partial" 'function) (ff-pointer self) column RegMemoryOffset RegPos RegSize RegDestSize))
+
+(cl:defmethod #.(swig-lispify "read-full" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (RegMemoryOffset cl:integer) (RegDestSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_full" 'function) (ff-pointer self) attrId RegMemoryOffset RegDestSize))
+
+(cl:defmethod #.(swig-lispify "read-full" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (column #.(swig-lispify "column" 'classname)) (RegMemoryOffset cl:integer) (RegDestSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_full" 'function) (ff-pointer self) column RegMemoryOffset RegDestSize))
+
 (cl:defmethod #.(swig-lispify "add-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (RegSource2 cl:integer))
   (#.(swig-lispify "NdbInterpretedCode_add_reg" 'function) (ff-pointer self) RegDest RegSource1 RegSource2))
 
 (cl:defmethod #.(swig-lispify "sub-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (RegSource2 cl:integer))
   (#.(swig-lispify "NdbInterpretedCode_sub_reg" 'function) (ff-pointer self) RegDest RegSource1 RegSource2))
 
-(cl:defmethod #.(swig-lispify "def-label" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (LabelNum cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_def_label" 'function) (ff-pointer self) LabelNum))
+(cl:defmethod #.(swig-lispify "lshift-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (RegSource2 cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_lshift_reg" 'function) (ff-pointer self) RegDest RegSource1 RegSource2))
 
-(cl:defmethod #.(swig-lispify "branch-label" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_label" 'function) (ff-pointer self) Label))
+(cl:defmethod #.(swig-lispify "rshift-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (RegSource2 cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_rshift_reg" 'function) (ff-pointer self) RegDest RegSource1 RegSource2))
 
-(cl:defmethod #.(swig-lispify "branch-ge" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_ge" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "mul-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (RegSource2 cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_mul_reg" 'function) (ff-pointer self) RegDest RegSource1 RegSource2))
 
-(cl:defmethod #.(swig-lispify "branch-gt" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_gt" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "div-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (RegSource2 cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_div_reg" 'function) (ff-pointer self) RegDest RegSource1 RegSource2))
 
-(cl:defmethod #.(swig-lispify "branch-le" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_le" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "and-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (RegSource2 cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_and_reg" 'function) (ff-pointer self) RegDest RegSource1 RegSource2))
 
-(cl:defmethod #.(swig-lispify "branch-lt" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_lt" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "or-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (RegSource2 cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_or_reg" 'function) (ff-pointer self) RegDest RegSource1 RegSource2))
 
-(cl:defmethod #.(swig-lispify "branch-eq" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_eq" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "xor-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (RegSource2 cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_xor_reg" 'function) (ff-pointer self) RegDest RegSource1 RegSource2))
 
-(cl:defmethod #.(swig-lispify "branch-ne" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_ne" 'function) (ff-pointer self) RegLvalue RegRvalue Label))
+(cl:defmethod #.(swig-lispify "mod-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (RegSource2 cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_mod_reg" 'function) (ff-pointer self) RegDest RegSource1 RegSource2))
 
-(cl:defmethod #.(swig-lispify "branch-ne-null" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_ne_null" 'function) (ff-pointer self) RegLvalue Label))
+(cl:defmethod #.(swig-lispify "not-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_not_reg" 'function) (ff-pointer self) RegDest RegSource1))
 
-(cl:defmethod #.(swig-lispify "branch-eq-null" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_eq_null" 'function) (ff-pointer self) RegLvalue Label))
+(cl:defmethod #.(swig-lispify "move-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_move_reg" 'function) (ff-pointer self) RegDest RegSource))
 
-(cl:defmethod #.(swig-lispify "branch-col-eq" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_eq" 'function) (ff-pointer self) val unused attrId Label))
+(cl:defmethod #.(swig-lispify "add-const-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (Constant cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_add_const_reg" 'function) (ff-pointer self) RegDest RegSource1 Constant))
 
-(cl:defmethod #.(swig-lispify "branch-col-ne" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_ne" 'function) (ff-pointer self) val unused attrId Label))
+(cl:defmethod #.(swig-lispify "sub-const-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (Constant cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_sub_const_reg" 'function) (ff-pointer self) RegDest RegSource1 Constant))
 
-(cl:defmethod #.(swig-lispify "branch-col-lt" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_lt" 'function) (ff-pointer self) val unused attrId Label))
+(cl:defmethod #.(swig-lispify "lshift-const-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (Constant cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_lshift_const_reg" 'function) (ff-pointer self) RegDest RegSource1 Constant))
 
-(cl:defmethod #.(swig-lispify "branch-col-le" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_le" 'function) (ff-pointer self) val unused attrId Label))
+(cl:defmethod #.(swig-lispify "rshift-const-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (Constant cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_rshift_const_reg" 'function) (ff-pointer self) RegDest RegSource1 Constant))
 
-(cl:defmethod #.(swig-lispify "branch-col-gt" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_gt" 'function) (ff-pointer self) val unused attrId Label))
+(cl:defmethod #.(swig-lispify "mul-const-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (Constant cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_mul_const_reg" 'function) (ff-pointer self) RegDest RegSource1 Constant))
 
-(cl:defmethod #.(swig-lispify "branch-col-ge" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_ge" 'function) (ff-pointer self) val unused attrId Label))
+(cl:defmethod #.(swig-lispify "div-const-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (Constant cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_div_const_reg" 'function) (ff-pointer self) RegDest RegSource1 Constant))
+
+(cl:defmethod #.(swig-lispify "and-const-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (Constant cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_and_const_reg" 'function) (ff-pointer self) RegDest RegSource1 Constant))
+
+(cl:defmethod #.(swig-lispify "or-const-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (Constant cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_or_const_reg" 'function) (ff-pointer self) RegDest RegSource1 Constant))
+
+(cl:defmethod #.(swig-lispify "xor-const-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (Constant cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_xor_const_reg" 'function) (ff-pointer self) RegDest RegSource1 Constant))
+
+(cl:defmethod #.(swig-lispify "mod-const-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegSource1 cl:integer) (Constant cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_mod_const_reg" 'function) (ff-pointer self) RegDest RegSource1 Constant))
+
+(cl:defmethod #.(swig-lispify "write-interpreter-output" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegValue cl:integer) (outputIndex cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_interpreter_output" 'function) (ff-pointer self) RegValue outputIndex))
+
+(cl:defmethod #.(swig-lispify "read-interpreter-input" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegValue cl:integer) (inputIndex cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_interpreter_input" 'function) (ff-pointer self) RegValue inputIndex))
+
+(cl:defmethod #.(swig-lispify "convert-size" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegSizeDest cl:integer) (RegOffset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_convert_size" 'function) (ff-pointer self) RegSizeDest RegOffset))
+
+(cl:defmethod #.(swig-lispify "write-size-mem" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegSize cl:integer) (RegOffset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_size_mem" 'function) (ff-pointer self) RegSize RegOffset))
+
+(cl:defmethod #.(swig-lispify "read-uint8-to-reg-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (memory_offset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_uint8_to_reg_const" 'function) (ff-pointer self) RegDest memory_offset))
+
+(cl:defmethod #.(swig-lispify "read-uint16-to-reg-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (memory_offset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_uint16_to_reg_const" 'function) (ff-pointer self) RegDest memory_offset))
+
+(cl:defmethod #.(swig-lispify "read-uint32-to-reg-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (memory_offset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_uint32_to_reg_const" 'function) (ff-pointer self) RegDest memory_offset))
+
+(cl:defmethod #.(swig-lispify "read-int64-to-reg-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (memory_offset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_int64_to_reg_const" 'function) (ff-pointer self) RegDest memory_offset))
+
+(cl:defmethod #.(swig-lispify "read-uint8-to-reg-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegOffset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_uint8_to_reg_reg" 'function) (ff-pointer self) RegDest RegOffset))
+
+(cl:defmethod #.(swig-lispify "read-uint16-to-reg-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegOffset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_uint16_to_reg_reg" 'function) (ff-pointer self) RegDest RegOffset))
+
+(cl:defmethod #.(swig-lispify "read-uint32-to-reg-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegOffset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_uint32_to_reg_reg" 'function) (ff-pointer self) RegDest RegOffset))
+
+(cl:defmethod #.(swig-lispify "read-int64-to-reg-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDest cl:integer) (RegOffset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_read_int64_to_reg_reg" 'function) (ff-pointer self) RegDest RegOffset))
+
+(cl:defmethod #.(swig-lispify "write-uint8-reg-to-mem-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegSource cl:integer) (memory_offset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_uint8_reg_to_mem_const" 'function) (ff-pointer self) RegSource memory_offset))
+
+(cl:defmethod #.(swig-lispify "write-uint16-reg-to-mem-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegSource cl:integer) (memory_offset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_uint16_reg_to_mem_const" 'function) (ff-pointer self) RegSource memory_offset))
+
+(cl:defmethod #.(swig-lispify "write-uint32-reg-to-mem-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegSource cl:integer) (memory_offset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_uint32_reg_to_mem_const" 'function) (ff-pointer self) RegSource memory_offset))
+
+(cl:defmethod #.(swig-lispify "write-int64-reg-to-mem-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegSource cl:integer) (memory_offset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_int64_reg_to_mem_const" 'function) (ff-pointer self) RegSource memory_offset))
+
+(cl:defmethod #.(swig-lispify "write-uint8-reg-to-mem-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegSource cl:integer) (RegOffset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_uint8_reg_to_mem_reg" 'function) (ff-pointer self) RegSource RegOffset))
+
+(cl:defmethod #.(swig-lispify "write-uint16-reg-to-mem-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegSource cl:integer) (RegOffset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_uint16_reg_to_mem_reg" 'function) (ff-pointer self) RegSource RegOffset))
+
+(cl:defmethod #.(swig-lispify "write-uint32-reg-to-mem-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegSource cl:integer) (RegOffset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_uint32_reg_to_mem_reg" 'function) (ff-pointer self) RegSource RegOffset))
+
+(cl:defmethod #.(swig-lispify "write-int64-reg-to-mem-reg" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegSource cl:integer) (RegOffset cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_write_int64_reg_to_mem_reg" 'function) (ff-pointer self) RegSource RegOffset))
+
+(cl:defmethod #.(swig-lispify "str-to-int64" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDestValue cl:integer) (RegOffset cl:integer) (RegSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_str_to_int64" 'function) (ff-pointer self) RegDestValue RegOffset RegSize))
+
+(cl:defmethod #.(swig-lispify "int64-to-str" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegDestSize cl:integer) (RegOffset cl:integer) (RegValue cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_int64_to_str" 'function) (ff-pointer self) RegDestSize RegOffset RegValue))
+
+(cl:defmethod #.(swig-lispify "binary-search-64" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOrdinal cl:integer) (RegOffset cl:integer) (RegNumElems cl:integer) (RegResult cl:integer) (SearchType cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_binary_search_64" 'function) (ff-pointer self) RegOrdinal RegOffset RegNumElems RegResult SearchType))
+
+(cl:defmethod #.(swig-lispify "binary-search-32" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOrdinal cl:integer) (RegOffset cl:integer) (RegNumElems cl:integer) (RegResult cl:integer) (SearchType cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_binary_search_32" 'function) (ff-pointer self) RegOrdinal RegOffset RegNumElems RegResult SearchType))
+
+(cl:defmethod #.(swig-lispify "binary-search-16" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOrdinal cl:integer) (RegOffset cl:integer) (RegNumElems cl:integer) (RegResult cl:integer) (SearchType cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_binary_search_16" 'function) (ff-pointer self) RegOrdinal RegOffset RegNumElems RegResult SearchType))
+
+(cl:defmethod #.(swig-lispify "binary-search-odd" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOrdinal cl:integer) (RegOffset cl:integer) (RegNumElems cl:integer) (RegResult cl:integer) (SearchType cl:integer) (NumberSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_binary_search_odd" 'function) (ff-pointer self) RegOrdinal RegOffset RegNumElems RegResult SearchType NumberSize))
+
+(cl:defmethod #.(swig-lispify "search-interval-64" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOrdinal cl:integer) (RegOffset cl:integer) (RegNumElems cl:integer) (RegResult cl:integer) (SearchType cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_search_interval_64" 'function) (ff-pointer self) RegOrdinal RegOffset RegNumElems RegResult SearchType))
+
+(cl:defmethod #.(swig-lispify "search-interval-32" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOrdinal cl:integer) (RegOffset cl:integer) (RegNumElems cl:integer) (RegResult cl:integer) (SearchType cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_search_interval_32" 'function) (ff-pointer self) RegOrdinal RegOffset RegNumElems RegResult SearchType))
+
+(cl:defmethod #.(swig-lispify "search-interval-16" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOrdinal cl:integer) (RegOffset cl:integer) (RegNumElems cl:integer) (RegResult cl:integer) (searchType cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_search_interval_16" 'function) (ff-pointer self) RegOrdinal RegOffset RegNumElems RegResult searchType))
+
+(cl:defmethod #.(swig-lispify "search-interval-odd" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOrdinal cl:integer) (RegOffset cl:integer) (RegNumElems cl:integer) (RegResult cl:integer) (SearchType cl:integer) (NumberSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_search_interval_odd" 'function) (ff-pointer self) RegOrdinal RegOffset RegNumElems RegResult SearchType NumberSize))
+
+(cl:defmethod #.(swig-lispify "string-search" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOffsetString cl:integer) (RegStringLen cl:integer) (RegOffsetSearch cl:integer) (RegSearchLen cl:integer) (RegResult cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_string_search" 'function) (ff-pointer self) RegOffsetString RegStringLen RegOffsetSearch RegSearchLen RegResult))
+
+(cl:defmethod #.(swig-lispify "qsort-instr" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOffset cl:integer) (RegNumElems cl:integer) (NumberSize cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_qsort_instr" 'function) (ff-pointer self) RegOffset RegNumElems NumberSize))
+
+(cl:defmethod #.(swig-lispify "compress-num-array" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegOffset cl:integer) (RegNumElems cl:integer) (NumberSizeIn cl:integer) (NumberSizeOut cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_compress_num_array" 'function) (ff-pointer self) RegOffset RegNumElems NumberSizeIn NumberSizeOut))
+
+(cl:defmethod #.(swig-lispify "def-label" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (labelNum cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_def_label" 'function) (ff-pointer self) labelNum))
+
+(cl:defmethod #.(swig-lispify "branch-label" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_label" 'function) (ff-pointer self) label))
+
+(cl:defmethod #.(swig-lispify "branch-ge" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_ge" 'function) (ff-pointer self) RegLvalue RegRvalue label))
+
+(cl:defmethod #.(swig-lispify "branch-gt" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_gt" 'function) (ff-pointer self) RegLvalue RegRvalue label))
+
+(cl:defmethod #.(swig-lispify "branch-le" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_le" 'function) (ff-pointer self) RegLvalue RegRvalue label))
+
+(cl:defmethod #.(swig-lispify "branch-lt" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_lt" 'function) (ff-pointer self) RegLvalue RegRvalue label))
+
+(cl:defmethod #.(swig-lispify "branch-eq" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_eq" 'function) (ff-pointer self) RegLvalue RegRvalue label))
+
+(cl:defmethod #.(swig-lispify "branch-ne" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (RegRvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_ne" 'function) (ff-pointer self) RegLvalue RegRvalue label))
+
+(cl:defmethod #.(swig-lispify "branch-ne-null" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_ne_null" 'function) (ff-pointer self) RegLvalue label))
+
+(cl:defmethod #.(swig-lispify "branch-eq-null" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_eq_null" 'function) (ff-pointer self) RegLvalue label))
+
+(cl:defmethod #.(swig-lispify "branch-ge-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (Constant cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_ge_const" 'function) (ff-pointer self) RegLvalue Constant label))
+
+(cl:defmethod #.(swig-lispify "branch-gt-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (Constant cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_gt_const" 'function) (ff-pointer self) RegLvalue Constant label))
+
+(cl:defmethod #.(swig-lispify "branch-le-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (Constant cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_le_const" 'function) (ff-pointer self) RegLvalue Constant label))
+
+(cl:defmethod #.(swig-lispify "branch-lt-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (Constant cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_lt_const" 'function) (ff-pointer self) RegLvalue Constant label))
+
+(cl:defmethod #.(swig-lispify "branch-eq-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (Constant cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_eq_const" 'function) (ff-pointer self) RegLvalue Constant label))
+
+(cl:defmethod #.(swig-lispify "branch-ne-const" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (RegLvalue cl:integer) (Constant cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_ne_const" 'function) (ff-pointer self) RegLvalue Constant label))
+
+(cl:defmethod #.(swig-lispify "branch-col-eq" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_eq" 'function) (ff-pointer self) val unused attrId label))
+
+(cl:defmethod #.(swig-lispify "branch-col-ne" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_ne" 'function) (ff-pointer self) val unused attrId label))
+
+(cl:defmethod #.(swig-lispify "branch-col-lt" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_lt" 'function) (ff-pointer self) val unused attrId label))
+
+(cl:defmethod #.(swig-lispify "branch-col-le" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_le" 'function) (ff-pointer self) val unused attrId label))
+
+(cl:defmethod #.(swig-lispify "branch-col-gt" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_gt" 'function) (ff-pointer self) val unused attrId label))
+
+(cl:defmethod #.(swig-lispify "branch-col-ge" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (unused cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_ge" 'function) (ff-pointer self) val unused attrId label))
 
 (cl:defmethod #.(swig-lispify "branch-col-eq" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId1 cl:integer) (attrId2 cl:integer) (label cl:integer))
   (#.(swig-lispify "NdbInterpretedCode_branch_col_eq" 'function) (ff-pointer self) attrId1 attrId2 label))
@@ -3092,47 +3611,47 @@
 (cl:defmethod #.(swig-lispify "branch-col-ge" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId1 cl:integer) (attrId2 cl:integer) (label cl:integer))
   (#.(swig-lispify "NdbInterpretedCode_branch_col_ge" 'function) (ff-pointer self) attrId1 attrId2 label))
 
-(cl:defmethod #.(swig-lispify "branch-col-eq-null" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_eq_null" 'function) (ff-pointer self) attrId Label))
+(cl:defmethod #.(swig-lispify "branch-col-eq-null" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_eq_null" 'function) (ff-pointer self) attrId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-ne-null" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_ne_null" 'function) (ff-pointer self) attrId Label))
+(cl:defmethod #.(swig-lispify "branch-col-ne-null" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_ne_null" 'function) (ff-pointer self) attrId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-eq-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_eq_param" 'function) (ff-pointer self) attrId paramId Label))
+(cl:defmethod #.(swig-lispify "branch-col-eq-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_eq_param" 'function) (ff-pointer self) attrId paramId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-ne-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_ne_param" 'function) (ff-pointer self) attrId paramId Label))
+(cl:defmethod #.(swig-lispify "branch-col-ne-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_ne_param" 'function) (ff-pointer self) attrId paramId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-lt-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_lt_param" 'function) (ff-pointer self) attrId paramId Label))
+(cl:defmethod #.(swig-lispify "branch-col-lt-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_lt_param" 'function) (ff-pointer self) attrId paramId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-le-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_le_param" 'function) (ff-pointer self) attrId paramId Label))
+(cl:defmethod #.(swig-lispify "branch-col-le-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_le_param" 'function) (ff-pointer self) attrId paramId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-gt-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_gt_param" 'function) (ff-pointer self) attrId paramId Label))
+(cl:defmethod #.(swig-lispify "branch-col-gt-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_gt_param" 'function) (ff-pointer self) attrId paramId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-ge-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_ge_param" 'function) (ff-pointer self) attrId paramId Label))
+(cl:defmethod #.(swig-lispify "branch-col-ge-param" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) (attrId cl:integer) (paramId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_ge_param" 'function) (ff-pointer self) attrId paramId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-like" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (len cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_like" 'function) (ff-pointer self) val len attrId Label))
+(cl:defmethod #.(swig-lispify "branch-col-like" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (len cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_like" 'function) (ff-pointer self) val len attrId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-notlike" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (len cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_notlike" 'function) (ff-pointer self) val len attrId Label))
+(cl:defmethod #.(swig-lispify "branch-col-notlike" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) val (len cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_notlike" 'function) (ff-pointer self) val len attrId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-and-mask-eq-mask" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) mask (unused cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_and_mask_eq_mask" 'function) (ff-pointer self) mask unused attrId Label))
+(cl:defmethod #.(swig-lispify "branch-col-and-mask-eq-mask" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) mask (unused cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_and_mask_eq_mask" 'function) (ff-pointer self) mask unused attrId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-and-mask-ne-mask" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) mask (unused cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_and_mask_ne_mask" 'function) (ff-pointer self) mask unused attrId Label))
+(cl:defmethod #.(swig-lispify "branch-col-and-mask-ne-mask" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) mask (unused cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_and_mask_ne_mask" 'function) (ff-pointer self) mask unused attrId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-and-mask-eq-zero" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) mask (unused cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_and_mask_eq_zero" 'function) (ff-pointer self) mask unused attrId Label))
+(cl:defmethod #.(swig-lispify "branch-col-and-mask-eq-zero" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) mask (unused cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_and_mask_eq_zero" 'function) (ff-pointer self) mask unused attrId label))
 
-(cl:defmethod #.(swig-lispify "branch-col-and-mask-ne-zero" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) mask (unused cl:integer) (attrId cl:integer) (Label cl:integer))
-  (#.(swig-lispify "NdbInterpretedCode_branch_col_and_mask_ne_zero" 'function) (ff-pointer self) mask unused attrId Label))
+(cl:defmethod #.(swig-lispify "branch-col-and-mask-ne-zero" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)) mask (unused cl:integer) (attrId cl:integer) (label cl:integer))
+  (#.(swig-lispify "NdbInterpretedCode_branch_col_and_mask_ne_zero" 'function) (ff-pointer self) mask unused attrId label))
 
 (cl:defmethod #.(swig-lispify "interpret-exit-ok" 'method) ((self #.(swig-lispify "ndb-interpreted-code" 'classname)))
   (#.(swig-lispify "NdbInterpretedCode_interpret_exit_ok" 'function) (ff-pointer self)))
@@ -3289,6 +3808,9 @@
 (cl:defmethod #.(swig-lispify "get-size-in-bytes" 'method) ((self #.(swig-lispify "ndb-rec-attr" 'classname)))
   (#.(swig-lispify "NdbRecAttr_get_size_in_bytes" 'function) (ff-pointer self)))
 
+(cl:defmethod #.(swig-lispify "get-partial-read-ai" 'method) ((self #.(swig-lispify "ndb-rec-attr" 'classname)))
+  (#.(swig-lispify "NdbRecAttr_getPartialReadAI" 'function) (ff-pointer self)))
+
 (cl:defmethod #.(swig-lispify "is-null" 'method) ((self #.(swig-lispify "ndb-rec-attr" 'classname)))
   (#.(swig-lispify "NdbRecAttr_isNULL" 'function) (ff-pointer self)))
 
@@ -3381,6 +3903,12 @@
 (cl:defmethod #.(swig-lispify "get-pre-blob-handle" 'method) ((self #.(swig-lispify "ndb-event-operation" 'classname)) (anAttrName cl:string))
   (#.(swig-lispify "NdbEventOperation_getPreBlobHandle" 'function) (ff-pointer self) anAttrName))
 
+(cl:defmethod #.(swig-lispify "set-filter-anyvalue-my-sqlno-logging" 'method) ((self #.(swig-lispify "ndb-event-operation" 'classname)))
+  (#.(swig-lispify "NdbEventOperation_setFilterAnyvalueMySQLNoLogging" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "set-filter-anyvalue-my-sqlno-replica-updates" 'method) ((self #.(swig-lispify "ndb-event-operation" 'classname)))
+  (#.(swig-lispify "NdbEventOperation_setFilterAnyvalueMySQLNoReplicaUpdates" 'function) (ff-pointer self)))
+
 (cl:defmethod #.(swig-lispify "is-overrun" 'method) ((self #.(swig-lispify "ndb-event-operation" 'classname)))
   (#.(swig-lispify "NdbEventOperation_isOverrun" 'function) (ff-pointer self)))
 
@@ -3461,6 +3989,9 @@
 
 (cl:defmethod #.(swig-lispify "get-custom-data" 'method) ((self #.(swig-lispify "ndb-event-operation" 'classname)))
   (#.(swig-lispify "NdbEventOperation_getCustomData" 'function) (ff-pointer self)))
+
+(cl:defmethod #.(swig-lispify "set-any-value-filter" 'method) ((self #.(swig-lispify "ndb-event-operation" 'classname)) arg1)
+  (#.(swig-lispify "NdbEventOperation_setAnyValueFilter" 'function) (ff-pointer self) arg1))
 
 (cl:defmethod #.(swig-lispify "clear-error" 'method) ((self #.(swig-lispify "ndb-event-operation" 'classname)))
   (#.(swig-lispify "NdbEventOperation_clearError" 'function) (ff-pointer self)))

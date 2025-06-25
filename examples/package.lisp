@@ -6,7 +6,7 @@
 
 (defpackage :ndb.quads
   (:use :cl)
-  (:export :quad :triple :tuple :single
+  (:export :quad :triple :tuple :single :quad-vis
            :+quad-size+ :+tuple-size+ :+tuple-size+ :+single-size+
            :+quad-count+ :+triple-count+ :+tuple-count+ :+single-count+
            :with-foreign-quad :convert-foreign-quad
@@ -36,5 +36,7 @@
 
 (defpackage :ndb.interpreted-scan
   (:use :cl)
-  (:export :interpreted-scan)
+  (:export :interpreted-scan :interpreted-scan/compiled-ic
+           :revisioned-scan :revisioned-scan-test
+           :spocq-revisioned-scan)
   (:documentation "Interpreted example using scan"))

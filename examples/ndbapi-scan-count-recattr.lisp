@@ -30,7 +30,7 @@
                                 low (low-inclusive t)
                                 high (high-inclusive t)
                                 debug)
-  (ndbapi:with-ndb-init ()
+  (ndbapi:with-ndb-api-initialisation ()
     (ndbapi:with-ndb-cluster-connection (cluster-connection (connection-string)
                                                             :connect-and-wait-p nil)
       (ndbapi:ndb-cluster-connection-set-name cluster-connection "ndbapi-scan-count/recattr")
@@ -48,7 +48,7 @@
                                                       0)
       (ndbapi:with-ndb (ndb (cluster-connection database-name)
                             :ndb-init-p nil)
-        (ndbapi:ndb-init ndb)
+        (ndbapi:ndb-init ndb) ;; usually done in ndbapi:with-ndb but disabled with :ndb-init-p nil in the line above
 
         (let ((code-words 1))
           (cffi:with-foreign-pointer (code-space (* code-words (cffi:foreign-type-size :unsigned-int)))
