@@ -130,3 +130,20 @@
 
 (defun convert-foreign-quad (sap)
   (cffi:convert-from-foreign sap '(:struct ndb.quads:quad-vis)))
+
+#+(or)
+(defun %quad-to-list (%quad &key decode-visibility)
+  (declare (ignore decode-visibility))
+  (list (cffi:mem-aref %quad :unsigned-int 0)
+        (cffi:mem-aref %quad :unsigned-int 1)
+        (cffi:mem-aref %quad :unsigned-int 2)
+        (cffi:mem-aref %quad :unsigned-int 3)))
+
+(defmacro %quad-g (q) `(cffi:foreign-slot-value ,q '(:struct quad) :g))
+(defmacro %quad-s (q) `(cffi:foreign-slot-value ,q '(:struct quad) :s))
+(defmacro %quad-p (q) `(cffi:foreign-slot-value ,q '(:struct quad) :p))
+(defmacro %quad-o (q) `(cffi:foreign-slot-value ,q '(:struct quad) :o))
+
+(defun %quad-to-list (%quad &key decode-visibility)
+  (declare (ignore decode-visibility))
+  (list (%quad-g %quad) (%quad-s %quad) (%quad-p %quad) (%quad-o %quad)))

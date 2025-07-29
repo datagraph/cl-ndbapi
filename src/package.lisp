@@ -32,6 +32,22 @@
            :column-row-author :column-any-value :column-copy-rowid
            :column-lock-ref :column-op-id :column-optimize
            :column-fragment-extent-space :column-fragment-free-extent-space
+           :column-read-interpreter-output-0 :column-read-interpreter-output-1
+           :column-read-interpreter-output-2 :column-read-interpreter-output-3
+           :column-read-interpreter-output-4 :column-read-interpreter-output-5
+           :column-read-interpreter-output-6 :column-read-interpreter-output-7
+           :column-read-interpreter-output-8 :column-read-interpreter-output-9
+           :column-read-interpreter-output-10 :column-read-interpreter-output-11
+           :column-read-interpreter-output-12 :column-read-interpreter-output-13
+           :column-read-interpreter-output-14 :column-read-interpreter-output-15
+           :column-interpreter-input-0 :column-interpreter-input-1
+           :column-interpreter-input-2 :column-interpreter-input-3
+           :column-interpreter-input-4 :column-interpreter-input-5
+           :column-interpreter-input-6 :column-interpreter-input-7
+           :column-interpreter-input-8 :column-interpreter-input-9
+           :column-interpreter-input-10 :column-interpreter-input-11
+           :column-interpreter-input-12 :column-interpreter-input-13
+           :column-interpreter-input-14 :column-interpreter-input-15
            ;; structs
            :list
            :element
@@ -62,6 +78,7 @@
               ;; alternative names to fit with ndb ic compiler
               :ic.ndbapi :ndb-interpreted-code.ndbapi)
   (:export :new
+           :new/record
            :interpret-exit-last-row
            :interpret-exit-ok
            :interpret-exit-nok
@@ -93,6 +110,7 @@
            :add-reg
            :finalise
            :with-code
+           :get-words-used
            ;; new additions of RONDB-671
            :lshift-reg
            :rshift-reg
@@ -140,4 +158,8 @@
            :branch-gt-const
            :branch-lt-const
            :branch-ge-const
-           :branch-le-const))
+           :branch-le-const
+           ;; new additions of rondb 24.10.6
+           :search-interval-32
+           :write-interpreter-output
+           :read-interpreter-input))

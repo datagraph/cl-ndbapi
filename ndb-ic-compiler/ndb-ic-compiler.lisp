@@ -139,6 +139,17 @@
                      `(ic:cond ,@rest-clauses))))
       nil))
 
+(defmacro ic:while ((test &rest rest) &body forms)
+  (let ((begin-label (get-next-label))
+        (end-label (get-next-label)))
+    `(,(if (ic:ic-lisp-mode-p)
+           'tagbody
+           'progn)
+      ,(def-label% '*code* begin-label)
+      (test-to-branch ,test ,rest ,end-label)
+      ,@forms
+      (ic:branch-label *code* ,begin-label)
+      ,(def-label% '*code* end-label))))
 
 ;; block of code which allows to jump back to the beginning
 ;; as to simulate recursive function, but faster by using direct jumps

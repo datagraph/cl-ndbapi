@@ -54,7 +54,7 @@
               (ndbapi:with-ndb-transaction-scan-index (scan (transaction
                                                                 index-default-record
                                                                 table-default-record
-                                                                :+LM-READ+
+                                                                :+lm-committed-read+
                                                                 (if (and just-count
                                                                          (not force-retrieval))
                                                                     result-mask

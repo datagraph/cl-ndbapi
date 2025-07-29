@@ -14,6 +14,7 @@
            :when
            :if
            :cond
+           :while
            :block
            :setf
            :switch-ic-implementation

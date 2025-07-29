@@ -25,13 +25,15 @@
                             ;; HACK: this reference to instance keeps the instance from being GC'ed
                             (debug-free-thing type instance))))
 
-(defmacro make-finalize-wrapper (name (&rest params) &optional (first-param (first params) first-param-p))
-  (let ((hidden-name (find-symbol (format nil "~a%" name) :ndbapi.ffi))
-        (type (intern (symbol-name first-param) :keyword)))
-    `(defun ,name ,(if first-param-p (cons first-param params) params)
-       (let ((object (,hidden-name ,@params)))
-         (finalize-thing object ,type ,first-param)
-         object))))
+(defmacro make-finalize-wrapper (function (&rest params) &optional (first-param (first params) first-param-p))
+  (destructuring-bind (function &key (name function))
+      (if (consp function) function (list function))
+    (let ((hidden-function (find-symbol (format nil "~a%" function) :ndbapi.ffi))
+          (type (intern (symbol-name first-param) :keyword)))
+      `(defun ,name ,(if first-param-p (cons first-param params) params)
+         (let ((object (,hidden-function ,@params)))
+           (finalize-thing object ,type ,first-param)
+           object)))))
 
 (make-finalize-wrapper ndbapi.ffi::new-ndb/swig-0 (cluster-connection database-name schema-name))
 (make-finalize-wrapper ndbapi.ffi::new-ndb/swig-1 (cluster-connection database-name))
@@ -45,10 +47,20 @@
 (make-finalize-wrapper ndbapi.ffi::new-ndb-cluster-connection/swig-4 (connect-string main-connection force-api-nodeid) ndb-api-initialisation)
 
 ;; add ndb-api-initialisation wrapper as first argument to keep reference in finalizer for the ndb-interpreted-code created
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-0 (table buffer buffer-word-size) ndb-api-initialisation)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-1 (table buffer) ndb-api-initialisation)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-2 (table) ndb-api-initialisation)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-3 () ndb-api-initialisation)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-4 (ndb-record buffer buffer-word-size) ndb-api-initialisation)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-5 (ndb-record buffer) ndb-api-initialisation)
-(make-finalize-wrapper ndbapi.ffi::new-ndb-interpreted-code/swig-6 (ndb-record) ndb-api-initialisation)
+;; split up in a variant for table:
+(make-finalize-wrapper (ndbapi.ffi::new-ndb-interpreted-code/swig-0 :name ndbapi.ffi::new-ndb-interpreted-code/table/swig-0)
+    (table buffer buffer-word-size) ndb-api-initialisation)
+(make-finalize-wrapper (ndbapi.ffi::new-ndb-interpreted-code/swig-1 :name ndbapi.ffi::new-ndb-interpreted-code/table/swig-1)
+    (table buffer) ndb-api-initialisation)
+(make-finalize-wrapper (ndbapi.ffi::new-ndb-interpreted-code/swig-2 :name ndbapi.ffi::new-ndb-interpreted-code/table/swig-2)
+    (table) ndb-api-initialisation)
+(make-finalize-wrapper (ndbapi.ffi::new-ndb-interpreted-code/swig-3 :name ndbapi.ffi::new-ndb-interpreted-code/table/swig-3)
+    () ndb-api-initialisation)
+
+;; ... and for record:
+(make-finalize-wrapper (ndbapi.ffi::new-ndb-interpreted-code/swig-4 :name ndbapi.ffi::new-ndb-interpreted-code/record/swig-0)
+    (ndb-record buffer buffer-word-size) ndb-api-initialisation)
+(make-finalize-wrapper (ndbapi.ffi::new-ndb-interpreted-code/swig-5 :name ndbapi.ffi::new-ndb-interpreted-code/record/swig-1)
+    (ndb-record buffer) ndb-api-initialisation)
+(make-finalize-wrapper (ndbapi.ffi::new-ndb-interpreted-code/swig-6 :name ndbapi.ffi::new-ndb-interpreted-code/record/swig-2)
+    (ndb-record) ndb-api-initialisation)

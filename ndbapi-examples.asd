@@ -18,4 +18,4 @@
                              (:file "ndbapi-interpreted-scan_compiled-ic" :depends-on ("ndb-quads"))
                              (:file "ndbapi-revisioned-scan-test" :depends-on ("ndb-quads"))
                              (:file "ndbapi-revisioned-scan" :depends-on ("ndb-quads"))
-                             (:file "ndbapi-spocq-revisioned-scan" :depends-on ("ndb-quads"))))))
+                             (:file "ndbapi-spocq-revisioned-scan" :depends-on ("ndb-quads" "ndbapi-revisioned-scan"))))))

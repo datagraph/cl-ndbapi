@@ -2996,6 +2996,396 @@ EXPORT NdbDictionary::Column *Column_FRAGMENT_FREE_EXTENT_SPACE () {
   }
 }
 
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_0 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_0;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_1 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_1;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_2 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_2;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_3 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_3;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_4 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_4;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_5 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_5;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_6 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_6;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_7 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_7;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_8 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_8;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_9 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_9;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_10 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_10;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_11 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_12;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_13 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_13;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_14 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_14;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_READ_INTERPRETER_OUTPUT_15 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::READ_INTERPRETER_OUTPUT_15;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_0 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_0;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_1 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_1;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_2 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_2;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_3 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_3;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_4 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_4;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_5 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_5;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_6 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_6;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_7 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_7;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_8 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_8;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_9 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_9;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_10 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_10;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_11 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_12;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_13 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_13;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_14 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_14;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
+EXPORT NdbDictionary::Column *Column_INTERPRETER_INPUT_15 () {
+  NdbDictionary::Column * lresult = (NdbDictionary::Column *)0 ;
+  NdbDictionary::Column *result = 0 ;
+
+  try {
+    result = (NdbDictionary::Column *)NdbDictionary::Column::INTERPRETER_INPUT_15;
+    lresult = result;
+    return lresult;
+  } catch (...) {
+    return (NdbDictionary::Column *)0;
+  }
+}
+
 EXPORT int _wrap_Column_getSizeInBytes (NdbDictionary::Column *larg1) {
   int lresult = (int)0 ;
   NdbDictionary::Column *arg1 = (NdbDictionary::Column *) 0 ;

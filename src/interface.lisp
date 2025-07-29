@@ -21,6 +21,10 @@
                 :ndb-init ;; this is ndb::init(), the other ndb_init was
                           ;; renamed to :ndb-api-begin to avoid conflict
                 :ndb-get-ndb-error
+                :ndb-get-database-name
+                :ndb-set-database-name
+                :ndb-get-database-schema-name
+                :ndb-set-database-schema-name
                 :explicitly-check-for-error
                 :explicitly-check-for-transaction-error
                 :check-for-tuple-not-found-error
@@ -85,6 +89,22 @@
                 :column-row-author :column-any-value :column-copy-rowid
                 :column-lock-ref :column-op-id :column-optimize
                 :column-fragment-extent-space :column-fragment-free-extent-space
+                :column-read-interpreter-output-0 :column-read-interpreter-output-1
+                :column-read-interpreter-output-2 :column-read-interpreter-output-3
+                :column-read-interpreter-output-4 :column-read-interpreter-output-5
+                :column-read-interpreter-output-6 :column-read-interpreter-output-7
+                :column-read-interpreter-output-8 :column-read-interpreter-output-9
+                :column-read-interpreter-output-10 :column-read-interpreter-output-11
+                :column-read-interpreter-output-12 :column-read-interpreter-output-13
+                :column-read-interpreter-output-14 :column-read-interpreter-output-15
+                :column-interpreter-input-0 :column-interpreter-input-1
+                :column-interpreter-input-2 :column-interpreter-input-3
+                :column-interpreter-input-4 :column-interpreter-input-5
+                :column-interpreter-input-6 :column-interpreter-input-7
+                :column-interpreter-input-8 :column-interpreter-input-9
+                :column-interpreter-input-10 :column-interpreter-input-11
+                :column-interpreter-input-12 :column-interpreter-input-13
+                :column-interpreter-input-14 :column-interpreter-input-15
                 ;; simple connection interace
                 :*connection*
                 :connect
@@ -115,6 +135,7 @@
                 :ndb-close-transaction
                 :scan-options
                 :get-value-spec
+                :set-value-spec
                 :table-equal
                 :ndb-interpreted-code
                 :ndb-get-event-buffer-memory-usage
@@ -156,6 +177,10 @@
            :*ndb-api-initialisation*
            :ndb-api-end
            :ndb-get-ndb-error
+           :ndb-get-database-name
+           :ndb-set-database-name
+           :ndb-get-database-schema-name
+           :ndb-set-database-schema-name
            :explicitly-check-for-error
            :explicitly-check-for-transaction-error
            :check-for-tuple-not-found-error
@@ -212,6 +237,22 @@
            :column-row-author :column-any-value :column-copy-rowid
            :column-lock-ref :column-op-id :column-optimize
            :column-fragment-extent-space :column-fragment-free-extent-space
+           :column-read-interpreter-output-0 :column-read-interpreter-output-1
+           :column-read-interpreter-output-2 :column-read-interpreter-output-3
+           :column-read-interpreter-output-4 :column-read-interpreter-output-5
+           :column-read-interpreter-output-6 :column-read-interpreter-output-7
+           :column-read-interpreter-output-8 :column-read-interpreter-output-9
+           :column-read-interpreter-output-10 :column-read-interpreter-output-11
+           :column-read-interpreter-output-12 :column-read-interpreter-output-13
+           :column-read-interpreter-output-14 :column-read-interpreter-output-15
+           :column-interpreter-input-0 :column-interpreter-input-1
+           :column-interpreter-input-2 :column-interpreter-input-3
+           :column-interpreter-input-4 :column-interpreter-input-5
+           :column-interpreter-input-6 :column-interpreter-input-7
+           :column-interpreter-input-8 :column-interpreter-input-9
+           :column-interpreter-input-10 :column-interpreter-input-11
+           :column-interpreter-input-12 :column-interpreter-input-13
+           :column-interpreter-input-14 :column-interpreter-input-15
            ;; simple connection interace
            :*connection*
            :connect
@@ -240,6 +281,7 @@
            :ndb-close-transaction
            :scan-options
            :get-value-spec
+           :set-value-spec
            :table-equal
            :ndb-interpreted-code
            :ndb-get-event-buffer-memory-usage

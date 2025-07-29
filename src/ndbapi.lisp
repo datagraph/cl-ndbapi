@@ -1017,100 +1017,100 @@
 (cffi:defcfun ("Column_FRAGMENT_FREE_EXTENT_SPACE" #.(swig-lispify "Column_FRAGMENT_FREE_EXTENT_SPACE" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_0" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_0" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_0" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_0" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_1" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_1" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_1" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_1" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_2" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_2" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_2" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_2" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_3" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_3" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_3" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_3" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_4" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_4" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_4" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_4" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_5" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_5" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_5" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_5" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_6" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_6" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_6" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_6" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_7" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_7" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_7" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_7" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_8" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_8" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_8" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_8" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_9" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_9" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_9" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_9" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_10" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_10" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_10" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_10" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_11" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_11" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_11" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_11" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_12" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_12" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_12" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_12" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_13" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_13" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_13" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_13" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_14" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_14" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_14" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_14" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_READ_INTERPRETER_OUTPUT_15" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_15" 'variable))
+(cffi:defcfun ("Column_READ_INTERPRETER_OUTPUT_15" #.(swig-lispify "Column_READ_INTERPRETER_OUTPUT_15" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_0" #.(swig-lispify "Column_INTERPRETER_INPUT_0" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_0" #.(swig-lispify "Column_INTERPRETER_INPUT_0" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_1" #.(swig-lispify "Column_INTERPRETER_INPUT_1" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_1" #.(swig-lispify "Column_INTERPRETER_INPUT_1" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_2" #.(swig-lispify "Column_INTERPRETER_INPUT_2" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_2" #.(swig-lispify "Column_INTERPRETER_INPUT_2" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_3" #.(swig-lispify "Column_INTERPRETER_INPUT_3" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_3" #.(swig-lispify "Column_INTERPRETER_INPUT_3" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_4" #.(swig-lispify "Column_INTERPRETER_INPUT_4" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_4" #.(swig-lispify "Column_INTERPRETER_INPUT_4" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_5" #.(swig-lispify "Column_INTERPRETER_INPUT_5" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_5" #.(swig-lispify "Column_INTERPRETER_INPUT_5" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_6" #.(swig-lispify "Column_INTERPRETER_INPUT_6" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_6" #.(swig-lispify "Column_INTERPRETER_INPUT_6" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_7" #.(swig-lispify "Column_INTERPRETER_INPUT_7" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_7" #.(swig-lispify "Column_INTERPRETER_INPUT_7" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_8" #.(swig-lispify "Column_INTERPRETER_INPUT_8" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_8" #.(swig-lispify "Column_INTERPRETER_INPUT_8" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_9" #.(swig-lispify "Column_INTERPRETER_INPUT_9" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_9" #.(swig-lispify "Column_INTERPRETER_INPUT_9" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_10" #.(swig-lispify "Column_INTERPRETER_INPUT_10" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_10" #.(swig-lispify "Column_INTERPRETER_INPUT_10" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_11" #.(swig-lispify "Column_INTERPRETER_INPUT_11" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_11" #.(swig-lispify "Column_INTERPRETER_INPUT_11" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_12" #.(swig-lispify "Column_INTERPRETER_INPUT_12" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_12" #.(swig-lispify "Column_INTERPRETER_INPUT_12" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_13" #.(swig-lispify "Column_INTERPRETER_INPUT_13" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_13" #.(swig-lispify "Column_INTERPRETER_INPUT_13" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_14" #.(swig-lispify "Column_INTERPRETER_INPUT_14" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_14" #.(swig-lispify "Column_INTERPRETER_INPUT_14" 'function))
  :pointer)
 
-(cffi:defcvar ("Column_INTERPRETER_INPUT_15" #.(swig-lispify "Column_INTERPRETER_INPUT_15" 'variable))
+(cffi:defcfun ("Column_INTERPRETER_INPUT_15" #.(swig-lispify "Column_INTERPRETER_INPUT_15" 'function))
  :pointer)
 
 (cffi:defcfun ("_wrap_Column_getSizeInBytes" #.(swig-lispify "Column_getSizeInBytes" 'function)) :int
@@ -4222,7 +4222,8 @@
         (#.(swig-lispify "OO_DIRTY_FLAG" 'enumvalue :keyword) #.#x20000)
         (#.(swig-lispify "OO_TTL_ONLY_EXPIRED" 'enumvalue :keyword) #.#x40000)
         (#.(swig-lispify "OO_BATCH_SAFE_FLAG" 'enumvalue :keyword) #.#x80000)
-        (#.(swig-lispify "OO_BATCH_UNSAFE_FLAG" 'enumvalue :keyword) #.#x100000))
+        (#.(swig-lispify "OO_BATCH_UNSAFE_FLAG" 'enumvalue :keyword) #.#x100000)
+        (#.(swig-lispify "OO_SET_INPUT_PARAM" 'enumvalue :keyword) #.#x200000))
 
 (cffi:defcstruct #.(swig-lispify "OperationOptions" 'classname)
         ;; the size() function is static and actually not part of the struct
@@ -4235,7 +4236,9 @@
 	(#.(swig-lispify "numExtraGetFinalValues" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "extraSetValues" 'slotname :keyword) :pointer)
 	(#.(swig-lispify "numExtraSetValues" 'slotname :keyword) :unsigned-int)
-	(#.(swig-lispify "partitionId" 'slotname :keyword) :unsigned-int)
+        (#.(swig-lispify "inputParams" 'slotname :keyword) :pointer)
+        (#.(swig-lispify "numInputParams" 'slotname :keyword) :unsigned-int)
+        (#.(swig-lispify "partitionId" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "interpretedCode" 'slotname :keyword) :pointer)
 	(#.(swig-lispify "anyValue" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "customData" 'slotname :keyword) :pointer))
@@ -4823,7 +4826,8 @@
         (#.(swig-lispify "SO_CUSTOMDATA" 'enumvalue :keyword) #.#x40)
         (#.(swig-lispify "SO_PART_INFO" 'enumvalue :keyword) #.#x80)
         (#.(swig-lispify "SO_TTL_IGNORE" 'enumvalue :keyword) #.#x100)
-        (#.(swig-lispify "SO_TTL_ONLY_EXPIRED" 'enumvalue :keyword) #.#x200))
+        (#.(swig-lispify "SO_TTL_ONLY_EXPIRED" 'enumvalue :keyword) #.#x200)
+        (#.(swig-lispify "SO_SET_INPUT_PARAM" 'enumvalue :keyword) #.#x400))
 
 (cffi:defcstruct #.(swig-lispify "ScanOptions" 'classname)
         ;; the size() function is static and actually not part of the struct
@@ -4832,7 +4836,9 @@
 	(#.(swig-lispify "scan_flags" 'slotname :keyword) #.(swig-lispify "ScanFlag" 'enumname))
 	(#.(swig-lispify "parallel" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "batch" 'slotname :keyword) :unsigned-int)
-	(#.(swig-lispify "extraGetValues" 'slotname :keyword) :pointer)
+        (#.(swig-lispify "inputParams" 'slotname :keyword) :pointer)
+        (#.(swig-lispify "numInputParams" 'slotname :keyword) :unsigned-int)
+        (#.(swig-lispify "extraGetValues" 'slotname :keyword) :pointer)
 	(#.(swig-lispify "numExtraGetValues" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "partitionId" 'slotname :keyword) :unsigned-int)
 	(#.(swig-lispify "interpretedCode" 'slotname :keyword) :pointer)

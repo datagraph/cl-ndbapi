@@ -201,6 +201,22 @@ but the new symbol will be interned to PACKAGE instead"
     ;; no error handling
     ())
 
+(make-interface-function (ndbapi.ffi::ndb-get-database-name ndb)
+    ;; no error handling, just returns a string and "" if not set
+    ())
+
+(make-interface-function (ndbapi.ffi::ndb-set-database-name ndb database-name)
+    ;; returns void
+    ())
+
+(make-interface-function (ndbapi.ffi::ndb-get-database-schema-name ndb)
+    ;; no error handling, just returns a string and "" if not set
+    ())
+
+(make-interface-function (ndbapi.ffi::ndb-set-database-schema-name ndb database-schema-name)
+    ;; returns void
+    ())
+
 (make-interface-function (ndbapi.ffi.o::ndb-init ndb &rest args)
     ;; this is ndb::init(), the other ndb_init was
     ;; renamed to :ndb-api-begin to avoid conflict
@@ -358,10 +374,21 @@ but the new symbol will be interned to PACKAGE instead"
      "scan-operation-update-current-tuple() failed: ~a"
      (get-ndb-error (ndbapi.ffi:ndb-scan-operation-get-ndb-transaction scan) #'ndbapi.ffi:ndb-transaction-get-ndb-error)))
 
-(make-interface-function ((ndbapi.ffi::new-ndb-interpreted-code/swig-0 :name ndbapi.ic:new)
-                          ndb-api-initialisation table buffer buffer-word-size)
+(make-interface-function ((ndbapi.ffi.o::new-ndb-interpreted-code/table :name ndbapi.ic:new)
+                          ndb-api-initialisation &rest args)
     (valid-object-p
      "Create new ndb-interpreted-code object failed"))
+
+(make-interface-function ((ndbapi.ffi.o::new-ndb-interpreted-code/record :name ndbapi.ic:new/record)
+                          ndb-api-initialisation &rest args)
+    (valid-object-p
+     "Create new ndb-interpreted-code object failed"))
+
+;;(make-ic-interface-function (ndbapi.ffi::ndb-interpreted-code-get-words-used code))
+(make-interface-function ((ndbapi.ffi::ndb-interpreted-code-get-words-used :name ndbapi.ic:get-words-used)
+                          code)
+    ;; no error handling, just returns the count
+    ())
 
 (make-ic-interface-function (ndbapi.ffi::ndb-interpreted-code-interpret-exit-last-row code))
 (make-ic-interface-function (ndbapi.ffi::ndb-interpreted-code-interpret-exit-ok code))
@@ -491,6 +518,15 @@ but the new symbol will be interned to PACKAGE instead"
 (make-ic-interface-function ((ndbapi.ffi::ndb-interpreted-code-write-int-64-reg-to-mem-reg :name ndbapi.ic::write-i64-reg-to-mem/reg)
                              code reg-source reg-offset))
 
+(make-ic-interface-function (ndbapi.ffi::ndb-interpreted-code-search-interval-32
+                             code reg-ordinal reg-offset reg-num-elems reg-result search-type))3
+
+(make-ic-interface-function (ndbapi.ffi::ndb-interpreted-code-write-interpreter-output
+                             code reg-value output-index))
+
+(make-ic-interface-function (ndbapi.ffi::ndb-interpreted-code-read-interpreter-input
+                             code reg-value input-index))
+
 (make-interface-function (ndbapi.ffi::ndb-scan-operation-set-interpreted-code scan code)
     (zerop
      "ndb-scan-operation-set-interpreted-code() failed: ~a"
@@ -562,125 +598,72 @@ but the new symbol will be interned to PACKAGE instead"
 
 ;; begin of pseudo-columns
 
-(make-interface-function (ndbapi.ffi:column-fragment)
-    (valid-object-p
-     "column-fragment(): null pointer returned.
+(defmacro make-pseudo-column-interface-function ((function))
+  `(make-interface-function (,function)
+       (valid-object-p
+        ,(format nil "~(~a~)(): null pointer returned.
 Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
+as they are created as a side-effect of making the cluster connection."
+                   (symbol-name function)))))
 
-(make-interface-function (ndbapi.ffi:column-fragment-fixed-memory)
-    (valid-object-p
-     "column-fragment-fixed-memory(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-fragment))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-fragment-fixed-memory))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-fragment-varsized-memory))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-row-count))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-commit-count))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-row-size))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-range-no))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-disk-ref))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-records-in-range))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-rowid))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-row-gci))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-row-gci-64))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-row-author))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-any-value))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-copy-rowid))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-lock-ref))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-op-id))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-optimize))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-fragment-extent-space))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-fragment-free-extent-space))
 
-(make-interface-function (ndbapi.ffi:column-fragment-varsized-memory)
-    (valid-object-p
-     "column-fragment-varsized-memory(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-0))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-1))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-2))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-3))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-4))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-5))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-6))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-7))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-8))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-9))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-10))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-11))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-12))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-13))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-14))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-read-interpreter-output-15))
 
-(make-interface-function (ndbapi.ffi:column-row-count)
-    (valid-object-p
-     "column-row-count(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-0))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-1))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-2))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-3))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-4))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-5))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-6))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-7))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-8))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-9))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-10))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-11))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-12))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-13))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-14))
+(make-pseudo-column-interface-function (ndbapi.ffi:column-interpreter-input-15))
 
-(make-interface-function (ndbapi.ffi:column-commit-count)
-    (valid-object-p
-     "column-commit-count(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
+;; new
 
-(make-interface-function (ndbapi.ffi:column-row-size)
-    (valid-object-p
-     "column-row-size(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
 
-(make-interface-function (ndbapi.ffi:column-range-no)
-    (valid-object-p
-     "column-range-no(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-disk-ref)
-    (valid-object-p
-     "column-disk-ref(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-records-in-range)
-    (valid-object-p
-     "column-records-in-range(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-rowid)
-    (valid-object-p
-     "column-rowid(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-row-gci)
-    (valid-object-p
-     "column-row-gci(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-row-gci-64)
-    (valid-object-p
-     "column-row-gci-64(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-row-author)
-    (valid-object-p
-     "column-row-author(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-any-value)
-    (valid-object-p
-     "column-any-value(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-copy-rowid)
-    (valid-object-p
-     "column-copy-rowid(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-lock-ref)
-    (valid-object-p
-     "column-lock-ref(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-op-id)
-    (valid-object-p
-     "column-op-id(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-optimize)
-    (valid-object-p
-     "column-optimize(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-fragment-extent-space)
-    (valid-object-p
-     "column-fragment-extent-space(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
-
-(make-interface-function (ndbapi.ffi:column-fragment-free-extent-space)
-    (valid-object-p
-     "column-fragment-free-extent-space(): null pointer returned.
-Note: The pseudo columns are only available in the context of a cluster connection,
-as they are created as a side-effect of making the cluster connection."))
 
 ;; end of pseudo-columns
 

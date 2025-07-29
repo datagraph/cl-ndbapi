@@ -65,7 +65,7 @@
                        (scan-flags '(:+SF-MULTI-RANGE+)))
                   (ndbapi:with-ndb-transaction-get-ndb-index-scan-operation (scan (transaction index)
                                                                              ())
-                    (ndbapi:ndb-index-scan-operation-read-tuples scan :+LM-READ+ scan-flags)
+                    (ndbapi:ndb-index-scan-operation-read-tuples scan :+lm-committed-read+ scan-flags)
                     (ndbapi:ndb-scan-operation-set-interpreted-code scan code)
 
                     (cffi:with-foreign-object (records-in-range-ptr :uint32 4)

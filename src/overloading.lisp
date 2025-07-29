@@ -82,3 +82,7 @@ WARNING: this only works when there are no multiple functions with the same arit
 (overload-function-by-arity #.(ndbapi.ffi::swig-lispify "NdbTransaction_readTuple" 'function))
 ;; no unique arity for:
 ;; (overload-function-by-arity #.(ndbapi.ffi::swig-lispify "NdbIndexScanOperation_setBound" 'function))
+
+(overload-function-by-arity #.(ndbapi.ffi::swig-lispify "new_NdbInterpretedCode/table" 'function))
+
+(overload-function-by-arity #.(ndbapi.ffi::swig-lispify "new_NdbInterpretedCode/record" 'function))
